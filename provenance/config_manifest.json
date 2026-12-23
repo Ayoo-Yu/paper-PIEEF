@@ -2102,8 +2102,8 @@
     },
     {
       "path": "configs/paper_items.json",
-      "bytes": 24199,
-      "sha256": "bd3c198249e6c7a2dd4083de5af6be86395278a6f3caf096b371a6870fb3dedd"
+      "bytes": 24257,
+      "sha256": "d15f55d919de46a6b03d8e17c3c067c30aec57031718d0bfc2e75d5d265f606f"
     },
     {
       "path": "configs/r2/matched/inputs.npz",

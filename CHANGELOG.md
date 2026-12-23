@@ -1,5 +1,10 @@
 # Release changes
 
+## R2 figure and table update, 2026-12-23
+
+- Restore the two-panel ECMWF schedule in Fig. 7 and its plotting script. The six-hour delay is an assumption for Wind Farms A and B.
+- Specify the frozen-reading window and the training observations used to flag power anomalies in Table 2. The event flags, scores, checkpoints and Supplementary Data S1 are unchanged.
+
 ## R2 revision, 2026-12-23
 
 - Restrict the Wind Farm A benchmark to 15 min, 1 h, 4 h and 12 h. Update Fig. 8, table exports, loss-test families, power-curve samples and Supplementary Data S1.

@@ -127,7 +127,7 @@
       ],
       [
         "Frozen wind-speed readings",
-        "At least five consecutive wind-speed readings are identical."
+        "The current wind-speed reading equals each of the four preceding readings."
       ],
       [
         "Missing or invalid data",
@@ -135,7 +135,7 @@
       ],
       [
         "Statistical power anomaly",
-        "For wind speeds of [equation: figures/table_equations/table_2_p1_r5_c2_e1.wmf] m/s, measured power deviates by more than three standard deviations from the turbine-specific mean within its 1 m/s wind-speed bin. The mean and standard deviation are calculated from training data."
+        "For wind speeds of [equation: figures/table_equations/table_2_p1_r5_c2_e1.wmf] m/s, power differs from the turbine’s mean in its 1 m/s bin by more than three standard deviations. Estimate the mean and population standard deviation from valid training observations excluding low-power candidates. Skip bins with fewer than ten such observations or zero variance."
       ]
     ],
     "panels": 1,

@@ -523,13 +523,13 @@
     },
     {
       "path": "scripts/figures/make_fig_nwp_timeline.py",
-      "bytes": 305,
-      "sha256": "1865c2f5593e66b4410b0809ffda4ce4bafb3b597c0296e51538b80a54572e86"
+      "bytes": 8014,
+      "sha256": "5d1bb4903e8c29d2ed3f611d36fdc34ad49c9c3db1f090813afe12eca9fb9105"
     },
     {
       "path": "scripts/figures/public_figures.py",
-      "bytes": 11272,
-      "sha256": "4e84af92508821bd5af85235d4b4255ed9288ced76cb82a11b1dbdecbafa1663"
+      "bytes": 10446,
+      "sha256": "e200c9568c924ebb07d023040c52ea8d4ac47556acc20c3044cf4a26c17b561c"
     },
     {
       "path": "scripts/figures/redraw_common.py",

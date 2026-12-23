@@ -59,10 +59,9 @@ def fig6(paper=False):
  return finish(fig,'fig_6',paper)
 
 def timeline():
- fig,axes=plt.subplots(2,1,figsize=(7,3.8));fig.subplots_adjust(hspace=.9,left=.1,right=.97,top=.88,bottom=.16)
- ax=axes[0];ax.hlines(1,0,33,color=BLUE,lw=5);ax.plot([0],[1],'o',color=RED);ax.set(xlim=(-1,36),ylim=(0,2),xticks=[0,3,9,15,21,27,33],yticks=[],xlabel='Hours from daily 00 UTC initialisation');ax.set_title('(a) Kelmarsh GFS: saved leads 3–33 h',loc='left',fontsize=9);ax.text(3,1.35,'Use the latest run available at the forecast origin',fontsize=8);ax.text(3,.35,'Availability: original S3 LastModified',fontsize=8)
- ax=axes[1];ax.hlines(1,0,24,color=GREY,lw=6);ax.set(xlim=(-1,25),ylim=(0,2),xticks=[],yticks=[]);ax.set_title('(b) Wind Farms A and B: ECMWF fields aligned to valid time',loc='left',fontsize=9);ax.text(0,1.45,'The files do not record issue or availability times.',fontsize=8);ax.text(0,.35,'Operational schedule: manuscript Section 3.1 and Supplementary Section S3.4.',fontsize=8)
- return finish(fig,'fig_7')
+ with plt.rc_context():
+  from make_fig_nwp_timeline import draw_timeline
+  return finish(draw_timeline(),'fig_7')
 
 def attention(item):
  d=read(FILES[item]);strata=list(dict.fromkeys(d.stratum));strata=strata[:1]+strata[1:] if item=='fig_15' else strata[1:]

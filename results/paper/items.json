@@ -594,7 +594,9 @@
     "item": "Fig. 7",
     "id": "fig_7",
     "operation": "redraw_published_source_values",
-    "inputs": [],
+    "inputs": [
+      "scripts/figures/make_fig_nwp_timeline.py"
+    ],
     "outputs": [
       "figures/reproduced/fig_7.png",
       "figures/reproduced/fig_7.svg",
