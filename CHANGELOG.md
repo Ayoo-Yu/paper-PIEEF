@@ -1,5 +1,9 @@
 # Release changes
 
+## R2 quantile head settings, 2026-12-23
+
+- Add the 4 h quantile head architecture and training settings to Table S2. These values match the existing configuration in `configs/r2/quantiles/protocol.json`. The models, scores and Supplementary Data S1 are unchanged.
+
 ## R2 figure and table update, 2026-12-23
 
 - Restore the two-panel ECMWF schedule in Fig. 7 and its plotting script. The six-hour delay is an assumption for Wind Farms A and B.

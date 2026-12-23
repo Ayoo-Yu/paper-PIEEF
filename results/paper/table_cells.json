@@ -937,6 +937,21 @@
         "",
         "Block ending at the forecast origin / power and wind removed together",
         "Probability 0.5 / probability 0.5"
+      ],
+      [
+        "Quantile head (4 h)",
+        "Layer widths / hidden activation",
+        "143 → 96 → 64 → 21 / GELU"
+      ],
+      [
+        "",
+        "Optimiser / learning rate / weight decay",
+        "AdamW / 5×10⁻⁴ to 5×10⁻⁵ (cosine) / 10⁻⁴"
+      ],
+      [
+        "",
+        "Batch size / maximum epochs / early stopping",
+        "16 / 20 / patience 5 on validation pinball loss"
       ]
     ],
     "panels": 1,

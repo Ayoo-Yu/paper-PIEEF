@@ -22,3 +22,6 @@ Training,Historical window / batch size / optimiser,96 steps / 16 / Adam
 ,Huber threshold [equation: figures/table_equations/table_s2_p1_r22_c2_e1.wmf],0.1
 Corruption (Stage 3),Batch probability [equation: figures/table_equations/table_s2_p1_r23_c2_e1.wmf] / anchor and nearest neighbours / block length,0.5 / 1–10 turbines / 4–96 steps (1–24 h)
 ,Block ending at the forecast origin / power and wind removed together,Probability 0.5 / probability 0.5
+Quantile head (4 h),Layer widths / hidden activation,143 → 96 → 64 → 21 / GELU
+,Optimiser / learning rate / weight decay,AdamW / 5×10⁻⁴ to 5×10⁻⁵ (cosine) / 10⁻⁴
+,Batch size / maximum epochs / early stopping,16 / 20 / patience 5 on validation pinball loss
