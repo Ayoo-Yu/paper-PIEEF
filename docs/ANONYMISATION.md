@@ -16,8 +16,7 @@ available for density correction.
 Timestamps, valid measured targets, predictions and event masks retain their
 scientific values. Layout translation preserves relative positions, distances
 and elevation differences within floating-point tolerance. Preprocessing
-coordinates are translated consistently. Source paths and machine tracking
-are removed; code identifiers and configuration keys use public names.
+coordinates are translated consistently. Public inputs use these relative layouts and turbine IDs.
 
 Wind Farm A terrain input is withheld to keep the site anonymous. No A terrain
 raster or terrain-derived grid, mesh, surface, STL or geometry is distributed.
@@ -29,3 +28,8 @@ Figure 6 is regenerated using relative elevation. Its colour scale differs
 from the manuscript figure by a constant offset. Its source omits geographic
 coordinates and absolute elevation. No name mapping or translation origin is
 distributed. Frozen training statistics are retained.
+
+The public checker validates expected turbine identifiers, coordinate origins,
+the structure of the S1 workbook and the published R2 metadata. Screening
+against source identifiers takes place privately. No lookup dictionary of
+original identifiers is needed for the public checks.

@@ -311,10 +311,12 @@ class ACFormerModel(nn.Module):
         n_heads: int = 8,
         n_layers: int = 1,
         nwp_dim: int = TARGET_NWP_DIM,
+        history_flags: bool = False,
     ) -> None:
         super().__init__()
         self.nwp_dim = _weather_dim(nwp_dim)
-        self.hist_dim = 2 + self.nwp_dim
+        self.history_flags = history_flags
+        self.hist_dim = (4 if history_flags else 2) + self.nwp_dim
         self.seq_len = seq_len
         self.patch_kernel = patch_kernel
         self.stride = stride
@@ -408,10 +410,19 @@ class ACFormerModel(nn.Module):
         x_n_hist: torch.Tensor | None = None,
         x_nwp_target: torch.Tensor | None = None,
     ) -> torch.Tensor:
+        if self.history_flags:
+            if x_n_hist is None or x_n_hist.shape[-1] != self.nwp_dim + 2:
+                raise ValueError("The matched ACFormer expects two missing-history flags")
+            flags = x_n_hist[..., -2:]
+            x_n_hist = x_n_hist[..., :-2]
         _check_nwp_inputs(x_p, x_n_hist, x_nwp_target, self.nwp_dim)
         # x_p: [B, C, S, 1]
         bsz, n_turb, _, _ = x_p.shape
         x_hist = _unified_hist(x_p, x_w=x_w, x_n_hist=x_n_hist, nwp_dim=self.nwp_dim)
+        if self.history_flags:
+            x_hist = torch.cat([x_hist, flags], dim=-1)
+        if getattr(self, "trace_inputs", None) is not None:
+            self.trace_inputs(x_hist, x_nwp_target)
         x = self.hist_proj(x_hist).squeeze(-1)
         x_norm = self._revin_norm(x)
 

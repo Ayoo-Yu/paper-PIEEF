@@ -1,7 +1,7 @@
 """Strict saved-prediction reanalysis. Never imports a training entry point.
 
 Time inference and training-seed inference have distinct, explicit estimands.
-All output writers are restricted to the independently created repair directory.
+For the retained R2 families use scripts/check_r2.py and scripts/recompute_dm.py.
 """
 from __future__ import annotations
 
@@ -25,7 +25,7 @@ PROJECT = Path(".")
 SEEDS = (13, 21, 42, 87, 3407)
 S3_SEEDS = (13, 42, 3407)
 S3_CELLS = (("ACFormer", 1), ("ACFormer", 4), ("ACFormer", 16), ("ACFormer", 48),
-            ("ACFormer", 96), ("LightGBM", 48), ("TCN", 96), ("TimesNet", 96))
+            ("LightGBM", 48))
 
 
 def utc():
@@ -256,125 +256,3 @@ def summarize_group(label, pairs):
         diff = [float(getattr(pairs[s][1], attr).mean()-getattr(pairs[s][0], attr).mean()) for s in seeds]
         output["training_seed_tests"][family] = seed_supplement(diff)
     return output
-
-
-def main():
-    start = utc()
-    design = load_json(HERE/"design_fixed.json")
-    print(json.dumps(dict(event="start", utc=start, pid=os.getpid(), design_sha256=sha(HERE/"design_fixed.json"))), flush=True)
-    vf = discover(design["inputs"]["VF_main"], "VF")
-    variants = discover(design["inputs"]["variants"], "variants")
-    original = discover(design["inputs"]["original_revision_baselines"], "original")
-    s3_discovery_issues=[]
-    s3 = discover(design["inputs"]["S3_revision"], "S3",s3_discovery_issues)
-    output_json("S3_source_collision_audit.json",dict(checked_utc=utc(),issues=s3_discovery_issues,
-                policy="quarantine_duplicate_seed_identity_without_choosing_latest_or_best; do_not_block_unrelated_P3_or_original350"))
-    require(len(vf) == 25 and len(variants) == 75 and len(original) == 350, "Frozen VF25/variant75/original350 inventory incomplete")
-    old_p3 = load_json(PLAN/"交付_20261021/02_实验结果/p3_variant_tests.json")
-    family_keys = {(x["group"], x["variant"], int(x["seed"])) for x in old_p3["rows"]}
-    require(set(variants) == family_keys and len(family_keys) == 75, "P3 legacy family membership changed")
-    membership = dict(P3=[list(x) for x in sorted(family_keys)], original_main=sorted({f"{model}:h{h}" for model,h,s in original}),
-                      legacy_P3_source_sha256=sha(PLAN/"交付_20261021/02_实验结果/p3_variant_tests.json"))
-    output_json("family_membership_frozen.json", membership)
-    inputs, cache = [], {}
-    def get(run):
-        key = str(run.directory)
-        if key not in cache:
-            cache[key] = load_saved(run)
-            inputs.append(cache[key].evidence)
-        return cache[key]
-    vf_saved = {(h,s):get(run) for (model,h,s),run in vf.items()}
-    p3_rows, p3_groups = [], []
-    for group, variant in sorted({(g,v) for g,v,s in variants}):
-        pairs = {}
-        for seed in SEEDS:
-            base, candidate = vf_saved[(16,seed)], get(variants[(group,variant,seed)])
-            assert_paired(base, candidate)
-            pairs[seed] = (base,candidate)
-            for family, attr in (("mse", "mse_time"),("mae", "mae_time")):
-                result = inference(getattr(base,attr), getattr(candidate,attr), 16)
-                result.update(hypothesis_id=f"{group}:{variant}:seed{seed}", group=group, variant=variant, seed=seed,
-                              family=family, loss_unit="normalized_squared_error" if family=="mse" else "normalized_absolute_error",
-                              n_valid_cells=base.metric["n_valid_cells"])
-                p3_rows.append(result)
-        p3_groups.append(summarize_group(f"{group}:{variant}", pairs))
-        for seed in SEEDS:
-            cache.pop(str(variants[(group,variant,seed)].directory), None)
-        print(json.dumps(dict(event="P3_group_done",group=group,variant=variant,utc=utc())),flush=True)
-    for family in ("mse","mae"):
-        apply_complete_family([x for x in p3_rows if x["family"]==family],75,"inherited_P3_75_"+family)
-    output_json("p3_conditional_corrected.json",dict(status="complete",rows=p3_rows,unit="75_saved_variant_seed_models_per_loss_family",method_design_sha256=sha(HERE/"design_fixed.json")))
-    output_json("p3_training_seed_supplement.json",dict(status="complete_15_groups",groups=p3_groups,no_new_BH_family=True,no_mean_p=True,no_average_predictions=True))
-    output_csv("p3_conditional_corrected.csv",p3_rows)
-    summary_rows=[]
-    for group in p3_groups:
-        row={key:group[key] for key in ("comparison","seeds","n_seeds","relative_nrmse_gain_pct","relative_nmae_gain_pct")}
-        for side in ("full","candidate"):
-            for metric in ("nrmse","nmae","r2"):
-                for stat in ("mean","sample_sd"):row[f"{side}_{metric}_{stat}"]=group[side][metric][stat]
-        for fam in ("mse","mae"):
-            for key,value in group["training_seed_tests"][fam].items():row[f"{fam}_seed_{key}"]=value
-        summary_rows.append(row)
-    output_csv("p3_training_seed_supplement.csv",summary_rows)
-    main_rows,main_groups=[] ,[]
-    for model,horizon in sorted({(m,h) for m,h,s in original}):
-        pairs={}
-        for seed in SEEDS:
-            base,candidate=vf_saved[(horizon,seed)],get(original[(model,horizon,seed)])
-            assert_paired(base,candidate)
-            pairs[seed]=(base,candidate)
-        group=summarize_group(f"original_revision:{model}:h{horizon}",pairs)
-        group.update(reference="VF",candidate=model,source_group="original_revision_350",horizon=horizon)
-        main_groups.append(group)
-        for fam,attr in (("mse","mse_time"),("mae","mae_time")):
-            # Average independent trained model LOSSES, never predictions.
-            full_loss=np.mean([getattr(pairs[s][0],attr) for s in SEEDS],axis=0)
-            baseline_loss=np.mean([getattr(pairs[s][1],attr) for s in SEEDS],axis=0)
-            # Main table direction: candidate is VF, reference is the baseline.
-            result=inference(baseline_loss,full_loss,horizon)
-            result.update(hypothesis_id=f"{model}:h{horizon}",family=fam,baseline=model,horizon=horizon,seeds=list(SEEDS),
-                          source_group="original_revision_350",candidate="VF",loss_unit="normalized_squared_error" if fam=="mse" else "normalized_absolute_error",
-                          multiplicity="original_main_70_MSE" if fam=="mse" else "supplementary_MAE_raw_no_new_BH_family")
-            main_rows.append(result)
-        print(json.dumps(dict(event="original_main_cell_done",model=model,horizon=horizon,utc=utc())),flush=True)
-        for seed in SEEDS:
-            cache.pop(str(original[(model,horizon,seed)].directory), None)
-    apply_complete_family([x for x in main_rows if x["family"]=="mse"],70,"original_main_70_MSE")
-    output_json("original_revision_main_70_corrected.json",dict(status="complete",model_horizon_comparisons=70,matched_original_baseline_artifacts=350,
-                  rows=main_rows,descriptive_groups=main_groups,reference_model="VF",MSE_BH_family_size=70,MAE_BH_applied=False,
-                  inference_conditional_on_trained_models=True,no_new_training=True))
-    output_csv("original_revision_main_70_corrected.csv",main_rows)
-    s3_rows=[]
-    for model,horizon in S3_CELLS:
-        available=[s for s in S3_SEEDS if (model,horizon,s) in s3]
-        row=dict(model=model,horizon=horizon,source_group="S3_baselines_revision",required_common_seeds=list(S3_SEEDS),available_seeds=available,
-                 missing_seeds=sorted(set(S3_SEEDS)-set(available)),same_loss_training_implementation_certified=False,
-                 training_fairness_caveat="Requires independent training source/loss audit; matching predictions do not prove identical training objective.",BH_applied=False)
-        if set(available)!=set(S3_SEEDS):
-            row.update(status="waiting_incomplete_three_common_seeds");s3_rows.append(row);continue
-        pairs={}
-        try:
-            for seed in S3_SEEDS:
-                base,candidate=vf_saved[(horizon,seed)],get(s3[(model,horizon,seed)])
-                assert_paired(base,candidate);pairs[seed]=(base,candidate)
-        except ValueError as exc:
-            row.update(status="waiting_pairing_or_protocol_rejected",reason=str(exc));s3_rows.append(row);continue
-        row.update(status="complete_exact_evaluation_pairing_conditional_not_training_fairness_certified",summary=summarize_group(f"S3_revision:{model}:h{horizon}",pairs),time_tests={})
-        for fam,attr in (("mse","mse_time"),("mae","mae_time")):
-            full_loss=np.mean([getattr(pairs[s][0],attr) for s in S3_SEEDS],axis=0)
-            baseline_loss=np.mean([getattr(pairs[s][1],attr) for s in S3_SEEDS],axis=0)
-            row["time_tests"][fam]=inference(baseline_loss,full_loss,horizon)
-        s3_rows.append(row)
-    output_json("S3_revision_readiness_and_conditional.json",dict(checked_utc=utc(),rows=s3_rows,source_group_separate_from_original70=True,
-                  global_status="waiting_entire_S3_24_and_independent_training_audit",legacy_huber_7493_excluded=True,source_discovery_issues=s3_discovery_issues))
-    output_json("input_provenance.json",dict(checked_utc=utc(),sources=inputs,count=len(inputs),design_sha256=sha(HERE/"design_fixed.json"),frozen_helper_sha256=sha(HERE/"revision_statistics_frozen.py")))
-    output_json("run_receipt.json",dict(status="completed_with_explicit_S3_waiting",started_utc=start,completed_utc=utc(),pid=os.getpid(),
-                  P3_actual_variants=75,P3_conditional_rows=150,P3_seed_groups=15,original_revision_baseline_artifacts=350,original_main_cells=70,
-                  S3_complete_evaluation_cells=sum(x["status"].startswith("complete_") for x in s3_rows),S3_waiting_cells=sum(x["status"].startswith("waiting_") for x in s3_rows),
-                  original_deliverables_modified=False,training_or_inference_executed=False,score_selection_performed=False,
-                  local_CUDA=os.environ["CUDA_VISIBLE_DEVICES"],local_threads=2))
-    print(json.dumps(dict(event="completed",utc=utc(),sources=len(inputs))),flush=True)
-
-
-if __name__ == "__main__":
-    main()

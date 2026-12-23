@@ -1,0 +1,16 @@
+{
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+  "gpu": "NVIDIA GeForce RTX 4070 SUPER",
+  "python": "3.10.19",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "n_threads": 1,
+  "interop_threads": 1,
+  "numpy": "2.2.6",
+  "lightgbm": "4.6.0",
+  "input_dtype": "float32",
+  "tf32_matmul": false,
+  "matmul_precision": "highest",
+  "timer": "QueryPerformanceCounter()",
+  "protocol_sha256": "c375ce230473dda6e79087b9426069df95db9939fca61a05af07fc962d960478"
+}

@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "Please cite the manuscript and this software/data release."
 title: "A physics-guided framework for robust wind power forecasting under non-ideal observations"
 type: software
-version: "r1-submission-20261103"
-date-released: 2026-11-03
+version: "r2-revision-20261223"
+date-released: 2026-12-23
 authors:
   - family-names: Yu
     given-names: Zhongze
@@ -12,4 +12,4 @@ authors:
     email: liuzhenqing@hust.edu.cn
 repository-code: "https://github.com/Ayoo-Yu/paper-PIEEF"
 license: MIT
-abstract: "Code, anonymised operational data and reported results for Energy manuscript EGY-D-26-13020 R1. Manuscript under submission; no publication DOI assigned here."
+abstract: "Code, configurations, anonymised evaluation data and results for the second revision of Energy manuscript EGY-D-26-13020."

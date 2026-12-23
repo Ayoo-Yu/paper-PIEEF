@@ -1,0 +1,321 @@
+[
+  {
+    "name": "normal",
+    "kind": "normal"
+  },
+  {
+    "name": "missing_power_1t_1h",
+    "kind": "missing",
+    "channels": "power",
+    "turbine_count": 1,
+    "duration_hours": 1,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_both_1t_1h",
+    "kind": "missing",
+    "channels": "both",
+    "turbine_count": 1,
+    "duration_hours": 1,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_power_3t_1h",
+    "kind": "missing",
+    "channels": "power",
+    "turbine_count": 3,
+    "duration_hours": 1,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_both_3t_1h",
+    "kind": "missing",
+    "channels": "both",
+    "turbine_count": 3,
+    "duration_hours": 1,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_power_6t_1h",
+    "kind": "missing",
+    "channels": "power",
+    "turbine_count": 6,
+    "duration_hours": 1,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_both_6t_1h",
+    "kind": "missing",
+    "channels": "both",
+    "turbine_count": 6,
+    "duration_hours": 1,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_power_10t_1h",
+    "kind": "missing",
+    "channels": "power",
+    "turbine_count": 10,
+    "duration_hours": 1,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_both_10t_1h",
+    "kind": "missing",
+    "channels": "both",
+    "turbine_count": 10,
+    "duration_hours": 1,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_power_1t_4h",
+    "kind": "missing",
+    "channels": "power",
+    "turbine_count": 1,
+    "duration_hours": 4,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_both_1t_4h",
+    "kind": "missing",
+    "channels": "both",
+    "turbine_count": 1,
+    "duration_hours": 4,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_power_3t_4h",
+    "kind": "missing",
+    "channels": "power",
+    "turbine_count": 3,
+    "duration_hours": 4,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_both_3t_4h",
+    "kind": "missing",
+    "channels": "both",
+    "turbine_count": 3,
+    "duration_hours": 4,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_power_6t_4h",
+    "kind": "missing",
+    "channels": "power",
+    "turbine_count": 6,
+    "duration_hours": 4,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_both_6t_4h",
+    "kind": "missing",
+    "channels": "both",
+    "turbine_count": 6,
+    "duration_hours": 4,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_power_10t_4h",
+    "kind": "missing",
+    "channels": "power",
+    "turbine_count": 10,
+    "duration_hours": 4,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_both_10t_4h",
+    "kind": "missing",
+    "channels": "both",
+    "turbine_count": 10,
+    "duration_hours": 4,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_power_1t_12h",
+    "kind": "missing",
+    "channels": "power",
+    "turbine_count": 1,
+    "duration_hours": 12,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_both_1t_12h",
+    "kind": "missing",
+    "channels": "both",
+    "turbine_count": 1,
+    "duration_hours": 12,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_power_3t_12h",
+    "kind": "missing",
+    "channels": "power",
+    "turbine_count": 3,
+    "duration_hours": 12,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_both_3t_12h",
+    "kind": "missing",
+    "channels": "both",
+    "turbine_count": 3,
+    "duration_hours": 12,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_power_6t_12h",
+    "kind": "missing",
+    "channels": "power",
+    "turbine_count": 6,
+    "duration_hours": 12,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_both_6t_12h",
+    "kind": "missing",
+    "channels": "both",
+    "turbine_count": 6,
+    "duration_hours": 12,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_power_10t_12h",
+    "kind": "missing",
+    "channels": "power",
+    "turbine_count": 10,
+    "duration_hours": 12,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_both_10t_12h",
+    "kind": "missing",
+    "channels": "both",
+    "turbine_count": 10,
+    "duration_hours": 12,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_power_1t_24h",
+    "kind": "missing",
+    "channels": "power",
+    "turbine_count": 1,
+    "duration_hours": 24,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_both_1t_24h",
+    "kind": "missing",
+    "channels": "both",
+    "turbine_count": 1,
+    "duration_hours": 24,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_power_3t_24h",
+    "kind": "missing",
+    "channels": "power",
+    "turbine_count": 3,
+    "duration_hours": 24,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_both_3t_24h",
+    "kind": "missing",
+    "channels": "both",
+    "turbine_count": 3,
+    "duration_hours": 24,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_power_6t_24h",
+    "kind": "missing",
+    "channels": "power",
+    "turbine_count": 6,
+    "duration_hours": 24,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_both_6t_24h",
+    "kind": "missing",
+    "channels": "both",
+    "turbine_count": 6,
+    "duration_hours": 24,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_power_10t_24h",
+    "kind": "missing",
+    "channels": "power",
+    "turbine_count": 10,
+    "duration_hours": 24,
+    "step_minutes": 15
+  },
+  {
+    "name": "missing_both_10t_24h",
+    "kind": "missing",
+    "channels": "both",
+    "turbine_count": 10,
+    "duration_hours": 24,
+    "step_minutes": 15
+  },
+  {
+    "name": "frozen_both_1t_1h",
+    "kind": "frozen",
+    "channels": "both",
+    "turbine_count": 1,
+    "duration_hours": 1,
+    "step_minutes": 15
+  },
+  {
+    "name": "frozen_both_3t_1h",
+    "kind": "frozen",
+    "channels": "both",
+    "turbine_count": 3,
+    "duration_hours": 1,
+    "step_minutes": 15
+  },
+  {
+    "name": "frozen_both_1t_4h",
+    "kind": "frozen",
+    "channels": "both",
+    "turbine_count": 1,
+    "duration_hours": 4,
+    "step_minutes": 15
+  },
+  {
+    "name": "frozen_both_3t_4h",
+    "kind": "frozen",
+    "channels": "both",
+    "turbine_count": 3,
+    "duration_hours": 4,
+    "step_minutes": 15
+  },
+  {
+    "name": "wind_drift_0.5ms_4h",
+    "kind": "drift",
+    "channels": "wind",
+    "drift_ms": 0.5,
+    "duration_hours": 4,
+    "turbine_count": 1,
+    "step_minutes": 15
+  },
+  {
+    "name": "wind_drift_1ms_4h",
+    "kind": "drift",
+    "channels": "wind",
+    "drift_ms": 1.0,
+    "duration_hours": 4,
+    "turbine_count": 1,
+    "step_minutes": 15
+  },
+  {
+    "name": "wind_drift_2ms_4h",
+    "kind": "drift",
+    "channels": "wind",
+    "drift_ms": 2.0,
+    "duration_hours": 4,
+    "turbine_count": 1,
+    "step_minutes": 15
+  }
+]

@@ -1,10 +1,108 @@
-# Reproducing reported items
+# Reproduction guide for the second revision
 
-Run `python scripts/reproduce.py --all --from-results` from the repository root.
-The entry point exports frozen table cells and source-based quantitative views without training.
-Paper snapshots remain in `figures/paper/`; portable redraw layouts may differ.
-Editable schematic SVGs are copied as source exports; original EMF snapshots are retained.
-The original Table 7 raw per-run timing logs were not retained.
+Run commands from the repository root in a Python 3.10 environment with `requirements.txt` installed. The release was tested with PyTorch 2.5.1, NumPy 2.2.6 and pandas 2.3.3. CUDA 12.1 was used for neural-network replay. The CPU checks run without a GPU. Run Python with assertions enabled.
+
+## 1. Verify the files and inspect the results
+
+```sh
+python scripts/verify_release.py
+python scripts/check_r2.py
+python scripts/reproduce.py --all --from-results
+```
+
+The first command compares the tracked files with the public manifest. The second checks the data behind the revised comparisons, intervals, timing and ablations. The third exports stored results without fitting or downloading anything. It writes to `artifacts/reproduction/` and records digests in `artifacts/reproduction/report.json`. The [archived report](../results/reproduction_report.json) describes the reference export. Fonts, plotting software and platform can affect regenerated images.
+
+Use `python scripts/download_release_assets.py --extract` for all six archives, or select files as shown below. The downloader verifies both the ZIP digest and member digests. For offline use, copy the ZIP files to `assets/` and add `--offline`. A mismatched file triggers an error. Use an empty directory if you already have archives from the first release.
+
+| Archive | Contents |
+| --- | --- |
+| `pieef_wind_farm_A.zip` | 20 original PI-EEF runs in `h001`, `h004`, `h016` and `h048`. Each run contains weights, preprocessing, indexed predictions and targets, a validity mask, metrics and the data protocol. |
+| `pieef_kelmarsh.zip` and `pieef_wind_farm_B.zip` | Nine PI-EEF runs per site in `h001`, `h004` and `h016`. Site-specific models and preprocessing. |
+| `kelmarsh_auxiliary_scada.zip` | Auxiliary signals for the Kelmarsh analysis. |
+| `r2_4h.zip` | Nine matched models with full point predictions and targets, three quantile heads, original point backbones and test event labels. |
+| `r2_losses.zip` | Per-origin squared and absolute losses, counts, origins and target times for four forecast horizons. |
+
+## 2. Recalculate the benchmark tests
+
+```sh
+python scripts/download_release_assets.py --extract --only r2_losses.zip
+python scripts/recompute_dm.py
+python scripts/check_r2.py --section statistics
+```
+
+Each `losses_H.npz` file uses a 15 min step. The `original_MODEL` and `huber_MODEL` arrays have axes seed, loss and test origin. The original seed order is 13, 21, 42, 87, 3407. Huber and its paired PI-EEF comparator use 13, 42, 3407. The first two loss channels are MSE and MAE in normalised power, with conversion to double precision before subtraction. The final two channels retain the corresponding alternative arithmetic precision for cross-checking. The code uses the first two. `counts` gives the number of valid turbine targets at each origin.
+
+`recompute_dm.py` averages paired loss differences over seeds at each origin, calculates the DM statistic with the HLN correction and a Bartlett HAC variance, and computes 95% intervals using 2,000 circular block bootstrap replicates. Negative loss differences favour PI-EEF. Squared and absolute loss use separate Benjamini–Hochberg families of 56 tests each for the benchmark and five each for Huber. The output is `artifacts/dm_recomputed.csv`. The checks cover the unrounded differences and confidence limits as well as the decisions in Fig. 8 and Table S4.
+
+## 3. Trace the 4 h comparisons
+
+```sh
+python scripts/download_release_assets.py --extract --only pieef_wind_farm_A.zip r2_4h.zip
+python scripts/run_frozen_inference.py --run-dir assets/pieef_wind_farm_A/h016/seed_13 --windows 208
+python scripts/check_r2.py --assets
+python experiments/matched/run.py check all 13 --device cpu
+python experiments/matched/check_weights.py
+python experiments/quantiles/check_weights.py
+```
+
+The `check` command compares the actual packed inputs on three batches. The weight checks independently apply each fault at eight test origins on CPU, including the unmodified reference. With `--assets`, the result checker also recalculates all matched point errors from the archived 7,604 × 29 arrays.
+
+| Table S14 condition | PI-EEF | Baseline | Where to inspect |
+| --- | --- | --- | --- |
+| Original loss | Original main model | Original ACFormer or LightGBM | `configs/paper/`, `configs/main_baselines/`, `results/r2/benchmark/scores_4h.csv` |
+| Huber loss | Same original model | Huber-retrained ACFormer | `configs/huber_retrained/`, `results/r2/benchmark/huber_4h.csv` |
+| Matched | Refit | Refit ACFormer or LightGBM | `configs/r2/matched/`, `results/r2/matched/by_seed.csv`, `assets/r2_4h/matched/` |
+
+All five rows of S14 use three seeds. `results/r2/matched/paired_600.csv` pairs point errors by baseline, training condition, seed and scenario. A lower error counts as a win after averaging over the three seeds for that scenario. The 39 injected scenarios have equal weight. The unmodified control is separate. S13 uses all five original seeds and 15 models.
+
+`configs/r2/matched/train_SEED.npz` gives the anchor, number of turbines, start index, duration and affected channels for one fixed corrupted copy of each training origin. Its clean copy has equal weight. The same supervised examples and removal indicators reach all three models. PI-EEF keeps its clean pretraining stages. `test.npz` and `scenarios.json` fix the common test cases. `results/r2/matched/identical_inputs.csv` records the post-packing checksums. Scores use the 220,401 valid turbine targets per seed and scenario.
+
+## 4. Regenerate the four-hour predictions
+
+The following examples use seed 13. Repeat with 42 and 3407 for the other runs. Each command writes a new model-specific directory under `artifacts/`. To repeat a run without touching a prior output, supply a fresh `--out` directory. Use `--device cpu` when CUDA is unavailable. Full neural-network replay is much faster with CUDA.
+
+```sh
+python experiments/matched/run.py replay PI-EEF 13
+python experiments/matched/run.py replay ACFormer 13
+python experiments/matched/run.py replay LightGBM 13 --device cpu --jobs 3
+python experiments/quantiles/evaluate.py replay 13
+```
+
+The first three commands load trained weights, generate 40 point-prediction matrices for each model and compare the errors with the archive. The fourth loads an original, frozen four-hour PI-EEF model from `assets/r2_4h/original/` and the corresponding head from `assets/r2_4h/heads/`. It generates 21 ordered quantiles at each target. Allow about 0.8 GB of output per seed for the quantiles alone.
+
+The head takes the post-graph representation, calibrated speed, target weather, physical power and the frozen point prediction. It learns on training windows only. `experiments/quantiles/probability_scores.py` integrates the pinball loss of the piecewise-linear quantile function with flat tails. CRPS and interval widths are percentages of rated power. Reported coverage includes both endpoints.
+
+`results/r2/quantiles/S1_rows.csv` maps every row to a pair of keys, `kind` and `scenario`. The unmodified all-target control and the event-free subset both use the scenario name `normal` and have different kinds. The four measured-event subsets partition the unmodified targets. The 39 injected faults use all valid targets. Point results in columns C–F of S1 use the original five seeds. Probability columns G–K average the three heads.
+
+## 5. Recalculate or measure timing
+
+```sh
+python scripts/check_r2.py --section timing
+python experiments/timing/bench.py check
+```
+
+The first command reconstructs Table 7 from `results/r2/timing/timings.csv`. One window covers all 29 turbines. In each device, model and batch-size group the latency is the median of 600 timed calls, with ten warm-up calls excluded per seed and round. Throughput equals 9,600 full-farm windows divided by total measured batch-16 time in seconds. Inputs are already on the target device. The measured interval includes the point prediction and its non-negative floor. The script synchronises CUDA before and after each timed call. CPU inference is single-threaded.
+
+The second command checks the inference path using the matched archive. `python experiments/timing/bench.py run` makes a new measurement on a machine with CUDA. It writes `artifacts/timing/`, which must be new. The numbers depend on the hardware and current load. The published table always uses the archived calls.
+
+## 6. Optional refitting
+
+The following examples train new models. They are separate from all release checks. The tree design matrix alone requires roughly 9.5 GB, plus training overhead. Batch and optimiser settings are in the supplied configurations and training scripts.
+
+```sh
+python experiments/matched/run.py run PI-EEF 13 --out artifacts/refit
+python experiments/matched/run.py run ACFormer 13 --out artifacts/refit
+python experiments/matched/run.py run LightGBM 13 --jobs 12 --out artifacts/refit
+python experiments/quantiles/fit.py probe 13 --device cpu
+python experiments/quantiles/fit.py fit 13 --out artifacts/refit_heads
+python experiments/quantiles/evaluate.py evaluate 13 --out artifacts/refit_heads
+```
+
+New training runs can differ numerically. The original benchmark baselines have code, configurations and seed-level scores. Their historical weights are outside this release. Some older analysis helpers refer to historical run directories. The commands above operate on the public inputs and require none of those directories. To check the public layouts after extracting all model archives, run `python scripts/verify_anonymisation.py --assets`.
+
+## Item-level exports
+
+The output column below is relative to `artifacts/reproduction/`.
 
 | Item | Actual regenerated outputs | Command |
 |---|---|---|

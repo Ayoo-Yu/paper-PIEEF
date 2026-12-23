@@ -1,34 +1,27 @@
 # Method and protocol
 
-Individual configurations identify the model, horizon, seed and experiment
-family. The final main model uses reconstruction, weather calibration and
-forecasting, structured forecasting corruption, normalised graph attention
-and an observation anchor. The legacy namespace supports the earlier controlled
-comparison. CFD and graph-ablation switches describe additional experiments.
+## Data alignment
 
-Main A has five horizons and five seeds; the extension sites have three horizons
-and three seeds. Splits are chronological 70%/10%/20%. Normalisation uses only
-the training period. Invalid historical inputs are filled causally. Targets
-remain valid measured power and retain validity masks. Candidate events describe
-observations and do not establish their operational cause. A uses 100-m target
-wind speed and 10-m graph direction; Kelmarsh/B use the configured 100-m vector.
-SCADA power is kW; reported normalised scores are fractions of capacity.
-The fixed 39 evaluation faults and training-time corruption are distinct.
-Time-series DM/HAC tests and seed-paired tests retain their respective families.
+Each farm is fitted separately with chronological 70%/10%/20% training, validation and test splits. Normalisation uses the training period. Historical filling is causal and validity masks preserve the measured targets. SCADA power is in kW. Scores are normalised by rated capacity and reported in percent unless the file specifies fractions. Candidate events describe the observations. They do not establish their operational cause.
 
-Kelmarsh contains daily GFS runs initialised at 00 UTC: 367 runs spanning
-2023-12-31 to 2024-12-31, leads 3–33 h. Availability times come from the original
-S3 LastModified. At each origin the latest run available at the origin is used.
-Frozen point extracts and the final vintage cube are provided; the complete
-global GRIB archive is not included.
+Wind Farm A uses 100 m wind speed and the 10 m vector for graph direction. Kelmarsh and Wind Farm B use the configured 100 m vector. The original Wind Farm A benchmark uses four horizons (1, 4, 16 and 48 quarter-hour steps) and five seeds (13, 21, 42, 87 and 3407). The extension farms use three horizons (1, 4 and 16 steps) and three seeds (13, 42 and 3407).
 
-Wind Farms A/B use an author-prepared ECMWF archive aligned to target valid
-time. The files do not record issue or availability times. Refer to manuscript
-Section 3.1 and Supplementary Section S3.4 for the operational schedule. The
-loader preserves the archive values without inferring missing timestamps.
+Wind Farms A and B use ECMWF archives aligned to valid time. Issue and receipt timestamps are absent. The schedule in Section 3.1 and Supplementary Section S3.4 is the basis for the reported horizons. The public loader preserves those archived values. Kelmarsh uses GFS runs initialised daily at 00 UTC. The latest run available at each origin is selected using the stored S3 LastModified times. The point extracts and forecast-vintage cube are included.
 
-Results export consumes frozen sources without training. The public CPU demo
-checks synthetic inference only. Frozen-model checks use the released data and
-weights. Software changes may cause small floating-point differences; build
-validation records the observed error. Table 7 summary values are supplied,
-but raw per-run timing logs were not retained. No replacement timings are made.
+## Training and evaluation
+
+The PI-EEF implementation combines reconstruction, wind-speed calibration and power forecasting. Main-model settings include the physical curve, graph attention, observation anchor and structured forecasting corruption. The original experiment uses the settings under `configs/paper/` and `configs/main_baselines/`.
+
+The matched comparison uses two explicit removal indicators, one for historical power and one for wind speed. All three supervised predictors receive identical clean and corrupted examples. The fixed training plan is separate from the test fault plan. In the ordered-quantile experiment the original PI-EEF weights remain frozen. The head uses dynamic training-time corruption. Its features and training controls are specified in [the quantile protocol](../configs/r2/quantiles/protocol.json).
+
+The 39 injected scenarios include 32 missing-data cases, four sensor freezes and three wind-speed drifts. A 24 h outage covers 96 historical steps. All revised fault comparisons use a 4 h lead. The injected results use full-farm targets. The measured-event groups partition the targets of the unmodified control.
+
+## Statistical units
+
+The original point benchmark averages errors over five seeds. The Huber and matched comparisons and the quantile heads use three. Scenario wins use strict inequalities on seed means. Forecast loss tests use paired differences by origin with serial dependence accounted for. Seed-level ablations instead compare the five paired fits. Their test families are retained separately. Fifteen variants contribute two loss measures each to the 30-test family. The spatial aggregation comparison uses its own two-metric family.
+
+In S1, `Physics_regimes` contains five rows per variant, regime, bin and metric combination. Fourteen of the 252 combinations have no valid targets. Empty error cells are not zeros. In `Faults_39`, the measured-event groups contain 191,205, 22,578, 6,524 and 94 valid targets. The smallest group should be interpreted descriptively.
+
+## Frozen model replay
+
+`scripts/run_frozen_inference.py` recomputes the training statistics and checks the stored values before applying them. Weather mean and scale differences are limited to eight floating-point epsilons times the respective training scale to accommodate roundoff in derived wind fields. Turbine order, SCADA wind statistics, targets and timestamps are checked separately. Training continues to compute its own statistics. See the [reproduction guide](REPRODUCING.md) for the entry points and output paths.

@@ -1,0 +1,39 @@
+{
+  "description": "Wind Farm A, matched 4 h supervised forecast comparison",
+  "models": [
+    "PI-EEF",
+    "ACFormer",
+    "LightGBM"
+  ],
+  "seeds": [
+    13,
+    42,
+    3407
+  ],
+  "horizon_steps": 16,
+  "history_steps": 96,
+  "turbines": 29,
+  "channels": [
+    "power",
+    "wind",
+    "12 weather fields",
+    "removed_power",
+    "removed_wind"
+  ],
+  "feature_count": 1548,
+  "training": "One clean window and one fixed corrupted copy per training origin. Same history flags, replacements, sample order and valid targets across the three forecasting models. Stage 1 and 2 PI-EEF pretraining uses the original clean loader.",
+  "objectives": {
+    "PI-EEF": "see source_config.train and the stage-3 objective in src/pieef/train_main.py",
+    "ACFormer": "L1",
+    "LightGBM": "squared error"
+  },
+  "testing": "Unmodified reference and 39 scenarios. Test fault seed 2026. Average the three per-seed scores per scenario, then average the 39 scenarios equally. Use strict < for wins.",
+  "configs": "runs/{model}_{seed}/config.json records the original configuration, matched history and input digests. trained.json records the fitted model, including effective tree options. The explicit run seed overrides the list in the inherited template.",
+  "shared_inputs": {
+    "inputs.npz": "7ed322541a7d26deccb0d87db24264ecc9f172aa1c42ea33b9f8968bd3f3705d",
+    "test.npz": "22757b8af56eb64ee6ad6358eb3c5b5e1498ed826bca858a137d0b22cac56cec",
+    "train_13.npz": "1c58f3cfff9e16547d53d86a9ff55ad630e044f498e9655a8888ea6813c15447",
+    "train_3407.npz": "4d3d78ab11be4b30cf022908e41740a1c6ae19a508d10f6673f658e815c0bb46",
+    "train_42.npz": "93e8123a50ea86c046d336e5bcdadf6963042ed83d915f9b6cf66eb638764b41"
+  }
+}

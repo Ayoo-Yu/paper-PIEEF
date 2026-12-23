@@ -1,26 +1,86 @@
 #!/usr/bin/env python3
-"""Check public tree/member names and text for reserved private identifiers.
-The full internal release audit additionally inspects numerical and binary data.
+"""Check the public site labels, relative layouts and release metadata.
+
+Private identifier dictionaries stay outside the public repository. These
+structural checks complement, and cannot replace, the private-source review.
 """
 from pathlib import Path
+import argparse
+import csv
 import json
-import re
 import zipfile
-ROOT=Path(__file__).resolve().parents[1]
-# Encoded to avoid introducing prohibited original names into the release.
-WORDS=tuple(bytes.fromhex(value).decode('utf-8') for value in (
-'44616d75','444d53','646d73','5a68757975616e7869','5a5958','7a7978',
-'e5a4a7e5b995e5b1b1','e7abb9e59bade8a5bf','32342e305f3130332e33','4e323945313134'))
-PATTERN=re.compile('|'.join(re.escape(word) for word in WORDS))
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def layout(site, count):
+    path = ROOT / f"data/wind_farm_{site}/turbines.csv"
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    ids = [f"T{i:02}" for i in range(1, count + 1)]
+    assert [r["turbine_id"] for r in rows] == ids
+    assert not {"latitude", "longitude", "latitude_deg", "longitude_deg"} & set(rows[0])
+    matrix = np.array([[float(row[k]) for k in ["x_coord", "y_coord", "elevation_m"]] for row in rows])
+    np.testing.assert_array_equal(matrix.min(axis=0), np.zeros(3))
+    if site == "B":
+        assert {r["model"] for r in rows} == {"type_01", "type_02"}
+    return ids, matrix[:, :2]
+
+
+def check_arrays(path, ids, coords):
+    with np.load(path, allow_pickle=False) as data:
+        np.testing.assert_array_equal(data["turbine_ids"].astype(str), ids)
+        if "coords" in data:
+            np.testing.assert_allclose(data["coords"], coords, rtol=0, atol=0.002)
+        for name in data.files:
+            assert data[name].dtype.kind != "O"
+
+
+def check_keys(obj):
+    if isinstance(obj, dict):
+        reserved = {"host", "hostname", "username", "node_name", "home", "personal_email"}
+        assert not reserved.intersection(obj.keys())
+        for value in obj.values():
+            check_keys(value)
+    elif isinstance(obj, list):
+        for value in obj:
+            check_keys(value)
+
+
 def main():
-    hits=[]
-    for path in ROOT.rglob('*'):
-        if not path.is_file() or '.git' in path.relative_to(ROOT).parts:
-            continue
-        relative=path.relative_to(ROOT).as_posix()
-        if PATTERN.search(relative): hits.append(relative)
-        raw=path.read_bytes()
-        if PATTERN.search(raw.decode('utf-8',errors='ignore')):hits.append(relative)
-    print(json.dumps({'passed':not hits,'hits':hits},indent=2))
-    if hits:raise SystemExit(1)
-if __name__=='__main__':main()
+    if not __debug__:
+        raise RuntimeError("Run without -O")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--assets", action="store_true", help="Check A, B and R2 4 h archives after extraction"
+    )
+    args = parser.parse_args()
+    locations = {"A": layout("A", 29), "B": layout("B", 72)}
+    check_arrays(ROOT / "configs/r2/matched/inputs.npz", *locations["A"])
+    for directory in ["configs/r2", "results/r2"]:
+        for file in (ROOT / directory).rglob("*.json"):
+            check_keys(json.loads(file.read_text(encoding="utf-8-sig")))
+    with zipfile.ZipFile(ROOT / "results/Supplementary_Data_S1.xlsx") as book:
+        for name in book.namelist():
+            assert not name.startswith(("docProps/", "xl/externalLinks/", "xl/embeddings/"))
+            if name.endswith(".rels"):
+                assert b'TargetMode="External"' not in book.read(name)
+    if args.assets:
+        for folder, site, count in [
+            ("pieef_wind_farm_A", "A", 20),
+            ("pieef_wind_farm_B", "B", 9),
+            ("r2_4h/matched", "A", 9),
+        ]:
+            directory = ROOT / "assets" / folder
+            for name in ("preprocessing.npz", "predictions.npz"):
+                files = list(directory.rglob(name))
+                assert len(files) == count
+                for f in files:
+                    check_arrays(f, *locations[site])
+        check_arrays(ROOT / "assets/r2_4h/original/truth.npz", *locations["A"])
+    print("Public identifiers, relative layouts and R2 metadata verified.")
+
+
+if __name__ == "__main__":
+    main()

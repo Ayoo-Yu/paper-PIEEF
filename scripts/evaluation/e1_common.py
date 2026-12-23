@@ -154,7 +154,7 @@ def add_paths(parser):
     parser.add_argument('--data-root', type=Path, default=DATA)
     parser.add_argument('--reference-root', type=Path, default=E)
     parser.add_argument('--output-root', type=Path, default=OUTPUT)
-    parser.add_argument('--horizon', type=int, choices=(16, 96), default=16)
+    parser.add_argument('--horizon', type=int, choices=(16,), default=16)
 
 
 def gate_dir(output, horizon):

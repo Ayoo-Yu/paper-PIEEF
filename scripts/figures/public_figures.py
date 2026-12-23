@@ -1,14 +1,14 @@
 """Portable redraws of the frozen, published figure source values.
 
 No training, model inference, record sampling, or new hypothesis tests occur.
-Paper exports are retained in figures/paper. Redraws use figures/reproduced.
+Paper exports are retained in figures/paper. Redraws go to artifacts/reproduction/figures/reproduced.
 The scientific observations and stored statistics are unchanged; layout can differ.
 """
 from pathlib import Path
 import os,sys,json
 sys.dont_write_bytecode=True
 ROOT=Path(__file__).resolve().parents[2]
-os.environ.setdefault('MPLCONFIGDIR',str(ROOT/'.cache/matplotlib'))
+os.environ.setdefault('MPLCONFIGDIR',str(ROOT/'artifacts/matplotlib'))
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -19,19 +19,21 @@ from matplotlib.patches import FancyArrowPatch
 from PIL import Image
 SRC=ROOT/'results/paper/source'
 PAPER=ROOT/'figures/paper'
-OUT=ROOT/'figures/reproduced'
-plt.rcParams.update({'font.family':'serif','font.serif':['Times New Roman','DejaVu Serif'],'font.size':8,'axes.labelsize':9,'xtick.labelsize':7,'ytick.labelsize':7,'axes.linewidth':.8,'xtick.direction':'in','ytick.direction':'in','svg.fonttype':'none','pdf.fonttype':42,'legend.frameon':False,'savefig.facecolor':'white'})
+OUT=ROOT/'artifacts/reproduction/figures/reproduced'
+plt.rcParams.update({'font.family':'serif','font.serif':['Times New Roman','DejaVu Serif'],'font.size':8,'axes.labelsize':9,'xtick.labelsize':7,'ytick.labelsize':7,'axes.linewidth':.8,'xtick.direction':'in','ytick.direction':'in','svg.fonttype':'none','svg.hashsalt':'PI-EEF-R2','pdf.fonttype':42,'legend.frameon':False,'savefig.facecolor':'white'})
 BLUE='#2166AC';RED='#B2182B';GREY='#BABABA'
 PALETTE=[BLUE,RED,GREY,'#4393C3','#D6604D','#4D4D4D']
-FILES={'fig_8':'fig7_benchmark_heatmap_data.csv','fig_9':'fig8_robustness_components_data.csv','fig_10':'fig09_physics_boxplots_plotted_values.csv','fig_11':'fig10_gradient_densities_plotted_values.csv','fig_12':'faults_values.csv','fig_13':'Fig12_events_black_frame_plotted_values.csv','fig_14':'fig9_physical_curves_v3_data.csv','fig_15':'fig15_figS1_node_data.csv','fig_s1':'fig15_figS1_node_data.csv','fig_s2':'figS_ti_power_curves_data.csv','fig_s3':'figS_ti_errors_data.csv','fig_s4':'figS_ti_attention_data.csv','fig_s5':'figS_yaw_power_data.csv','fig_s6':'figS_cfd_lookup_data.csv','fig_s7':'figS_cfd_checks_data.csv'}
+FILES={'fig_9':'fig8_robustness_components_data.csv','fig_10':'fig09_physics_boxplots_plotted_values.csv','fig_11':'fig10_gradient_densities_plotted_values.csv','fig_12':'faults_values.csv','fig_13':'Fig12_events_black_frame_plotted_values.csv','fig_14':'fig9_physical_curves_v3_data.csv','fig_15':'fig15_figS1_node_data.csv','fig_s1':'fig15_figS1_node_data.csv','fig_s2':'figS_ti_power_curves_data.csv','fig_s3':'figS_ti_errors_data.csv','fig_s4':'figS_ti_attention_data.csv','fig_s5':'figS_yaw_power_data.csv','fig_s6':'figS_cfd_lookup_data.csv','fig_s7':'figS_cfd_checks_data.csv'}
 TITLES={'fig_8':'Benchmark errors at Wind Farm A','fig_9':'Robustness component results','fig_10':'Physical ablations by operating regime','fig_11':'Gradient alignment','fig_12':'Structured SCADA faults','fig_13':'Candidate event classes','fig_14':'Physical power curves','fig_s2':'TI-conditioned power curves','fig_s3':'Errors by turbulence intensity','fig_s4':'Attention by turbulence intensity','fig_s5':'Yaw misalignment and power','fig_s6':'CFD lookup values','fig_s7':'CFD quality checks'}
 
 def read(name):return pd.read_csv(SRC/name,encoding='utf-8',float_precision='round_trip')
 def finish(fig,item,paper=False):
  out=PAPER if paper else OUT;out.mkdir(parents=True,exist_ok=True)
  fig.savefig(out/f'{item}.png',dpi=600,metadata={})
- fig.savefig(out/f'{item}.svg',metadata={'Creator':'PI-EEF public release'})
- fig.savefig(out/f'{item}.pdf',metadata={'Creator':'PI-EEF public release'})
+ fig.savefig(out/f'{item}.svg',metadata={'Creator':'PI-EEF public release','Date':None})
+ svg_path = out/f'{item}.svg'
+ svg_path.write_bytes(("\n".join(s.rstrip() for s in svg_path.read_text(encoding="utf8").splitlines()) + "\n").encode("utf8"))
+ fig.savefig(out/f'{item}.pdf',metadata={'Creator':'PI-EEF public release','CreationDate':None})
  plt.close(fig)
  # Re-encode raster without metadata.
  with Image.open(out/f'{item}.png') as im:im.save(out/f'{item}.png')
@@ -77,9 +79,7 @@ def source_redraw(item):
  fig.suptitle(TITLES.get(item,item),fontsize=10)
  for ax,panel in zip(axes[:,0],panels):
   z=d[d.panel==panel].copy() if 'panel' in d else d.copy();ax.set_title(f'({panel})',loc='left',fontsize=9)
-  if item=='fig_8':
-   h=z.pivot(index='model',columns='horizon',values='mean');art=ax.imshow(h.to_numpy(),aspect='auto',cmap='Blues');ax.set_yticks(range(len(h)),h.index,fontsize=6);ax.set_xticks(range(len(h.columns)),h.columns);fig.colorbar(art,ax=ax,label=str(z.metric.iloc[0])+' (%)')
-  elif item=='fig_10':
+  if item=='fig_10':
    zz=z[z.record_type=='seed_point'];groups=list(zz.groupby(['variant','regime','bin_label'],sort=False));positions=np.arange(len(groups));values=[g.value.to_numpy() for _,g in groups]
    ax.boxplot(values,positions=positions,widths=.55,patch_artist=True,boxprops={'facecolor':'#D1E5F0'});ax.set_xticks(positions,[f'{k[0]}\n{k[2]}' for k,_ in groups],rotation=40,ha='right',fontsize=5);ax.set_ylabel('Error increase (percentage points)');ax.axhline(0,color=GREY,lw=.7)
   elif item=='fig_11':
@@ -119,6 +119,10 @@ def source_redraw(item):
 def render(item,paper=False):
  if item=='fig_6':return fig6(paper)
  if item=='fig_7':return timeline()
+ if item=='fig_8':
+  with plt.rc_context():
+   from make_fig08 import main as fig8
+   return fig8()
  if item in ['fig_15','fig_s1']:return attention(item)
  return source_redraw(item)
 if __name__=='__main__':

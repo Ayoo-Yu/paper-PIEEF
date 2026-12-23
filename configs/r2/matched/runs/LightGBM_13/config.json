@@ -1,0 +1,155 @@
+{
+  "model": "LightGBM",
+  "seed": 13,
+  "horizon_steps": 16,
+  "source_config": {
+    "experiment": {
+      "exp_type": "main",
+      "model": "LightGBM",
+      "variant": "LightGBM",
+      "seeds": [
+        13
+      ],
+      "horizon": 16,
+      "eval_scope": "measured-target",
+      "group": "main",
+      "models": [
+        "LightGBM"
+      ],
+      "independent_baseline_protocol": true,
+      "finalized": false
+    },
+    "data": {
+      "data_version": "energy_revision_wind_farm_A_author_prepared_EC_20261017",
+      "scada_path": "data/wind_farm_A/scada_ecmwf_15min.csv",
+      "turbines_path": "data/wind_farm_A/turbines.csv",
+      "seq_len": 96,
+      "split": [
+        0.7,
+        0.1,
+        0.2
+      ],
+      "capacity_mw": 2.0,
+      "revision_protocol": {
+        "nwp_alignment_verified": false,
+        "nwp_preparation_author_confirmed": true,
+        "timezone": "Asia/Shanghai",
+        "step_minutes": 15,
+        "power_unit": "kW",
+        "wind_height_m": 10,
+        "nwp_timing_rule": "author_prepared_ecmwf",
+        "nwp_feature_columns": [
+          "nwp_direct_solar_radiation",
+          "nwp_total_sky_direct_shortwave",
+          "nwp_surface_pressure_pa",
+          "nwp_temperature_2m_k",
+          "nwp_u10_ms",
+          "nwp_v10_ms",
+          "nwp_wind_speed200_ms",
+          "nwp_wind_speed100_ms",
+          "nwp_wind_speed10_ms"
+        ],
+        "input_filling": "forward-only",
+        "target_policy": "raw-measured-valid-power"
+      }
+    },
+    "model": {
+      "baseline_factory": "LightGBM",
+      "architecture": {
+        "objective": "regression",
+        "n_estimators": 300,
+        "learning_rate": 0.05,
+        "num_leaves": 64,
+        "subsample": 0.8,
+        "colsample_bytree": 0.8,
+        "random_state": "experiment.seeds[0]"
+      },
+      "weather_dimension": "declared_site_fields_plus_3",
+      "weather_semantics": "actual_data_bundle"
+    },
+    "train": {
+      "batch_size": 16
+    },
+    "baselines": {
+      "models": [
+        "LightGBM"
+      ]
+    },
+    "baseline_protocol": {
+      "version": 1,
+      "scope": "fixed_submitted_baseline",
+      "model": "LightGBM",
+      "factory": "scripts/train_baselines.py",
+      "model_settings": {
+        "baseline_factory": "LightGBM",
+        "architecture": {
+          "objective": "regression",
+          "n_estimators": 300,
+          "learning_rate": 0.05,
+          "num_leaves": 64,
+          "subsample": 0.8,
+          "colsample_bytree": 0.8,
+          "random_state": "experiment.seeds[0]"
+        },
+        "weather_dimension": "declared_site_fields_plus_3",
+        "weather_semantics": "actual_data_bundle"
+      },
+      "training_settings": {
+        "batch_size": 16
+      },
+      "loss": "fixed_estimator_or_persistence",
+      "checkpoint_selection": "fixed_protocol",
+      "pi_selection_dependency": false
+    },
+    "tracking": {
+      "artifact_root": "artifacts/public",
+      "ledger_dir": "artifacts/public/summary",
+      "source_manifest": "provenance/source_manifest.json"
+    }
+  },
+  "supervised_windows": "one clean & one fixed masked per origin",
+  "history_features": [
+    "power",
+    "wind",
+    "nwp_direct_solar_radiation",
+    "nwp_total_sky_direct_shortwave",
+    "nwp_surface_pressure_pa",
+    "nwp_temperature_2m_k",
+    "nwp_u10_ms",
+    "nwp_v10_ms",
+    "nwp_wind_speed200_ms",
+    "nwp_wind_speed100_ms",
+    "nwp_wind_speed10_ms",
+    "derived_ws",
+    "derived_sin",
+    "derived_cos",
+    "removed_power",
+    "removed_wind"
+  ],
+  "target_weather": [
+    "nwp_direct_solar_radiation",
+    "nwp_total_sky_direct_shortwave",
+    "nwp_surface_pressure_pa",
+    "nwp_temperature_2m_k",
+    "nwp_u10_ms",
+    "nwp_v10_ms",
+    "nwp_wind_speed200_ms",
+    "nwp_wind_speed100_ms",
+    "nwp_wind_speed10_ms",
+    "derived_ws",
+    "derived_sin",
+    "derived_cos"
+  ],
+  "shared_inputs": {
+    "inputs.npz": "7ed322541a7d26deccb0d87db24264ecc9f172aa1c42ea33b9f8968bd3f3705d",
+    "test.npz": "22757b8af56eb64ee6ad6358eb3c5b5e1498ed826bca858a137d0b22cac56cec",
+    "scenarios.json": "812116170ae5a856389543d3e91187d16c6e49ae5a654dda7c5516f6f8742791",
+    "train_13.npz": "1c58f3cfff9e16547d53d86a9ff55ad630e044f498e9655a8888ea6813c15447"
+  },
+  "device": "cpu",
+  "python": "3.11.11",
+  "torch": "2.5.1+cu118",
+  "lightgbm": "4.6.0",
+  "numpy": "2.2.6",
+  "gpu": null
+}

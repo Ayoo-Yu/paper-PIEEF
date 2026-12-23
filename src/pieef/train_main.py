@@ -369,6 +369,10 @@ def train_multistep(
     opt_s3 = optim.Adam(filter(lambda p: p.requires_grad, model.parameters()), lr=cfg.lr_stage3)
     best_loss, best_state, stale = float("inf"), None, 0
 
+    # R2: stages 1/2 retain the original clean data loader.
+    if getattr(corruption, "paired_loader", False):
+        train_loader = corruption
+        train_batches_total = len(train_loader)
     for epoch in range(cfg.epochs_stage3):
         model.train()
         batch_count = 0
@@ -398,6 +402,8 @@ def train_multistep(
             if clean_history is not None and cfg.stage3_mode == "joint" and (cfg.reconstruction_weight or cfg.calibration_weight):
                 clean_history = tuple(value.to(device, non_blocking=True) for value in clean_history)
 
+            if epoch == 0 and getattr(corruption, "paired_loader", False):
+                corruption.received(x_h_p, x_h_w, x_h_n, x_n_target, y, power_mask, wind_mask)
             opt_s3.zero_grad()
             feat = _stage3_features(model, x_h_p, x_h_w, x_h_n, cfg.stage3_mode,
                                     force_power_mask=power_mask, force_wind_mask=wind_mask)

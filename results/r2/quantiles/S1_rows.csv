@@ -1,0 +1,45 @@
+S1_row,label,kind,scenario
+2,"Frozen sensors, 1 turbine, 1 h",frozen,frozen_both_1t_1h
+3,"Frozen sensors, 1 turbine, 4 h",frozen,frozen_both_1t_4h
+4,"Frozen sensors, 3 turbines, 1 h",frozen,frozen_both_3t_1h
+5,"Frozen sensors, 3 turbines, 4 h",frozen,frozen_both_3t_4h
+6,"Synchronised outage, 10 turbines, 12 h",missing,missing_both_10t_12h
+7,"Synchronised outage, 10 turbines, 1 h",missing,missing_both_10t_1h
+8,"Synchronised outage, 10 turbines, 24 h",missing,missing_both_10t_24h
+9,"Synchronised outage, 10 turbines, 4 h",missing,missing_both_10t_4h
+10,"Synchronised outage, 1 turbine, 12 h",missing,missing_both_1t_12h
+11,"Synchronised outage, 1 turbine, 1 h",missing,missing_both_1t_1h
+12,"Synchronised outage, 1 turbine, 24 h",missing,missing_both_1t_24h
+13,"Synchronised outage, 1 turbine, 4 h",missing,missing_both_1t_4h
+14,"Synchronised outage, 3 turbines, 12 h",missing,missing_both_3t_12h
+15,"Synchronised outage, 3 turbines, 1 h",missing,missing_both_3t_1h
+16,"Synchronised outage, 3 turbines, 24 h",missing,missing_both_3t_24h
+17,"Synchronised outage, 3 turbines, 4 h",missing,missing_both_3t_4h
+18,"Synchronised outage, 6 turbines, 12 h",missing,missing_both_6t_12h
+19,"Synchronised outage, 6 turbines, 1 h",missing,missing_both_6t_1h
+20,"Synchronised outage, 6 turbines, 24 h",missing,missing_both_6t_24h
+21,"Synchronised outage, 6 turbines, 4 h",missing,missing_both_6t_4h
+22,"Power-only outage, 10 turbines, 12 h",missing,missing_power_10t_12h
+23,"Power-only outage, 10 turbines, 1 h",missing,missing_power_10t_1h
+24,"Power-only outage, 10 turbines, 24 h",missing,missing_power_10t_24h
+25,"Power-only outage, 10 turbines, 4 h",missing,missing_power_10t_4h
+26,"Power-only outage, 1 turbine, 12 h",missing,missing_power_1t_12h
+27,"Power-only outage, 1 turbine, 1 h",missing,missing_power_1t_1h
+28,"Power-only outage, 1 turbine, 24 h",missing,missing_power_1t_24h
+29,"Power-only outage, 1 turbine, 4 h",missing,missing_power_1t_4h
+30,"Power-only outage, 3 turbines, 12 h",missing,missing_power_3t_12h
+31,"Power-only outage, 3 turbines, 1 h",missing,missing_power_3t_1h
+32,"Power-only outage, 3 turbines, 24 h",missing,missing_power_3t_24h
+33,"Power-only outage, 3 turbines, 4 h",missing,missing_power_3t_4h
+34,"Power-only outage, 6 turbines, 12 h",missing,missing_power_6t_12h
+35,"Power-only outage, 6 turbines, 1 h",missing,missing_power_6t_1h
+36,"Power-only outage, 6 turbines, 24 h",missing,missing_power_6t_24h
+37,"Power-only outage, 6 turbines, 4 h",missing,missing_power_6t_4h
+38,No injected fault,normal,normal
+39,"Wind-speed drift 0.5 m/s, 4 h",drift,wind_drift_0.5ms_4h
+40,"Wind-speed drift 1 m/s, 4 h",drift,wind_drift_1ms_4h
+41,"Wind-speed drift 2 m/s, 4 h",drift,wind_drift_2ms_4h
+42,Event-free operation,observed,normal
+43,Low-power candidates,observed,low_power_candidate
+44,Statistical power anomalies,observed,power_outlier
+45,Frozen wind-speed candidates,observed,frozen_wind_candidate

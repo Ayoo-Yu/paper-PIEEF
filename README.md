@@ -1,102 +1,63 @@
-# PI-EEF: R1 submission release
+# PI-EEF · Wind power forecasting under non-ideal observations
 
-Code, anonymised operational data and reported results for *A physics-guided
-framework for robust wind power forecasting under non-ideal observations*,
-Energy manuscript **EGY-D-26-13020 R1**, submitted 2026-11-03.
+Code, configurations and evaluation data for *A physics-guided framework for robust wind power forecasting under non-ideal observations* (Energy, EGY-D-26-13020, second revision).
 
-The release includes Wind Farms A and B, Kelmarsh SCADA, the GFS forecast
-extracts used by the model, the complete PI-EEF and experiment code, frozen
-main-model weights and predictions, and the reported tables and figures.
-Wind Farm A terrain input is withheld to keep the site anonymous. The CFD
-lookup tables, intersector, wake, roughness and quality-check results and
-complete CFD code are included; rebuilding A terrain-flow simulations requires
-the withheld terrain input.
+[Download R2 models and evaluation arrays](https://github.com/Ayoo-Yu/paper-PIEEF/releases/tag/r2-revision-20261223) · [Supplementary Data S1](results/Supplementary_Data_S1.xlsx) · [Reproduction guide](docs/REPRODUCING.md) · [Archive checksums](release-assets.json) · [Earlier R1 release](https://github.com/Ayoo-Yu/paper-PIEEF/releases/tag/r1-submission-20261103)
 
-Four asset archives accompany the repository: `pieef_wind_farm_A.zip`,
-`pieef_kelmarsh.zip`, `pieef_wind_farm_B.zip` and `kelmarsh_auxiliary_scada.zip`.
-Exact bytes and SHA-256 are in [release-assets.json](release-assets.json).
-Each archive includes `SHA256SUMS.txt` for all other members. The main-model
-archives contain 25 A runs and 9 runs for each extension site, including
-checkpoints, preprocessing, indexed test predictions, metrics and protocols.
-Baseline code, configurations and scores are supplied; baseline weights are
-not included. The archives are attached to
-[GitHub Release `r1-submission-20261103`](https://github.com/Ayoo-Yu/paper-PIEEF/releases/tag/r1-submission-20261103),
-and [release-assets.json](release-assets.json) gives each archive's download
-URL, size in bytes and SHA-256.
+Wind Farm A uses four forecast horizons of 15 min, 1 h, 4 h and 12 h. The 24 h history and 24 h outages describe inputs to the model. The four-hour benchmark and the matched comparison use different training protocols.
 
-Use an existing compatible Python environment. Local checks use Python 3.10.19,
-NumPy 2.2.6, pandas 2.3.3, PyYAML 6.0.3 and PyTorch 2.5.1+cu121 on CPU.
-These versions describe local verification, not a complete lock of historical
-training environments. Historical model metadata records PyTorch 2.5.1.
-Core dependencies are listed in `requirements.txt`; experiment-specific
-baselines and plotting may require their optional dependencies.
+## Check the reported values
 
-Run the CPU checks from the repository root:
+Use Python 3.10 and a compatible PyTorch build. From the repository root, run the following commands without Python's `-O` option. No model downloads are needed for these checks.
 
 ```sh
+python -m pip install -r requirements.txt
 python scripts/check_env.py
-python -m unittest discover -s tests -v
 python scripts/verify_release.py
+python scripts/verify_anonymisation.py
+python scripts/check_r2.py
+python -m unittest discover -s tests -v
 python scripts/run_public_demo.py
 python scripts/reproduce.py --all --from-results
 ```
 
-The public demo performs synthetic inference only. Results regeneration reads
-frozen sources and performs no training. Individual paper items and output
-paths are listed in `configs/paper_items.json` and the [item command table](docs/REPRODUCING.md); use `--item ITEM --from-results`
-for one item. The numerical tables and plot source data are in `results/`;
-figures and editable schematic sources are in `figures/`. Results export
-preserves the reported values. The Table 7 summary is supplied; raw per-run
-timing logs were not retained. No new timing measurements replace those logs.
+The demo runs synthetic inference. `check_r2.py` recomputes comparisons from the supplied records. `reproduce.py` exports 36 tables, 22 figure views and nine workbook sheets to `artifacts/reproduction/`. The [item list](configs/paper_items.json) gives paths relative to that directory. It uses stored table cells and numerical plot sources. Layouts can differ from the retained [paper figures](figures/paper/).
 
-`src/pieef/` contains the main model, baselines, preprocessing, fault protocols,
-statistical helpers, CFD integration and the retained legacy comparison.
-`scripts/` contains training and analysis entry points. Configurations identify
-each experiment family, horizon and seed. Training is separate from the
-commands above and is not performed during release verification.
+| Result | Inputs and outputs | Independent check |
+| --- | --- | --- |
+| Tables S13 and S14 | [Original benchmark](results/r2/benchmark/), [matched input plans and configurations](configs/r2/matched/), [600 paired rows](results/r2/matched/paired_600.csv) | `python scripts/check_r2.py --section s14` |
+| S1 `Faults_39`, columns G–K | [Quantile protocol](configs/r2/quantiles/protocol.json), [132 scores](results/r2/quantiles/per_seed_132.csv), [sheet row map](results/r2/quantiles/S1_rows.csv) | `python scripts/check_r2.py --section s1` |
+| Table 7 | [Timing protocol](configs/r2/timing/protocol.json), [individual calls](results/r2/timing/timings.csv), [window indices](results/r2/timing/windows.csv) | `python scripts/check_r2.py --section timing` |
+| Fig. 8, Tables S3–S5 and S1 `DM_full` | [Benchmark cells](results/paper/source/fig08_benchmark.csv), [122 paired tests](results/r2/statistics/dm_all_122.csv) | `python scripts/check_r2.py --section statistics` |
+| Tables 3, 4 and S6 | [Variant scores and operating regimes](results/r2/ablation/), [curve data](results/paper/source/) | `python scripts/check_r2.py --section ablations` |
 
-[data/SCHEMA.md](data/SCHEMA.md) documents columns, units and turbine ordering.
-SCADA power is in kW; weather wind, pressure and temperature use m/s, Pa and K.
-Wind Farm A/B layouts use metres relative to their coordinate and elevation minima; Kelmarsh retains public coordinates.
-Wind Farm A uses T01–T29, B uses T01–T72, and Kelmarsh uses 1–6. Timestamps,
-measured targets, prediction values and frozen training statistics are retained.
-The chronological split is 70%/10%/20%; historical filling is causal and
-normalisation uses the training period. Candidate-event labels describe
-observations, rather than confirmed operational causes. See
-[METHOD_AND_PROTOCOL.md](docs/METHOD_AND_PROTOCOL.md) for the data contract.
+The original benchmark ranks 15 models across five seeds. Table S14 uses seeds 13, 42 and 3407 for all five paired comparisons. Its original and Huber rows use the original PI-EEF checkpoints. The matched rows use refitted PI-EEF, ACFormer and LightGBM with the same two missingness indicators and training corruptions. Only the matched checkpoints enter Table 7. The ordered quantile heads use the original frozen four-hour PI-EEF models.
 
-Kelmarsh contains daily GFS runs initialised at 00 UTC: **367 runs,
-2023-12-31 to 2024-12-31, leads 3–33 h**. Availability times are taken from the
-original S3 LastModified; at each origin the latest run available at the origin
-is used. The point extracts and final forecast-vintage cube are included.
-The complete global GFS GRIB archive is not included.
+## Check predictions and statistical inference
 
-Wind Farms A and B contain an author-prepared ECMWF archive aligned to target
-valid time. The files do not record issue or availability times. Refer to
-manuscript Section 3.1 and Supplementary Section S3.4 for the operational
-schedule. The supplied fields are the forecast archive used in the study,
-provided for reproducing the reported results.
+The following commands download selected R2 attachments to `assets/`, validate their SHA-256 digests and extract them. To fetch every archive, omit `--only` and the filenames.
 
-Figure 6 is regenerated using relative elevation; its colour scale differs
-from the paper's by a constant offset. Geographic coordinates and absolute
-elevation are removed from its source data. No A DEM-derived grid, mesh,
-STL, surface or geometry is distributed. See
-[ANONYMISATION.md](docs/ANONYMISATION.md) and
-[PROVENANCE.md](docs/PROVENANCE.md). The public manifests identify the transformed
-release bytes; internal source inventories and original site mappings are
-not distributed.
+```sh
+python scripts/download_release_assets.py --extract --only pieef_wind_farm_A.zip r2_4h.zip r2_losses.zip
+python scripts/check_r2.py --assets
+python scripts/recompute_dm.py
+python scripts/run_frozen_inference.py --run-dir assets/pieef_wind_farm_A/h016/seed_13
+python experiments/matched/check_weights.py
+python experiments/quantiles/check_weights.py
+```
 
-PI-EEF code is MIT licensed ([LICENSE](LICENSE)). Wind Farm A/B operational
-data and all author-produced published results in `data/`, `results/`,
-`figures/` and model asset archives are CC BY 4.0 ([LICENSE-DATA](LICENSE-DATA)).
-Third-party material retains its source terms. Kelmarsh SCADA is CC BY 4.0:
-Plumley, C. and Takeuchi, R., *Kelmarsh wind farm data*, version 4, Zenodo (2025),
-[DOI 10.5281/zenodo.16807551](https://doi.org/10.5281/zenodo.16807551), manuscript
-[33]. GFS is NOAA public data, cited in manuscript [34]:
-[NOAA NCEI Global Forecast System](https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast).
-ECMWF archive and CFD component notices are in
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). roughFoam retains GPLv3-or-later
-and cJSON retains MIT, with their own licence notices in the CFD source tree.
+The [guide](docs/REPRODUCING.md) gives full prediction, refitting and timing commands. The main archives contain 20 PI-EEF runs for Wind Farm A, nine for Kelmarsh and nine for Wind Farm B. The original baseline release includes configurations and seed-level scores. Weights are provided for PI-EEF and for all nine new matched runs and three quantile heads. The full quantile arrays can be regenerated from these heads. The release contains their scores and a sample for CPU checks.
 
-Please cite the manuscript and release using [CITATION.cff](CITATION.cff).
-Contact: liuzhenqing@hust.edu.cn.
+## Data and scope
+
+[Data schema](data/SCHEMA.md) · [Method and protocol](docs/METHOD_AND_PROTOCOL.md) · [Anonymisation](docs/ANONYMISATION.md) · [Provenance](docs/PROVENANCE.md)
+
+Wind Farms A and B use anonymised turbine IDs and relative layouts. Their ECMWF files are indexed by valid time and contain no per-run issue or receipt timestamps. The operational schedule is described in Section 3.1 and Supplementary Section S3.4. Wind Farm A terrain is withheld to protect site anonymity. CFD lookup tables and code are provided. Rebuilding that site's original terrain-flow simulation requires the withheld input. The public Fig. 6 uses relative elevation.
+
+Kelmarsh SCADA and the GFS point extracts and vintage cube are supplied. The cube covers 367 daily runs initialised at 00 UTC from 2023-12-31 to 2024-12-31, with 3–33 h leads. It uses the archived availability times. The complete global GRIB archive is outside this release.
+
+## Attribution
+
+PI-EEF software is provided under the [MIT licence](LICENSE). Wind Farm A/B operational data and the authors' published results are [CC BY 4.0](LICENSE-DATA). See [third-party notices](THIRD_PARTY_NOTICES.md) for the terms covering ECMWF inputs and CFD components. Kelmarsh data [33] are from Plumley and Takeuchi, [*Kelmarsh wind farm data*, version 4](https://doi.org/10.5281/zenodo.16807551). GFS [34] is provided by [NOAA NCEI](https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast).
+
+Use [CITATION.cff](CITATION.cff) when citing this release.

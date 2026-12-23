@@ -112,7 +112,7 @@
       ]
     ],
     "panels": 1,
-    "source": "submitted manuscript"
+    "source": "R2 manuscript"
   },
   "table_2": {
     "caption": "Table 2. Classification criteria for non-ideal observations.",
@@ -139,10 +139,10 @@
       ]
     ],
     "panels": 1,
-    "source": "submitted manuscript"
+    "source": "R2 manuscript"
   },
   "table_3": {
-    "caption": "Table 3. Ablation of physical and spatial components at Wind Farm A at 4 h (means ± standard deviations over five seeds in percent).",
+    "caption": "Table 3. Physical and spatial ablations for 4-h forecasts at Wind Farm A. Errors are means ± standard deviations over five seeds (% of rated power). Relative changes use unrounded means and the full model as the reference.",
     "rows": [
       [
         "Variant",
@@ -279,10 +279,10 @@
       ]
     ],
     "panels": 1,
-    "source": "submitted manuscript"
+    "source": "R2 manuscript"
   },
   "table_4": {
-    "caption": "Table 4. Errors of the training modes at Wind Farm A at 4 h without faults and averaged over the 39 fault scenarios, in percent, as means over five seeds.",
+    "caption": "Table 4. Mean 4-h errors at Wind Farm A (% of rated power) without fault injection and averaged over 39 fault scenarios. Parentheses give relative changes from joint fine-tuning in each column, calculated from unrounded five-seed means.",
     "rows": [
       [
         "Training mode",
@@ -300,21 +300,21 @@
       ],
       [
         "Sequential training",
-        "19.99",
-        "11.31",
-        "20.58",
-        "11.84"
+        "19.99 (+0.03%)",
+        "11.31 (−2.03%)",
+        "20.58 (−0.04%)",
+        "11.84 (−1.77%)"
       ],
       [
         "Without pre-training",
-        "20.23",
-        "11.43",
-        "20.95",
-        "12.00"
+        "20.23 (+1.24%)",
+        "11.43 (−0.96%)",
+        "20.95 (+1.72%)",
+        "12.00 (−0.48%)"
       ]
     ],
     "panels": 1,
-    "source": "submitted manuscript"
+    "source": "R2 manuscript"
   },
   "table_5": {
     "caption": "Table 5. Errors at 4 h for alternative settings in percent (mean ± standard deviation over three seeds; adopted settings in bold).",
@@ -417,7 +417,7 @@
       ]
     ],
     "panels": 1,
-    "source": "submitted manuscript"
+    "source": "R2 manuscript"
   },
   "table_6": {
     "caption": "Table 6. Forecast errors at the extension wind farms, in percent. Values are means over three seeds, and stars indicate significant differences from PI-EEF: *** , **  and * , from time-level DM tests with BH correction at Kelmarsh and seed-level paired t tests at Wind Farm B.",
@@ -552,62 +552,62 @@
       ]
     ],
     "panels": 1,
-    "source": "submitted manuscript"
+    "source": "R2 manuscript"
   },
   "table_7": {
-    "caption": "Table 7. Inference cost of PI-EEF and the strongest baselines.",
+    "caption": "Table 7. Inference cost for 4-h point forecasts at Wind Farm A after matched training (Section 3.3).",
     "rows": [
       [
         "Model",
+        "Device",
         "Parameters",
-        "Batch size",
-        "Batch latency (ms)",
-        "Throughput (windows/s)",
-        "Time per window (ms)"
+        "Single-window latency (ms)",
+        "16-window batch latency (ms)",
+        "16-window batch throughput (windows/s)"
       ],
       [
         "PI-EEF",
+        "CPU",
         "678,131",
-        "16",
-        "14.22",
-        "1,125",
-        "0.889"
+        "38.320",
+        "615.601",
+        "25.6"
       ],
       [
         "ACFormer",
-        "48,213",
-        "64",
-        "4.08",
-        "15,702",
-        "0.064"
+        "CPU",
+        "48,215",
+        "2.186",
+        "6.892",
+        "2,308.6"
       ],
       [
-        "TimesNet",
-        "93,889",
-        "64",
-        "2.21",
-        "29,031",
-        "0.035"
-      ],
-      [
-        "TCN",
-        "4,929",
-        "64",
-        "0.56",
-        "114,560",
-        "0.009"
-      ],
-      [
-        "LightGBM on CPU",
+        "LightGBM",
+        "CPU",
         "—",
-        "1,856",
-        "35.19",
-        "52,743",
-        "0.019"
+        "0.332",
+        "5.232",
+        "3,045.8"
+      ],
+      [
+        "PI-EEF",
+        "GPU",
+        "678,131",
+        "4.440",
+        "13.671",
+        "1,165.0"
+      ],
+      [
+        "ACFormer",
+        "GPU",
+        "48,215",
+        "2.610",
+        "2.567",
+        "5,813.9"
       ]
     ],
     "panels": 1,
-    "source": "submitted manuscript"
+    "source": "R2 manuscript"
   },
   "table_8": {
     "caption": "Table 8. Computational cost versus turbine count.",
@@ -686,7 +686,7 @@
       ]
     ],
     "panels": 1,
-    "source": "submitted manuscript"
+    "source": "R2 manuscript"
   },
   "table_s1": {
     "caption": "Table S1. Baseline configurations.",
@@ -813,7 +813,7 @@
       ]
     ],
     "panels": 1,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s2": {
     "caption": "Table S2. PI-EEF hyperparameters.",
@@ -940,7 +940,7 @@
       ]
     ],
     "panels": 1,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s3": {
     "caption": "Table S3. NRMSE and NMAE of PI-EEF and the baselines at Wind Farm A, as percentages of rated capacity; values are means with standard deviations, and the lowest value among the learning-based models is in bold. (a) NRMSE; (b) NMAE.",
@@ -953,128 +953,112 @@
         "15 min",
         "1 h",
         "4 h",
-        "12 h",
-        "24 h"
+        "12 h"
       ],
       [
         "Persistence",
         "9.01",
         "14.52",
         "24.54",
-        "33.37",
-        "34.05"
+        "33.37"
       ],
       [
         "LightGBM",
         "8.77 (0.02)",
         "13.66 (0.02)",
         "19.98 (0.12)",
-        "23.76 (0.25)",
-        "24.91 (0.11)"
+        "23.76 (0.25)"
       ],
       [
         "XGBoost",
         "8.76 (0.02)",
         "13.60 (0.03)",
         "20.28 (0.10)",
-        "23.89 (0.19)",
-        "25.04 (0.12)"
+        "23.89 (0.19)"
       ],
       [
         "GRU",
         "8.82 (0.12)",
         "13.80 (0.45)",
         "20.69 (0.35)",
-        "24.24 (1.01)",
-        "24.48 (1.26)"
+        "24.24 (1.01)"
       ],
       [
         "TCN",
         "8.85 (0.05)",
         "13.71 (0.12)",
         "20.49 (0.40)",
-        "23.21 (0.45)",
-        "24.92 (0.71)"
+        "23.21 (0.45)"
       ],
       [
         "DLinear",
         "8.87 (0.11)",
         "13.68 (0.07)",
         "20.44 (0.30)",
-        "24.20 (0.55)",
-        "23.90 (0.85)"
+        "24.20 (0.55)"
       ],
       [
         "iTransformer",
         "8.92 (0.05)",
         "14.28 (0.12)",
         "22.06 (0.40)",
-        "26.01 (0.99)",
-        "25.35 (0.63)"
+        "26.01 (0.99)"
       ],
       [
         "TimesNet",
         "8.79 (0.03)",
         "13.84 (0.12)",
         "20.94 (0.65)",
-        "24.14 (1.11)",
-        "23.74 (0.39)"
+        "24.14 (1.11)"
       ],
       [
         "TimeMixer",
         "8.87 (0.10)",
         "13.83 (0.16)",
         "20.67 (1.06)",
-        "23.34 (1.02)",
-        "24.27 (1.97)"
+        "23.34 (1.02)"
       ],
       [
         "PatchTST",
         "8.80 (0.04)",
         "13.85 (0.08)",
         "21.01 (0.46)",
-        "24.78 (0.51)",
-        "24.40 (1.14)"
+        "24.78 (0.51)"
       ],
       [
         "ACFormer",
         "8.62 (0.01)",
         "13.75 (0.05)",
         "20.95 (0.13)",
-        "23.32 (0.34)",
-        "23.86 (0.36)"
+        "23.32 (0.34)"
       ],
       [
         "STAN",
         "12.99 (1.69)",
         "15.26 (0.84)",
         "22.53 (0.69)",
-        "27.34 (1.62)",
-        "27.57 (0.62)"
+        "27.34 (1.62)"
       ],
       [
         "Wake-GNN",
         "8.67 (0.04)",
         "13.71 (0.06)",
         "21.64 (0.12)",
-        "25.84 (0.17)",
-        "26.55 (0.19)"
+        "25.84 (0.17)"
       ],
       [
         "Jensen-Net",
         "8.77 (0.04)",
         "13.92 (0.03)",
         "21.72 (0.11)",
-        "25.84 (0.23)",
-        "26.14 (0.13)"
+        "25.84 (0.23)"
       ],
       [
         "PI-EEF (ours)",
         "8.54 (0.03)",
         "13.57 (0.08)",
         "19.99 (0.37)",
-        "23.97 (0.42)",
-        "24.52 (0.67)"
+        "23.97 (0.42)"
       ],
       [],
       [
@@ -1085,136 +1069,120 @@
         "15 min",
         "1 h",
         "4 h",
-        "12 h",
-        "24 h"
+        "12 h"
       ],
       [
         "Persistence",
         "3.89",
         "6.89",
         "13.10",
-        "19.31",
-        "19.71"
+        "19.31"
       ],
       [
         "LightGBM",
         "4.43 (0.03)",
         "7.85 (0.04)",
         "12.82 (0.10)",
-        "16.48 (0.29)",
-        "17.72 (0.10)"
+        "16.48 (0.29)"
       ],
       [
         "XGBoost",
         "4.39 (0.02)",
         "7.83 (0.05)",
         "13.34 (0.17)",
-        "16.56 (0.22)",
-        "17.73 (0.17)"
+        "16.56 (0.22)"
       ],
       [
         "GRU",
         "4.58 (0.30)",
         "8.26 (0.91)",
         "14.33 (0.41)",
-        "17.02 (1.46)",
-        "16.98 (1.57)"
+        "17.02 (1.46)"
       ],
       [
         "TCN",
         "4.41 (0.23)",
         "7.90 (0.27)",
         "13.77 (0.96)",
-        "16.32 (0.85)",
-        "18.18 (0.80)"
+        "16.32 (0.85)"
       ],
       [
         "DLinear",
         "4.81 (0.36)",
         "7.88 (0.15)",
         "13.84 (0.56)",
-        "17.09 (0.58)",
-        "16.91 (1.38)"
+        "17.09 (0.58)"
       ],
       [
         "iTransformer",
         "4.44 (0.18)",
         "8.37 (0.55)",
         "15.13 (0.73)",
-        "18.28 (0.87)",
-        "18.35 (0.54)"
+        "18.28 (0.87)"
       ],
       [
         "TimesNet",
         "4.32 (0.05)",
         "8.29 (0.26)",
         "14.21 (1.29)",
-        "17.09 (1.76)",
-        "16.71 (0.54)"
+        "17.09 (1.76)"
       ],
       [
         "TimeMixer",
         "4.55 (0.24)",
         "7.70 (0.52)",
         "13.49 (1.30)",
-        "15.41 (1.11)",
-        "16.53 (2.39)"
+        "15.41 (1.11)"
       ],
       [
         "PatchTST",
         "4.56 (0.09)",
         "8.16 (0.31)",
         "14.63 (0.71)",
-        "18.17 (0.74)",
-        "17.61 (1.67)"
+        "18.17 (0.74)"
       ],
       [
         "ACFormer",
         "4.02 (0.13)",
         "7.10 (0.22)",
         "12.55 (0.34)",
-        "14.86 (0.39)",
-        "15.12 (0.42)"
+        "14.86 (0.39)"
       ],
       [
         "STAN",
         "7.07 (1.13)",
         "9.14 (0.88)",
         "15.24 (1.15)",
-        "19.70 (1.28)",
-        "21.37 (1.60)"
+        "19.70 (1.28)"
       ],
       [
         "Wake-GNN",
         "4.09 (0.05)",
         "7.51 (0.22)",
         "13.88 (0.75)",
-        "18.90 (1.01)",
-        "19.96 (0.90)"
+        "18.90 (1.01)"
       ],
       [
         "Jensen-Net",
         "4.36 (0.30)",
         "7.67 (0.15)",
         "14.09 (0.72)",
-        "18.52 (0.51)",
-        "18.63 (0.52)"
+        "18.52 (0.51)"
       ],
       [
         "PI-EEF (ours)",
         "3.98 (0.06)",
         "7.01 (0.14)",
         "11.54 (0.34)",
-        "13.83 (0.54)",
-        "14.71 (0.43)"
+        "13.83 (0.54)"
       ],
       []
     ],
     "panels": 2,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s4": {
-    "caption": "Table S4. Mean loss differences, PI-EEF minus baseline, multiplied by 10³, with BH significance. (a) Squared error; (b) absolute error.",
+    "caption": "Table S4. Mean loss differences (PI-EEF minus baseline, ×10³) for (a) squared error and (b) absolute error.",
     "rows": [
       [
         "Panel a"
@@ -1224,120 +1192,105 @@
         "15 min",
         "1 h",
         "4 h",
-        "12 h",
-        "24 h"
+        "12 h"
       ],
       [
         "Persistence",
         "−0.813***",
         "−2.665***",
         "−20.259***",
-        "−53.901***",
-        "−55.797***"
+        "−53.901***"
       ],
       [
         "LightGBM",
         "−0.394***",
         "−0.249",
         "0.037",
-        "1.000",
-        "−1.894"
+        "1.000"
       ],
       [
         "XGBoost",
         "−0.374***",
         "−0.060",
         "−1.183",
-        "0.409",
-        "−2.557"
+        "0.409"
       ],
       [
         "GRU",
         "−0.474***",
         "−0.628*",
         "−2.885*",
-        "−1.381",
-        "0.118"
+        "−1.381"
       ],
       [
         "TCN",
         "−0.539***",
         "−0.365",
         "−2.030",
-        "3.596",
-        "−1.981"
+        "3.596"
       ],
       [
         "DLinear",
         "−0.566***",
         "−0.287",
         "−1.841",
-        "−1.115",
-        "2.999"
+        "−1.115"
       ],
       [
         "iTransformer",
         "−0.664***",
         "−1.957***",
         "−8.735***",
-        "−10.241*",
-        "−4.129"
+        "−10.241*"
       ],
       [
         "TimesNet",
         "−0.420***",
         "−0.744*",
         "−3.921**",
-        "−0.880",
-        "3.809"
+        "−0.880"
       ],
       [
         "TimeMixer",
         "−0.560***",
         "−0.713**",
         "−2.874*",
-        "2.934",
-        "0.953"
+        "2.934"
       ],
       [
         "PatchTST",
         "−0.434***",
         "−0.762**",
         "−4.208**",
-        "−3.971",
-        "0.515"
+        "−3.971"
       ],
       [
         "ACFormer",
         "−0.131**",
         "−0.485**",
         "−3.957**",
-        "3.075",
-        "3.211"
+        "3.075"
       ],
       [
         "STAN",
         "−9.801***",
         "−4.928***",
         "−10.826***",
-        "−17.495**",
-        "−15.874"
+        "−17.495**"
       ],
       [
         "Wake-GNN",
         "−0.211***",
         "−0.379",
         "−6.876***",
-        "−9.278",
-        "−10.302"
+        "−9.278"
       ],
       [
         "Jensen-Net",
         "−0.388***",
         "−0.961***",
         "−7.211***",
-        "−9.304",
-        "−8.181"
+        "−9.304*"
       ],
       [],
       [
@@ -1348,128 +1301,113 @@
         "15 min",
         "1 h",
         "4 h",
-        "12 h",
-        "24 h"
+        "12 h"
       ],
       [
         "Persistence",
         "0.928***",
         "1.228*",
         "−15.615***",
-        "−54.824***",
-        "−50.030***"
+        "−54.824***"
       ],
       [
         "LightGBM",
         "−4.502***",
         "−8.453***",
         "−12.772***",
-        "−26.517***",
-        "−30.146**"
+        "−26.517***"
       ],
       [
         "XGBoost",
         "−4.090***",
         "−8.204***",
         "−17.989***",
-        "−27.331***",
-        "−30.232**"
+        "−27.331***"
       ],
       [
         "GRU",
         "−5.963***",
         "−12.477***",
         "−27.881***",
-        "−31.985***",
-        "−22.682**"
+        "−31.985***"
       ],
       [
         "TCN",
         "−4.246***",
         "−8.925***",
         "−22.295***",
-        "−24.932***",
-        "−34.737***"
+        "−24.932***"
       ],
       [
         "DLinear",
         "−8.246***",
         "−8.672***",
         "−22.945***",
-        "−32.625***",
-        "−21.986**"
+        "−32.625***"
       ],
       [
         "iTransformer",
         "−4.551***",
         "−13.630***",
         "−35.936***",
-        "−44.550***",
-        "−36.450***"
+        "−44.550***"
       ],
       [
         "TimesNet",
         "−3.363***",
         "−12.861***",
         "−26.677***",
-        "−32.648***",
-        "−20.064**"
+        "−32.648***"
       ],
       [
         "TimeMixer",
         "−5.617***",
         "−6.946***",
         "−19.506***",
-        "−15.851**",
-        "−18.220*"
+        "−15.851**"
       ],
       [
         "PatchTST",
         "−5.784***",
         "−11.472***",
         "−30.929***",
-        "−43.454***",
-        "−29.022***"
+        "−43.454***"
       ],
       [
         "ACFormer",
         "−0.338**",
         "−0.919*",
         "−10.087***",
-        "−10.361*",
-        "−4.120"
+        "−10.361*"
       ],
       [
         "STAN",
         "−30.809***",
         "−21.311***",
         "−37.019***",
-        "−58.690***",
-        "−66.605***"
+        "−58.690***"
       ],
       [
         "Wake-GNN",
         "−1.027***",
         "−5.061***",
         "−23.441***",
-        "−50.702***",
-        "−52.564***"
+        "−50.702***"
       ],
       [
         "Jensen-Net",
         "−3.756***",
         "−6.577***",
         "−25.539***",
-        "−46.895***",
-        "−39.163***"
+        "−46.895***"
       ],
       []
     ],
     "panels": 2,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s5": {
-    "caption": "Table S5. Strongest baselines retrained with the Huber loss, with changes of PI-EEF relative to the retrained baseline.",
+    "caption": "Table S5. Errors of PI-EEF and Huber-retrained baselines, with changes relative to each baseline. We applied BH correction separately to the five squared-error and five absolute-error DM tests.",
     "rows": [
       [
         "Horizon",
@@ -1517,15 +1455,6 @@
         "1/3, 3/3"
       ],
       [
-        "24 h",
-        "ACFormer",
-        "23.97 / 15.73",
-        "24.96 / 14.95",
-        "+4.2%",
-        "−5.0%",
-        "0/3, 3/3"
-      ],
-      [
         "12 h",
         "LightGBM",
         "24.33 / 15.47",
@@ -1533,28 +1462,10 @@
         "−2.1%",
         "−11.3%",
         "2/3, 3/3"
-      ],
-      [
-        "24 h",
-        "TCN",
-        "23.47 / 16.12",
-        "24.96 / 14.95",
-        "+6.4%",
-        "−7.2%",
-        "0/3, 2/3"
-      ],
-      [
-        "24 h",
-        "TimesNet",
-        "23.34 / 15.55",
-        "24.96 / 14.95",
-        "+6.9%",
-        "−3.8%",
-        "0/3, 2/3"
       ]
     ],
     "panels": 1,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s6": {
     "caption": "Table S6. Seed-level tests of the ablation variants, with BH-adjusted paired t tests.",
@@ -1680,7 +1591,7 @@
       ]
     ],
     "panels": 1,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s7": {
     "caption": "Table S7. Relative 4-h error change of the physical ablation variants by operating regime, in percent; positive values mean that the full model has the lower error. (a) NRMSE; (b) NMAE. Below 0.05 of rated power, 75% and 68% of the NMAE differences from the variants without the temporal-difference penalty and without the density correction arise at measured wind speeds below the 3-m/s cut-in.",
@@ -2091,7 +2002,7 @@
       []
     ],
     "panels": 2,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s8": {
     "caption": "Table S8. Errors of raw and calibrated NWP wind speed against measured nacelle wind speed, by measured wind-speed bin, in m/s.",
@@ -2128,10 +2039,10 @@
       ]
     ],
     "panels": 1,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s9": {
-    "caption": "Table S9. Errors of joint fine-tuning and sequential training at 15 min and 1 h.",
+    "caption": "Table S9. Five-seed mean errors. Changes are relative to joint fine-tuning at each horizon, using unrounded means.",
     "rows": [
       [
         "Horizon / condition",
@@ -2141,16 +2052,16 @@
       [
         "15 min",
         "8.54 / 3.98",
-        "8.58 / 4.04"
+        "8.58 (+0.42%) / 4.04 (+1.40%)"
       ],
       [
         "1 h",
         "13.57 / 7.01",
-        "13.43 / 6.92"
+        "13.43 (−1.04%) / 6.92 (−1.32%)"
       ]
     ],
     "panels": 1,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s10": {
     "caption": "Table S10. Validation errors for the learning-rate schedules.",
@@ -2177,7 +2088,7 @@
       ]
     ],
     "panels": 1,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s11": {
     "caption": "Table S11. Errors of PI-EEF trained with different forecasting losses, by candidate event class.",
@@ -2262,7 +2173,7 @@
       ]
     ],
     "panels": 1,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s12": {
     "caption": "Table S12. Relative NRMSE / NMAE changes for PI-EEF under SCADA faults, as percentages. Column headings give outage duration / forecast horizon.",
@@ -2270,145 +2181,101 @@
       [
         "Outage / turbines",
         "1 h / 4 h",
-        "1 h / 24 h",
         "4 h / 4 h",
-        "4 h / 24 h",
         "12 h / 4 h",
-        "12 h / 24 h",
-        "24 h / 4 h",
-        "24 h / 24 h"
+        "24 h / 4 h"
       ],
       [
         "Power-only / 1",
         "+0.22 / +0.19",
-        "+0.30 / +0.22",
         "+0.37 / +0.41",
-        "+0.31 / +0.26",
         "+0.79 / +0.82",
-        "+0.44 / +0.41",
-        "+1.31 / +2.51",
-        "+0.62 / +1.63"
+        "+1.31 / +2.51"
       ],
       [
         "Power-only / 3",
         "+0.70 / +0.55",
-        "+0.85 / +0.62",
         "+1.19 / +1.28",
-        "+0.94 / +0.81",
         "+2.46 / +2.49",
-        "+1.43 / +1.33",
-        "+3.91 / +7.47",
-        "+1.85 / +4.88"
+        "+3.91 / +7.47"
       ],
       [
         "Power-only / 6",
         "+1.44 / +1.23",
-        "+1.65 / +1.21",
         "+2.43 / +2.67",
-        "+1.81 / +1.58",
         "+4.95 / +5.10",
-        "+2.83 / +2.69",
-        "+7.76 / +15.07",
-        "+3.62 / +9.63"
+        "+7.76 / +15.07"
       ],
       [
         "Power-only / 10",
         "+2.59 / +2.30",
-        "+2.67 / +2.01",
         "+4.15 / +4.57",
-        "+3.02 / +2.74",
         "+8.07 / +8.49",
-        "+4.69 / +4.57",
-        "+12.67 / +25.35",
-        "+6.44 / +16.64"
+        "+12.67 / +25.35"
       ],
       [
         "Synchronised / 1",
         "+0.29 / +0.39",
-        "+0.29 / +0.32",
         "+0.43 / +0.58",
-        "+0.29 / +0.35",
         "+0.85 / +0.98",
-        "+0.42 / +0.51",
-        "+1.43 / +2.57",
-        "+0.88 / +1.69"
+        "+1.43 / +2.57"
       ],
       [
         "Synchronised / 3",
         "+0.94 / +1.08",
-        "+0.86 / +0.91",
         "+1.42 / +1.74",
-        "+0.91 / +1.05",
         "+2.63 / +2.92",
-        "+1.40 / +1.59",
-        "+4.26 / +7.57",
-        "+2.54 / +4.92"
+        "+4.26 / +7.57"
       ],
       [
         "Synchronised / 6",
         "+1.91 / +2.22",
-        "+1.70 / +1.74",
         "+2.86 / +3.52",
-        "+1.79 / +2.03",
         "+5.35 / +5.91",
-        "+2.82 / +3.08",
-        "+8.36 / +15.22",
-        "+4.98 / +9.79"
+        "+8.36 / +15.22"
       ],
       [
         "Synchronised / 10",
         "+3.33 / +3.82",
-        "+2.78 / +2.89",
         "+4.80 / +5.85",
-        "+3.01 / +3.45",
         "+8.71 / +9.70",
-        "+4.66 / +5.09",
-        "+13.81 / +25.93",
-        "+8.56 / +16.93"
+        "+13.81 / +25.93"
       ],
       [
         "Frozen or drift scenario",
-        "4 h",
-        "24 h"
+        "4 h"
       ],
       [
         "Frozen sensors, 1 turbine, 1 h",
-        "+0.06 / +0.13",
-        "−0.02 / −0.00"
+        "+0.06 / +0.13"
       ],
       [
         "Frozen sensors, 1 turbine, 4 h",
-        "+0.37 / +0.53",
-        "+0.03 / +0.11"
+        "+0.37 / +0.53"
       ],
       [
         "Frozen sensors, 3 turbines, 1 h",
-        "+0.35 / +0.46",
-        "−0.04 / −0.00"
+        "+0.35 / +0.46"
       ],
       [
         "Frozen sensors, 3 turbines, 4 h",
-        "+1.32 / +1.59",
-        "+0.21 / +0.31"
+        "+1.32 / +1.59"
       ],
       [
         "Wind-speed drift 0.5 m/s, 4 h",
-        "+0.00 / −0.00",
-        "−0.02 / −0.04"
+        "+0.00 / −0.00"
       ],
       [
         "Wind-speed drift 1 m/s, 4 h",
-        "+0.01 / +0.01",
-        "−0.05 / −0.07"
+        "+0.01 / +0.01"
       ],
       [
         "Wind-speed drift 2 m/s, 4 h",
-        "+0.02 / +0.09",
-        "−0.10 / −0.04"
+        "+0.02 / +0.09"
       ]
     ],
     "panels": 1,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s13": {
     "caption": "Table S13. Forecast errors of all models under the 39 SCADA fault scenarios at 4 h.",
@@ -2543,13 +2410,13 @@
       ]
     ],
     "panels": 1,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s14": {
-    "caption": "Table S14. Mean errors across fault scenarios and counts of scenarios with lower errors for PI-EEF than the strongest baselines.",
+    "caption": "Table S14. Mean 4-h errors across 39 fault scenarios at Wind Farm A and counts of scenarios in which PI-EEF had lower errors than each baseline.",
     "rows": [
       [
-        "Horizon",
+        "Condition",
         "Baseline",
         "PI-EEF NRMSE / NMAE (%)",
         "Baseline NRMSE / NMAE (%)",
@@ -2557,56 +2424,48 @@
         "Scenarios with lower NMAE"
       ],
       [
-        "4 h",
-        "ACFormer (original loss)",
+        "Original loss",
+        "ACFormer",
         "20.69 / 12.03",
         "21.65 / 12.67",
         "39/39",
         "35/39"
       ],
       [
-        "4 h",
-        "ACFormer (Huber loss)",
+        "Huber loss",
+        "ACFormer",
         "20.69 / 12.03",
         "21.69 / 13.14",
         "39/39",
         "37/39"
       ],
       [
-        "24 h",
-        "ACFormer (original loss)",
-        "25.39 / 15.34",
-        "24.03 / 15.26",
-        "0/39",
-        "27/39"
+        "Matched",
+        "ACFormer",
+        "20.73 / 12.16",
+        "21.40 / 12.53",
+        "37/39",
+        "33/39"
       ],
       [
-        "24 h",
-        "ACFormer (Huber loss)",
-        "25.39 / 15.34",
-        "23.97 / 15.71",
+        "Original loss",
+        "LightGBM",
+        "20.69 / 12.03",
+        "20.48 / 13.02",
         "0/39",
-        "34/39"
+        "36/39"
       ],
       [
-        "24 h",
-        "TCN (Huber loss)",
-        "25.39 / 15.34",
-        "23.48 / 16.12",
-        "0/39",
-        "35/39"
-      ],
-      [
-        "24 h",
-        "TimesNet (Huber loss)",
-        "25.39 / 15.34",
-        "23.37 / 15.56",
-        "0/39",
-        "31/39"
+        "Matched",
+        "LightGBM",
+        "20.73 / 12.16",
+        "20.87 / 13.73",
+        "31/39",
+        "37/39"
       ]
     ],
     "panels": 1,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s15": {
     "caption": "Table S15. Errors by candidate event class at Wind Farm A. (a) NRMSE; (b) NMAE.",
@@ -2877,7 +2736,7 @@
       []
     ],
     "panels": 2,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s16": {
     "caption": "Table S16. Test errors at the extension wind farms.",
@@ -3143,7 +3002,7 @@
       ]
     ],
     "panels": 1,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s17": {
     "caption": "Table S17. Relative NRMSE / NMAE changes of PI-EEF against five baselines at the extension wind farms, as percentages. Stars refer separately to each metric.",
@@ -3206,7 +3065,7 @@
       ]
     ],
     "panels": 1,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s18": {
     "caption": "Table S18. Accuracy of PI-EEF trained on subsets of Wind Farm A.",
@@ -3233,7 +3092,7 @@
       ]
     ],
     "panels": 1,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s19": {
     "caption": "Table S19. Test errors at Kelmarsh by turbulence-intensity class and horizon, as percentages of rated capacity. Each error cell is mean NRMSE / NMAE; wins are numbers of seeds favouring PI-EEF for NRMSE / NMAE.",
@@ -3384,7 +3243,7 @@
       ]
     ],
     "panels": 1,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s20": {
     "caption": "Table S20. Benefit of a turbulence-conditioned residual correction at Kelmarsh.",
@@ -3471,7 +3330,7 @@
       []
     ],
     "panels": 2,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s21": {
     "caption": "Table S21. Attention diagnostics by TI class and horizon at Kelmarsh; values are mean ± SD. DSI is the directional selectivity index.",
@@ -3606,7 +3465,7 @@
       ]
     ],
     "panels": 1,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s22": {
     "caption": "Table S22. Yaw misalignment at Kelmarsh. (a) Training-period median and 90th percentile of absolute yaw by turbine; (b) fitted exponents and 95% confidence limits for two reference wind speeds.",
@@ -3677,7 +3536,7 @@
       []
     ],
     "panels": 2,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s23": {
     "caption": "Table S23. Learned versus measured power curves at Kelmarsh.",
@@ -3857,7 +3716,7 @@
       []
     ],
     "panels": 3,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s24": {
     "caption": "Table S24. Configuration of the terrain CFD simulations at Wind Farm A and Kelmarsh.",
@@ -3924,7 +3783,7 @@
       ]
     ],
     "panels": 1,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s25": {
     "caption": "Table S25. Hub-height speed-up factors and absolute direction deflections in the default terrain-only lookup tables.",
@@ -3955,7 +3814,7 @@
       ]
     ],
     "panels": 1,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s26": {
     "caption": "Table S26. Test errors of the forecasting variants using CFD information; NRMSE and NMAE are percentages of rated capacity, expressed as mean ± standard deviation across seeds.",
@@ -4098,7 +3957,7 @@
       ]
     ],
     "panels": 1,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s27": {
     "caption": "Table S27. Pre-specified paired comparisons of the CFD variants: relative improvement ; seeds with lower/higher error; and Benjamini–Hochberg-adjusted -values within each family.",
@@ -4315,7 +4174,7 @@
       ]
     ],
     "panels": 1,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   },
   "table_s28": {
     "caption": "Table S28. Test-set attention diagnostics of the forecasting variants: mean ± standard deviation of the directional selectivity index across seeds, and mean normalised entropy and maximum weight.",
@@ -4442,6 +4301,6 @@
       ]
     ],
     "panels": 1,
-    "source": "submitted supplementary material"
+    "source": "R2 supplementary material"
   }
 }

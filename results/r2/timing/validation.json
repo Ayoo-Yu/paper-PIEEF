@@ -1,0 +1,2222 @@
+[
+  {
+    "device": "cpu",
+    "model": "PI-EEF",
+    "seed": 13,
+    "round": 1,
+    "batch": 1,
+    "weights_sha256": "01af3fda6e212ff56d1544bcc166fdc5a4894f8056b0dd3e8c237de158ae032e",
+    "outputs_sha256": "25b1a5a4561e4a0ecec20674da0efbc8a6bd57a9b2356c0ce59735c30b4d20c4",
+    "max_delta": 8.344650268554688e-07,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "PI-EEF",
+    "seed": 13,
+    "round": 1,
+    "batch": 16,
+    "weights_sha256": "01af3fda6e212ff56d1544bcc166fdc5a4894f8056b0dd3e8c237de158ae032e",
+    "outputs_sha256": "0d6da61bd3c60bf9a0dc802b8e1d69b3e9cb93f2e7dc89562e4d11c9e73a519a",
+    "max_delta": 1.6689300537109375e-06,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "ACFormer",
+    "seed": 13,
+    "round": 1,
+    "batch": 1,
+    "weights_sha256": "f28812857c89d0b470e4d4dd792a52840d0eea3fb2036f605c86e5486e8a08d4",
+    "outputs_sha256": "70eeff141ca454eb105aafe6fce5d12e1e0999979153aec49fab5af939860a6d",
+    "max_delta": 3.5762786865234375e-07,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "ACFormer",
+    "seed": 13,
+    "round": 1,
+    "batch": 16,
+    "weights_sha256": "f28812857c89d0b470e4d4dd792a52840d0eea3fb2036f605c86e5486e8a08d4",
+    "outputs_sha256": "90d1d9094e9505c805cf6717fd8b3dd36df8d5a09a7ce4b7428769111d7c8366",
+    "max_delta": 9.238719940185547e-07,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "LightGBM",
+    "seed": 13,
+    "round": 1,
+    "batch": 1,
+    "weights_sha256": "d63fd4fb33f7568f9def8dcb3c773f2dbbd1865f6f444c698d5a9e3eb014c60a",
+    "outputs_sha256": "e5c683898da64dd4d759130d46df67fd1ecb37f860bf37f03be1b593c03f2c2d",
+    "max_delta": 0.0,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "LightGBM",
+    "seed": 13,
+    "round": 1,
+    "batch": 16,
+    "weights_sha256": "d63fd4fb33f7568f9def8dcb3c773f2dbbd1865f6f444c698d5a9e3eb014c60a",
+    "outputs_sha256": "61a140277dd06d698aa8ab1fb69a0240be81592f3ea3d8bd7cecdb0d677d1a9a",
+    "max_delta": 0.0,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "ACFormer",
+    "seed": 42,
+    "round": 1,
+    "batch": 1,
+    "weights_sha256": "c3ccbea9281c97ab0ecc176e87554512a05b52ec6e9fb1907953086e2f75f4d2",
+    "outputs_sha256": "0e64487940e227dd8011f3d8e5a9a10c04c50f8cefb6dc5a4e3219fa925e941f",
+    "max_delta": 4.3213367462158203e-07,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "ACFormer",
+    "seed": 42,
+    "round": 1,
+    "batch": 16,
+    "weights_sha256": "c3ccbea9281c97ab0ecc176e87554512a05b52ec6e9fb1907953086e2f75f4d2",
+    "outputs_sha256": "1e9d06607b06b81f0c6212d736ea2cc1c729858b75aebb33731a670b285b1f2a",
+    "max_delta": 2.0265579223632812e-06,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "LightGBM",
+    "seed": 42,
+    "round": 1,
+    "batch": 1,
+    "weights_sha256": "ea056c4a7f6c19ca37ee9e7f5f278dc5a857a7628831cee7a484a7feef1360a0",
+    "outputs_sha256": "2d97b697c57b24b1324c634f218d074d5af43eb3074c3f7b7029313dac4caede",
+    "max_delta": 0.0,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "LightGBM",
+    "seed": 42,
+    "round": 1,
+    "batch": 16,
+    "weights_sha256": "ea056c4a7f6c19ca37ee9e7f5f278dc5a857a7628831cee7a484a7feef1360a0",
+    "outputs_sha256": "605d2d7265178d17fced77c943f7d6ad684dabc7d65d10c9e1c9ed05c932f844",
+    "max_delta": 0.0,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "PI-EEF",
+    "seed": 42,
+    "round": 1,
+    "batch": 1,
+    "weights_sha256": "f892dc06764a9b3ec774fd6945a347025b9e66356aa7edcaf0a49ce57571e667",
+    "outputs_sha256": "677aa42c36d205236b714e3347beaab5f1911c854ed5821773c4e215d6ed1732",
+    "max_delta": 7.748603820800781e-07,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "PI-EEF",
+    "seed": 42,
+    "round": 1,
+    "batch": 16,
+    "weights_sha256": "f892dc06764a9b3ec774fd6945a347025b9e66356aa7edcaf0a49ce57571e667",
+    "outputs_sha256": "5bb4ff86455dea393eeb35cfec3ce6e24ae44978c134c39f1fdb1e1255eb7297",
+    "max_delta": 1.1026859283447266e-06,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "LightGBM",
+    "seed": 3407,
+    "round": 1,
+    "batch": 1,
+    "weights_sha256": "e43691e2a85f88da475ace003babd920f0f1848ec84ffe37bc8b036f055f11a0",
+    "outputs_sha256": "c24739ea90fbaecbf43136f6e033c0945020a4df6b6791b73bd6d399224e8024",
+    "max_delta": 0.0,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "LightGBM",
+    "seed": 3407,
+    "round": 1,
+    "batch": 16,
+    "weights_sha256": "e43691e2a85f88da475ace003babd920f0f1848ec84ffe37bc8b036f055f11a0",
+    "outputs_sha256": "f15ae043248fabdf5a96003620f0a97eefef2ee54fd0fb4183867b6431c7833f",
+    "max_delta": 0.0,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "PI-EEF",
+    "seed": 3407,
+    "round": 1,
+    "batch": 1,
+    "weights_sha256": "8a32ed1e5aff6afa02f5997d9bdf4aa75f1aa970b4083369f9d681c8c6efccf3",
+    "outputs_sha256": "120537e389f6a49d66e5a9d5d870a908fd195e11783b564f3de37f27c9f3af67",
+    "max_delta": 8.344650268554688e-07,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "PI-EEF",
+    "seed": 3407,
+    "round": 1,
+    "batch": 16,
+    "weights_sha256": "8a32ed1e5aff6afa02f5997d9bdf4aa75f1aa970b4083369f9d681c8c6efccf3",
+    "outputs_sha256": "bef67f797f0020cbf775ef5775ff670701b78dbd2bb5196a0da873ffaef7c7eb",
+    "max_delta": 1.8924474716186523e-06,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "ACFormer",
+    "seed": 3407,
+    "round": 1,
+    "batch": 1,
+    "weights_sha256": "d3c734e692afeec48f351c5c774f9e0cadd854e1d3b92637d2b7be463c94a564",
+    "outputs_sha256": "b420d368b8882f21eac32342ec8b1ac2ca5e893375447af7e503fc9be7d31349",
+    "max_delta": 4.172325134277344e-07,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "ACFormer",
+    "seed": 3407,
+    "round": 1,
+    "batch": 16,
+    "weights_sha256": "d3c734e692afeec48f351c5c774f9e0cadd854e1d3b92637d2b7be463c94a564",
+    "outputs_sha256": "6b4cc1bea1a911488a3b33104d399c697a2087fabe36592f864b1563c3f86895",
+    "max_delta": 8.344650268554688e-07,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "LightGBM",
+    "seed": 13,
+    "round": 2,
+    "batch": 16,
+    "weights_sha256": "d63fd4fb33f7568f9def8dcb3c773f2dbbd1865f6f444c698d5a9e3eb014c60a",
+    "outputs_sha256": "a19a281036c7568d988e87ead98178cb4a5607de0517f0989a5329fc30b7bb1e",
+    "max_delta": 0.0,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "LightGBM",
+    "seed": 13,
+    "round": 2,
+    "batch": 1,
+    "weights_sha256": "d63fd4fb33f7568f9def8dcb3c773f2dbbd1865f6f444c698d5a9e3eb014c60a",
+    "outputs_sha256": "172924f19557452779c0a68ec7969c59a1fb9a360dc186bd0d23dbefe37d90e0",
+    "max_delta": 0.0,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "ACFormer",
+    "seed": 13,
+    "round": 2,
+    "batch": 16,
+    "weights_sha256": "f28812857c89d0b470e4d4dd792a52840d0eea3fb2036f605c86e5486e8a08d4",
+    "outputs_sha256": "281dfed7fb3ff4faa3afbf95c4418c5a9e89fd23019a934eb6aa8bade6b9d026",
+    "max_delta": 1.6093254089355469e-06,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "ACFormer",
+    "seed": 13,
+    "round": 2,
+    "batch": 1,
+    "weights_sha256": "f28812857c89d0b470e4d4dd792a52840d0eea3fb2036f605c86e5486e8a08d4",
+    "outputs_sha256": "932315de4e287e5e3e2b11c835fcf46816f4612ef2fbacdce40467b32cc326b0",
+    "max_delta": 3.5762786865234375e-07,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "PI-EEF",
+    "seed": 13,
+    "round": 2,
+    "batch": 16,
+    "weights_sha256": "01af3fda6e212ff56d1544bcc166fdc5a4894f8056b0dd3e8c237de158ae032e",
+    "outputs_sha256": "82d0161d8e3861779b4c569cc63e2ae31c4572244780710ce473869caa61b6d3",
+    "max_delta": 8.940696716308594e-07,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "PI-EEF",
+    "seed": 13,
+    "round": 2,
+    "batch": 1,
+    "weights_sha256": "01af3fda6e212ff56d1544bcc166fdc5a4894f8056b0dd3e8c237de158ae032e",
+    "outputs_sha256": "b7a1401f4b4d623c29f4104cec4e6e15e448319302f7d526a679669956d244a7",
+    "max_delta": 6.556510925292969e-07,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "PI-EEF",
+    "seed": 42,
+    "round": 2,
+    "batch": 16,
+    "weights_sha256": "f892dc06764a9b3ec774fd6945a347025b9e66356aa7edcaf0a49ce57571e667",
+    "outputs_sha256": "3ed75565b20c9e75087f49c87aac4589f51add58940fce58b59641c55ec0fd30",
+    "max_delta": 1.8477439880371094e-06,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "PI-EEF",
+    "seed": 42,
+    "round": 2,
+    "batch": 1,
+    "weights_sha256": "f892dc06764a9b3ec774fd6945a347025b9e66356aa7edcaf0a49ce57571e667",
+    "outputs_sha256": "0d99c3ff498f2abcb4eee6c2c7fa3a5dbfae66f238acf77affa9881287e85fda",
+    "max_delta": 1.087784767150879e-06,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "LightGBM",
+    "seed": 42,
+    "round": 2,
+    "batch": 16,
+    "weights_sha256": "ea056c4a7f6c19ca37ee9e7f5f278dc5a857a7628831cee7a484a7feef1360a0",
+    "outputs_sha256": "6114067282cd21f33f54d2a528b124e0e63ccc39cc5b9254858075f555224abc",
+    "max_delta": 0.0,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "LightGBM",
+    "seed": 42,
+    "round": 2,
+    "batch": 1,
+    "weights_sha256": "ea056c4a7f6c19ca37ee9e7f5f278dc5a857a7628831cee7a484a7feef1360a0",
+    "outputs_sha256": "286b44617d47448a7204de7523907333c46b01eec51fad9a8d9a7165d87e47bb",
+    "max_delta": 0.0,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "ACFormer",
+    "seed": 42,
+    "round": 2,
+    "batch": 16,
+    "weights_sha256": "c3ccbea9281c97ab0ecc176e87554512a05b52ec6e9fb1907953086e2f75f4d2",
+    "outputs_sha256": "9300c5b50fdeafe4f0c17cc797b60de3bebf359b0d2ccfeb9f0483145b0cf830",
+    "max_delta": 2.1457672119140625e-06,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "ACFormer",
+    "seed": 42,
+    "round": 2,
+    "batch": 1,
+    "weights_sha256": "c3ccbea9281c97ab0ecc176e87554512a05b52ec6e9fb1907953086e2f75f4d2",
+    "outputs_sha256": "505680e109999be7bea6530badb78fd92456f2fbb7da67ceeb9939bf68c10b7b",
+    "max_delta": 4.76837158203125e-07,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "ACFormer",
+    "seed": 3407,
+    "round": 2,
+    "batch": 16,
+    "weights_sha256": "d3c734e692afeec48f351c5c774f9e0cadd854e1d3b92637d2b7be463c94a564",
+    "outputs_sha256": "99e086770aca2c7454218685cd1fa6ab701d2d65c4d760f2a82ea09975af7800",
+    "max_delta": 1.9073486328125e-06,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "ACFormer",
+    "seed": 3407,
+    "round": 2,
+    "batch": 1,
+    "weights_sha256": "d3c734e692afeec48f351c5c774f9e0cadd854e1d3b92637d2b7be463c94a564",
+    "outputs_sha256": "be081d00928644012bf7ec960ad0191e3702293435628eee83a48121049515c8",
+    "max_delta": 1.0132789611816406e-06,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "PI-EEF",
+    "seed": 3407,
+    "round": 2,
+    "batch": 16,
+    "weights_sha256": "8a32ed1e5aff6afa02f5997d9bdf4aa75f1aa970b4083369f9d681c8c6efccf3",
+    "outputs_sha256": "01aa3d883aa2a9cc803fb0f208ebe2ac44948cc5d66aead68ca2802544f777ea",
+    "max_delta": 1.0728836059570312e-06,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "PI-EEF",
+    "seed": 3407,
+    "round": 2,
+    "batch": 1,
+    "weights_sha256": "8a32ed1e5aff6afa02f5997d9bdf4aa75f1aa970b4083369f9d681c8c6efccf3",
+    "outputs_sha256": "55d8b003435f2d1af7fbb87a7d2a4d6ce94592d094acf356b9a5e86557c99ba3",
+    "max_delta": 1.0728836059570312e-06,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "LightGBM",
+    "seed": 3407,
+    "round": 2,
+    "batch": 16,
+    "weights_sha256": "e43691e2a85f88da475ace003babd920f0f1848ec84ffe37bc8b036f055f11a0",
+    "outputs_sha256": "e18e67b5f44c1e3d26abe9d42398abcf3a03704390c122f64652e61e612bb19e",
+    "max_delta": 0.0,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cpu",
+    "model": "LightGBM",
+    "seed": 3407,
+    "round": 2,
+    "batch": 1,
+    "weights_sha256": "e43691e2a85f88da475ace003babd920f0f1848ec84ffe37bc8b036f055f11a0",
+    "outputs_sha256": "7c92b8d882e32c1421afa9c884d3c2c7f327f86d3964a980176c3554436f69ad",
+    "max_delta": 0.0,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cuda",
+    "model": "PI-EEF",
+    "seed": 13,
+    "round": 1,
+    "batch": 1,
+    "weights_sha256": "01af3fda6e212ff56d1544bcc166fdc5a4894f8056b0dd3e8c237de158ae032e",
+    "outputs_sha256": "25b426f9195af47aa9ae447dc018dbd5b420fdf82446fe325561fd02bb8471fc",
+    "max_delta": 2.384185791015625e-07,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cuda",
+    "model": "PI-EEF",
+    "seed": 13,
+    "round": 1,
+    "batch": 16,
+    "weights_sha256": "01af3fda6e212ff56d1544bcc166fdc5a4894f8056b0dd3e8c237de158ae032e",
+    "outputs_sha256": "779074590b4db1b14b8a5e1854b7c29e1f3b165e9d5a11bdd21138f0778a73fe",
+    "max_delta": 7.450580596923828e-08,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cuda",
+    "model": "ACFormer",
+    "seed": 13,
+    "round": 1,
+    "batch": 1,
+    "weights_sha256": "f28812857c89d0b470e4d4dd792a52840d0eea3fb2036f605c86e5486e8a08d4",
+    "outputs_sha256": "efb895ce328b4740a6dfb6ebb8d204d0a4e081177441d82d47f42400157ebc52",
+    "max_delta": 2.384185791015625e-07,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cuda",
+    "model": "ACFormer",
+    "seed": 13,
+    "round": 1,
+    "batch": 16,
+    "weights_sha256": "f28812857c89d0b470e4d4dd792a52840d0eea3fb2036f605c86e5486e8a08d4",
+    "outputs_sha256": "374e9e635769251b21d43d604a5aaf8dba81b8ef9737d2acb6616f60994be0ff",
+    "max_delta": 5.066394805908203e-07,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cuda",
+    "model": "ACFormer",
+    "seed": 42,
+    "round": 1,
+    "batch": 1,
+    "weights_sha256": "c3ccbea9281c97ab0ecc176e87554512a05b52ec6e9fb1907953086e2f75f4d2",
+    "outputs_sha256": "ef5b6b8c671eb4ff8f7dceee56774ac8a7dfd126cdecbe1e39ee39fc4016c208",
+    "max_delta": 2.5331974029541016e-07,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cuda",
+    "model": "ACFormer",
+    "seed": 42,
+    "round": 1,
+    "batch": 16,
+    "weights_sha256": "c3ccbea9281c97ab0ecc176e87554512a05b52ec6e9fb1907953086e2f75f4d2",
+    "outputs_sha256": "4cd60ae176c3e8b082179a52797552b6c66c136206bd8c7000aac48d7e423585",
+    "max_delta": 5.364418029785156e-07,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cuda",
+    "model": "PI-EEF",
+    "seed": 42,
+    "round": 1,
+    "batch": 1,
+    "weights_sha256": "f892dc06764a9b3ec774fd6945a347025b9e66356aa7edcaf0a49ce57571e667",
+    "outputs_sha256": "c76a39cd42b084ac97a61b882bc2899363d2355eaa26b594ae9c5a6b191ca558",
+    "max_delta": 2.384185791015625e-07,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cuda",
+    "model": "PI-EEF",
+    "seed": 42,
+    "round": 1,
+    "batch": 16,
+    "weights_sha256": "f892dc06764a9b3ec774fd6945a347025b9e66356aa7edcaf0a49ce57571e667",
+    "outputs_sha256": "3a6597bcabeea417aa8bfaa79248493e1c0c79c1ba0f1705a5bfa6ff26c56433",
+    "max_delta": 5.960464477539063e-08,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cuda",
+    "model": "PI-EEF",
+    "seed": 3407,
+    "round": 1,
+    "batch": 1,
+    "weights_sha256": "8a32ed1e5aff6afa02f5997d9bdf4aa75f1aa970b4083369f9d681c8c6efccf3",
+    "outputs_sha256": "ed81398195261e42c655031f9a476059643e3843b5c516a118b944323ba217c1",
+    "max_delta": 2.384185791015625e-07,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cuda",
+    "model": "PI-EEF",
+    "seed": 3407,
+    "round": 1,
+    "batch": 16,
+    "weights_sha256": "8a32ed1e5aff6afa02f5997d9bdf4aa75f1aa970b4083369f9d681c8c6efccf3",
+    "outputs_sha256": "e3a76bd516ceb8e7d9ffb93a5e93304d617fd03e8eecc09dce5df6fc83953c3c",
+    "max_delta": 1.1920928955078125e-07,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cuda",
+    "model": "ACFormer",
+    "seed": 3407,
+    "round": 1,
+    "batch": 1,
+    "weights_sha256": "d3c734e692afeec48f351c5c774f9e0cadd854e1d3b92637d2b7be463c94a564",
+    "outputs_sha256": "29b31a758ccd16567891d905a65b5a70f3af8e4e01cc1028dbbd4940058a8af5",
+    "max_delta": 4.172325134277344e-07,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cuda",
+    "model": "ACFormer",
+    "seed": 3407,
+    "round": 1,
+    "batch": 16,
+    "weights_sha256": "d3c734e692afeec48f351c5c774f9e0cadd854e1d3b92637d2b7be463c94a564",
+    "outputs_sha256": "408d4ba60b6b704b1760a3dbc4226f86519ce1cebf5ce1f7e85416024bf5c9dc",
+    "max_delta": 4.76837158203125e-07,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cuda",
+    "model": "ACFormer",
+    "seed": 13,
+    "round": 2,
+    "batch": 16,
+    "weights_sha256": "f28812857c89d0b470e4d4dd792a52840d0eea3fb2036f605c86e5486e8a08d4",
+    "outputs_sha256": "832e095e3f9fd22ab7b49af25e58045fab8d49a66e3e380d12969eac9638fefc",
+    "max_delta": 6.854534149169922e-07,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cuda",
+    "model": "ACFormer",
+    "seed": 13,
+    "round": 2,
+    "batch": 1,
+    "weights_sha256": "f28812857c89d0b470e4d4dd792a52840d0eea3fb2036f605c86e5486e8a08d4",
+    "outputs_sha256": "efc3de33b75d5f6b72cb1e7c7706c74425b1a7c467d8d6fc28a5f34c13cd39fb",
+    "max_delta": 2.8312206268310547e-07,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cuda",
+    "model": "PI-EEF",
+    "seed": 13,
+    "round": 2,
+    "batch": 16,
+    "weights_sha256": "01af3fda6e212ff56d1544bcc166fdc5a4894f8056b0dd3e8c237de158ae032e",
+    "outputs_sha256": "2f0cfbf3a0693315c4348ed61a0aacca5174b21ca8ca31035c185406097d3ee9",
+    "max_delta": 5.960464477539063e-08,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cuda",
+    "model": "PI-EEF",
+    "seed": 13,
+    "round": 2,
+    "batch": 1,
+    "weights_sha256": "01af3fda6e212ff56d1544bcc166fdc5a4894f8056b0dd3e8c237de158ae032e",
+    "outputs_sha256": "d3f0332e21e270912303c5aff2f2c6fc8ff0d60ffedf272999919f3b85878382",
+    "max_delta": 2.384185791015625e-07,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cuda",
+    "model": "PI-EEF",
+    "seed": 42,
+    "round": 2,
+    "batch": 16,
+    "weights_sha256": "f892dc06764a9b3ec774fd6945a347025b9e66356aa7edcaf0a49ce57571e667",
+    "outputs_sha256": "7bc924ba9e60ca1a65123f8583633749753374319d5f895e898102fada0be648",
+    "max_delta": 7.450580596923828e-08,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cuda",
+    "model": "PI-EEF",
+    "seed": 42,
+    "round": 2,
+    "batch": 1,
+    "weights_sha256": "f892dc06764a9b3ec774fd6945a347025b9e66356aa7edcaf0a49ce57571e667",
+    "outputs_sha256": "9887b0ba6e0625afb84f3bbbdd2847517c2e5c1691b75d7b622abc44248a2eef",
+    "max_delta": 3.5762786865234375e-07,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cuda",
+    "model": "ACFormer",
+    "seed": 42,
+    "round": 2,
+    "batch": 16,
+    "weights_sha256": "c3ccbea9281c97ab0ecc176e87554512a05b52ec6e9fb1907953086e2f75f4d2",
+    "outputs_sha256": "641b3fb15ee14cff3f3b450a6e5ae9f5d2c1f929926041afa18e92439957160b",
+    "max_delta": 2.980232238769531e-07,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cuda",
+    "model": "ACFormer",
+    "seed": 42,
+    "round": 2,
+    "batch": 1,
+    "weights_sha256": "c3ccbea9281c97ab0ecc176e87554512a05b52ec6e9fb1907953086e2f75f4d2",
+    "outputs_sha256": "166ff0a73ca07de12558f268cdae4edc137fc40f6276ab3d83db42821c3ec5cf",
+    "max_delta": 2.384185791015625e-07,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cuda",
+    "model": "ACFormer",
+    "seed": 3407,
+    "round": 2,
+    "batch": 16,
+    "weights_sha256": "d3c734e692afeec48f351c5c774f9e0cadd854e1d3b92637d2b7be463c94a564",
+    "outputs_sha256": "af647ab82beb2bf79c5058753fb429a4e6b5dbfa03876f03d1aa0c06e07cd76f",
+    "max_delta": 8.344650268554688e-07,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cuda",
+    "model": "ACFormer",
+    "seed": 3407,
+    "round": 2,
+    "batch": 1,
+    "weights_sha256": "d3c734e692afeec48f351c5c774f9e0cadd854e1d3b92637d2b7be463c94a564",
+    "outputs_sha256": "106c82742d1dd6ea61ec5aaeea12cfc8b8695395d43f76cdc413800d8893db83",
+    "max_delta": 8.344650268554688e-07,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cuda",
+    "model": "PI-EEF",
+    "seed": 3407,
+    "round": 2,
+    "batch": 16,
+    "weights_sha256": "8a32ed1e5aff6afa02f5997d9bdf4aa75f1aa970b4083369f9d681c8c6efccf3",
+    "outputs_sha256": "30dc14c68f815890e1424dbf17b99b2d65f0ad9a28dce70f23d9cd28c5c310f7",
+    "max_delta": 1.043081283569336e-07,
+    "n_predictions": 51040,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  },
+  {
+    "device": "cuda",
+    "model": "PI-EEF",
+    "seed": 3407,
+    "round": 2,
+    "batch": 1,
+    "weights_sha256": "8a32ed1e5aff6afa02f5997d9bdf4aa75f1aa970b4083369f9d681c8c6efccf3",
+    "outputs_sha256": "0af13a853739017b62ce78deaadff67e8db585de22e01b64bec78d369c533e20",
+    "max_delta": 2.682209014892578e-07,
+    "n_predictions": 3190,
+    "thread_pools": [
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ],
+      [
+        "openblas",
+        1
+      ],
+      [
+        "openmp",
+        1
+      ]
+    ]
+  }
+]

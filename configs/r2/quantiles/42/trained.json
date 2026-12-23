@@ -1,0 +1,19 @@
+{
+  "seed": 42,
+  "epochs": 7,
+  "best_epoch": 2,
+  "validation": 0.03651182043786142,
+  "reload_val": 0.03651182043786142,
+  "parameters": 21397,
+  "backbone_unchanged": true,
+  "weights_sha256": "e993edcb94090ec25364c07ff3e3678f3921b0c74f3fe443d61f5a3524c4bf12",
+  "history_sha256": "a627a510e1b855e4c4d5ff218893595c6dd318a530eeedc5cadc5b266eb24dca",
+  "inputs_sha256": "7ed322541a7d26deccb0d87db24264ecc9f172aa1c42ea33b9f8968bd3f3705d",
+  "protocol_sha256": "0630ada42d1b73d5a4b59d0d3d157a82c302f2fbd98408a6f258a8552ac008e0",
+  "source_sha256": "58a1435393edd950a53c3c0c7323567061880778000c5361a0275dadcb1b5a53",
+  "f2": {
+    "batches": 11599,
+    "corrupted_batches": 5918,
+    "corrupted_samples": 94640
+  }
+}

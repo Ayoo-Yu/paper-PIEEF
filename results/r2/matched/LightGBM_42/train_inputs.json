@@ -1,0 +1,14 @@
+{
+  "windows": 53000,
+  "rows": 1537000,
+  "valid": 1535332,
+  "pm": 7322267,
+  "wm": 3726275,
+  "sha256": {
+    "window_ids": "7e919c9658893f72ab64c47ce6701db9911100fc05dbc5a5368431c98745d0d9",
+    "valid": "e665dc260ad85ea7af1872b4a2e868fca2ec1705d56cb8fb70f3c5b06665bda9",
+    "features": "985ddc6494920053f00cb8d4292efe349abc734afd0b72834c92ee574008d06d",
+    "labels": "92b9326cb65ed6fa0059de4f4b87557ad58c1181d68b250633927c0e04ec5e5d",
+    "all_features": "ddaba6003a05a085924ddf4260d01aea3ac7306136a264004d5cc8110948182a"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "version": "R2-A-4h-conditional-quantiles-v1",
+  "seeds": [
+    13,
+    42,
+    3407
+  ],
+  "horizon": 16,
+  "history": 96,
+  "capacity_mw": 2,
+  "backbone": "R1 PI-EEF (eval, no gradients). Separate seed-specific 4 h checkpoint. No use of matched-training checkpoints.",
+  "inputs": [
+    "post-graph turbine embedding (128)",
+    "calibrated speed",
+    "12 R1 standardized target weather channels",
+    "physics power",
+    "R1 point prediction after the original zero floor"
+  ],
+  "preprocess": "Standardize 143 features with clean training windows only. The separate point output stays unchanged. Valid raw targets, no target clipping.",
+  "quantiles": [
+    0.01,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6,
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85,
+    0.9,
+    0.95,
+    0.99
+  ],
+  "architecture": "143-96-64-21 GELU, point plus free median correction, ten positive softplus increments on either side, no clipping",
+  "train": "Clean or F2-block at native batch probability 0.5. R1 sampler, dynamic per sample and epoch. No evaluation scenarios or event tags in training. Origin order shuffled with the seed each epoch.",
+  "batch": 16,
+  "epochs": 20,
+  "patience": 5,
+  "lr": 0.0005,
+  "weight_decay": 0.0001,
+  "optimizer": "AdamW",
+  "schedule": "cosine, final LR=0.00005",
+  "select": "minimum validation pinball averaged equally over all 21 levels and all valid targets without injected faults",
+  "test_fault_seed": 2026,
+  "groups": [
+    "normal",
+    "low_power_candidate",
+    "power_outlier",
+    "frozen_wind_candidate"
+  ],
+  "scoring": "Twice integrated pinball loss of the linearly interpolated quantile function, flat outside [0.01,0.99]. Split at the target analytically. Intervals inclusive. CRPS and widths in percent of rated capacity. Evaluate seeds separately and average. Equal weights over the 39 injected conditions only.",
+  "groups_scope": "Post-hoc event labels on unmodified test only. All artificial tests cover the whole farm and include naturally occurring events."
+}

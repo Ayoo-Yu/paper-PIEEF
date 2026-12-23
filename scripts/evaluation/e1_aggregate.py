@@ -10,7 +10,7 @@ import e1_common as c
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--output-root', type=Path, default=c.OUTPUT)
-    ap.add_argument('--horizon', type=int, choices=(16, 96), default=16)
+    ap.add_argument('--horizon', type=int, choices=(16,), default=16)
     ap.add_argument('--tasks', type=Path)
     args = ap.parse_args()
     import numpy as np

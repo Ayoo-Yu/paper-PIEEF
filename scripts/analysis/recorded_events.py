@@ -150,7 +150,7 @@ for g in event_groups:
 event_pairs=pair_rows(event_rows,['seed','event'])
 event_pair_groups=aggregate(event_pairs,['event'],pair_metrics)
 comparisons=[]
-for h in (16,96):
+for h in (16,):
  v=[g for g in fault_groups if g['model']=='VF' and g['horizon_steps']==h];b={g['scenario']:g for g in fault_groups if g['model']=='ACFormer_L1' and g['horizon_steps']==h}
  dct=dict(horizon_steps=h,horizon_minutes=h*15,n_scenarios=39)
  for m in ('nrmse_pct','nmae_pct'):

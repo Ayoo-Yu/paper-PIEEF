@@ -609,7 +609,7 @@
     "id": "fig_8",
     "operation": "redraw_published_source_values",
     "inputs": [
-      "results/paper/source/fig7_benchmark_heatmap_data.csv"
+      "results/paper/source/fig08_benchmark.csv"
     ],
     "outputs": [
       "figures/reproduced/fig_8.png",

@@ -89,7 +89,7 @@ def validate_independent_baseline(cfg):
     allowed_seeds = (13, 42, 3407) if group == "multifarm" else (13, 21, 42, 87, 3407)
     if not isinstance(seeds, list) or len(seeds) != 1 or type(seeds[0]) is not int or seeds[0] not in allowed_seeds:
         raise ValueError("Independent baseline requires one original main seed")
-    if exp.get("horizon") not in ((1, 4, 16) if group == "multifarm" else (1, 4, 16, 48, 96)):
+    if exp.get("horizon") not in ((1, 4, 16) if group == "multifarm" else (1, 4, 16, 48)):
         raise ValueError("Independent baseline requires one original main horizon")
     if group == "multifarm" and (exp.get("site") not in {"wind_farm_B", "kelmarsh"} or exp.get("variant") != "fixed_submitted_baseline"):
         raise ValueError("Independent multi-farm baseline requires the original site and fixed variant")

@@ -1,0 +1,322 @@
+[
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "normal",
+    "n": 220401,
+    "nrmse_pct": 20.860311501763203,
+    "nmae_pct": 12.461079604874026
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_power_1t_1h",
+    "n": 220401,
+    "nrmse_pct": 20.89810594576768,
+    "nmae_pct": 12.499773966277548
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_both_1t_1h",
+    "n": 220401,
+    "nrmse_pct": 20.896733714988216,
+    "nmae_pct": 12.503991362494476
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_power_3t_1h",
+    "n": 220401,
+    "nrmse_pct": 20.970931027883612,
+    "nmae_pct": 12.558677879496027
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_both_3t_1h",
+    "n": 220401,
+    "nrmse_pct": 20.96691773884649,
+    "nmae_pct": 12.56661551642698
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_power_6t_1h",
+    "n": 220401,
+    "nrmse_pct": 21.053446044090837,
+    "nmae_pct": 12.634421856988334
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_both_6t_1h",
+    "n": 220401,
+    "nrmse_pct": 21.04605174924925,
+    "nmae_pct": 12.647781865492982
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_power_10t_1h",
+    "n": 220401,
+    "nrmse_pct": 21.15259727748898,
+    "nmae_pct": 12.730745894325093
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_both_10t_1h",
+    "n": 220401,
+    "nrmse_pct": 21.141172926974686,
+    "nmae_pct": 12.751618249291644
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_power_1t_4h",
+    "n": 220401,
+    "nrmse_pct": 20.936632786714853,
+    "nmae_pct": 12.511293385131381
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_both_1t_4h",
+    "n": 220401,
+    "nrmse_pct": 20.932919039205075,
+    "nmae_pct": 12.515065621565919
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_power_3t_4h",
+    "n": 220401,
+    "nrmse_pct": 21.105798000173206,
+    "nmae_pct": 12.622680949927808
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_both_3t_4h",
+    "n": 220401,
+    "nrmse_pct": 21.095594143485176,
+    "nmae_pct": 12.626419703362291
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_power_6t_4h",
+    "n": 220401,
+    "nrmse_pct": 21.346898743808644,
+    "nmae_pct": 12.78336031482133
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_both_6t_4h",
+    "n": 220401,
+    "nrmse_pct": 21.327573255518026,
+    "nmae_pct": 12.788307947525654
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_power_10t_4h",
+    "n": 220401,
+    "nrmse_pct": 21.618296256257683,
+    "nmae_pct": 12.97432257199449
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_both_10t_4h",
+    "n": 220401,
+    "nrmse_pct": 21.584538339313944,
+    "nmae_pct": 12.978377188735271
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_power_1t_12h",
+    "n": 220401,
+    "nrmse_pct": 20.98574772310827,
+    "nmae_pct": 12.52842876010769
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_both_1t_12h",
+    "n": 220401,
+    "nrmse_pct": 20.981282196901354,
+    "nmae_pct": 12.529419083930799
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_power_3t_12h",
+    "n": 220401,
+    "nrmse_pct": 21.315840173451146,
+    "nmae_pct": 12.727744230549282
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_both_3t_12h",
+    "n": 220401,
+    "nrmse_pct": 21.300433457026642,
+    "nmae_pct": 12.725912063157322
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_power_6t_12h",
+    "n": 220401,
+    "nrmse_pct": 21.79322624392766,
+    "nmae_pct": 13.013526330165421
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_both_6t_12h",
+    "n": 220401,
+    "nrmse_pct": 21.755002130207977,
+    "nmae_pct": 13.004845744320209
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_power_10t_12h",
+    "n": 220401,
+    "nrmse_pct": 22.329579371565732,
+    "nmae_pct": 13.353620460787663
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_both_10t_12h",
+    "n": 220401,
+    "nrmse_pct": 22.266264157447992,
+    "nmae_pct": 13.338381511585718
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_power_1t_24h",
+    "n": 220401,
+    "nrmse_pct": 21.047116793709662,
+    "nmae_pct": 12.508936195607115
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_both_1t_24h",
+    "n": 220401,
+    "nrmse_pct": 21.038209013674773,
+    "nmae_pct": 12.499203152928445
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_power_3t_24h",
+    "n": 220401,
+    "nrmse_pct": 21.630313448239814,
+    "nmae_pct": 12.699682555742761
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_both_3t_24h",
+    "n": 220401,
+    "nrmse_pct": 21.600983766120734,
+    "nmae_pct": 12.681441169611896
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_power_6t_24h",
+    "n": 220401,
+    "nrmse_pct": 22.45598722327127,
+    "nmae_pct": 12.96542574086309
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_both_6t_24h",
+    "n": 220401,
+    "nrmse_pct": 22.395085988138067,
+    "nmae_pct": 12.936103362850845
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_power_10t_24h",
+    "n": 220401,
+    "nrmse_pct": 23.3890432939606,
+    "nmae_pct": 13.27664458172235
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "missing_both_10t_24h",
+    "n": 220401,
+    "nrmse_pct": 23.29773345346104,
+    "nmae_pct": 13.238719728198639
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "frozen_both_1t_1h",
+    "n": 220401,
+    "nrmse_pct": 20.89805010484107,
+    "nmae_pct": 12.484558968910552
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "frozen_both_3t_1h",
+    "n": 220401,
+    "nrmse_pct": 20.971898448920303,
+    "nmae_pct": 12.525587054987492
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "frozen_both_1t_4h",
+    "n": 220401,
+    "nrmse_pct": 20.936449336178406,
+    "nmae_pct": 12.49994035601136
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "frozen_both_3t_4h",
+    "n": 220401,
+    "nrmse_pct": 21.105282294160837,
+    "nmae_pct": 12.595178256956052
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "wind_drift_0.5ms_4h",
+    "n": 220401,
+    "nrmse_pct": 20.86047202359291,
+    "nmae_pct": 12.460565781451706
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "wind_drift_1ms_4h",
+    "n": 220401,
+    "nrmse_pct": 20.860641309400936,
+    "nmae_pct": 12.460044441082559
+  },
+  {
+    "model": "ACFormer",
+    "seed": 3407,
+    "scenario": "wind_drift_2ms_4h",
+    "n": 220401,
+    "nrmse_pct": 20.86102014427743,
+    "nmae_pct": 12.458954285820466
+  }
+]

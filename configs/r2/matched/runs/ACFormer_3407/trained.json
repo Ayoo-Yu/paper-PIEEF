@@ -1,0 +1,25 @@
+{
+  "model": "ACFormer",
+  "seed": 3407,
+  "epochs": 9,
+  "epoch_order_sha256": [
+    "0e39bf8891aae757a9f626dffc4e650cea9288d6cd14c19a87fba3bc03f83a0a",
+    "2a27723c43fa3404804d54e7ac4603af22f82a7f33d9bce0ceee9c6d31dceb21",
+    "252a2acd4ad6624c5d11625f6781bc62b55440752fa5bc8662efc6993895923d",
+    "f99f1b091c2a45d8380e56cca11b65fba78e6349eb9b9172b6e45ec8d56da91d",
+    "0765a98aa7aa4b408a05651d6f25cee88226109fd21bb3106dafdc9f63e822b6",
+    "41a9265cef794a9d7985397af722b270ba74d02fbb3fcfd16f1b960c1b48aa64",
+    "1e183b289da0da875fe79ab99e9301319c5a70b7dae262aa906d2c085b02ced0",
+    "be609d66e63d1b57b6ec8db5fdc4eaa10b6d14809e45d0886df6a64a172e2c8b",
+    "5e249481e5c1dcdffddcd0d48a699d26c4fce5ee3d36753fc3943c2703a9ef24"
+  ],
+  "summary": {
+    "loss_name": "l1",
+    "huber_delta": null,
+    "best_epoch": 4,
+    "epochs_run": 9,
+    "best_validation_loss": 0.12196957149252717
+  },
+  "weights_sha256": "d3c734e692afeec48f351c5c774f9e0cadd854e1d3b92637d2b7be463c94a564",
+  "weights": "weights_best.pt"
+}

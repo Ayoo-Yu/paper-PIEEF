@@ -29,8 +29,8 @@ def main():
     selected=[]
     for entry in json.loads((OUT/'selected_retrained_runs.json').read_text(encoding='utf-8')):
         p=Path(entry['directory'])/'metrics.json';m=json.loads(p.read_text(encoding='utf-8'))
-        if (m['model'],m['horizon']) in [('ACFormer',16),('ACFormer',96),('TCN',96),('TimesNet',96)]: selected.append((p,m))
-    assert len(selected)==12,len(selected)
+        if (m['model'],m['horizon']) in [('ACFormer',16)]: selected.append((p,m))
+    assert len(selected)==3,len(selected)
     sources=[dict(path=str(p.parent),config_id=m['config']['tracking']['config_id'],seed=m['seed'],horizon=m['horizon'],model=m['model'],files=[dict(path=str(q),sha256=ref.sha256(q)) for q in sorted(p.parent.iterdir()) if q.is_file()]) for p,m in selected]
     projectfiles=[dict(path=str(p),sha256=ref.sha256(p)) for p in sorted(PROJECT.rglob('*.py'))]
     manifest=dict(sources=sources,project=projectfiles,data=[dict(path=str(DATA/n),sha256=ref.sha256(DATA/n)) for n in ('scada_ecmwf_15min.csv','turbines.csv')],device=torch.cuda.get_device_name(0),seeds=[13,42,3407],runner_sha256=ref.sha256(Path(__file__)))

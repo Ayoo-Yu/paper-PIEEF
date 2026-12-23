@@ -230,12 +230,7 @@ def main():
   if len(rs)>1:summary_repeats.extend(rs)
  csvout('T5_duplicate_runs.csv',repeats);csvout('T5_duplicate_stage2_rows.csv',summary_repeats);jout('T5_results.json',dict(archive_duplicates=repeats,summary_duplicates=summary_repeats,total_archive_run_records=len(AR),stage2_rows=len(stage),summary_source=str(stagepath),summary_sha256=sha(stagepath)))
  progress(f'T5 清点完成：归档{len(AR)}条运行记录；重复身份{sum(len(v)>1 for v in groups.values())}组；所有重复均保留，未选择运行。')
- # T6: Post-hoc MAE family of exactly 70 original conditional comparisons.
- table=pd.read_csv(STAT/'original_revision_main_70_corrected.csv');mae=table[table['family']=='mae'].copy();assert len(mae)==70 and mae['hypothesis_id'].nunique()==70
- q=cs.established.bh_adjust(mae['p_value'].to_numpy());mae['posthoc_MAE70_BH_q']=q;mae['posthoc_MAE70_reject_005']=q<=.05;mae['family_definition']='post_hoc_added_MAE_14_baselines_x_5_horizons_70';mae['input_sha256']=sha(STAT/'original_revision_main_70_corrected.csv')
- mae.to_csv(O/'T6_MAE70_posthoc_BH.csv',index=False,encoding='utf-8-sig');jout('T6_results.json',dict(n=70,reject=int((q<=.05).sum()),by_horizon=mae.groupby('horizon')['posthoc_MAE70_reject_005'].sum().to_dict(),rows=mae.to_dict('records')))
- progress(f'T6 完成：事后补加MAE70族，BH后{int((q<=.05).sum())}/70达到q≤0.05。')
- jout('identity_audit.json',AUD);jout('input_provenance.json',list(EVID.values()))
+ # See scripts/recompute_dm.py for the R2 benchmark loss families.
  source_files=[STAT/'corrected_statistics.py',STAT/'revision_statistics_frozen.py',SRC/'scripts/evaluate_revision.py',SRC/'src/pieef/revision_data.py',SRC/'src/pieef/data.py',SRC/'src/pieef/train_main.py',SRC/'scripts/train.py',SRC/'src/pieef/artifacts.py',SRC/'provenance/source_manifest.json']
  jout('execution.json',dict(device='CPU',cpu=platform.processor(),seeds=list(SEEDS),python=sys.version,elapsed_analysis_seconds=time.time()-START,start_epoch=START,end_epoch=time.time(),training_performed=False,inference_performed=False,sources=[dict(path=str(p),sha256=sha(p)) for p in source_files],reproduction_gate='Not applicable: analysis of saved predictions/metrics; no normal re-inference',identity_pass=sum(r.get('status')=='PASS' for r in AUD),identity_fail=[r for r in AUD if r.get('status')=='FAIL']))
  print('DONE',time.time()-START,flush=True)

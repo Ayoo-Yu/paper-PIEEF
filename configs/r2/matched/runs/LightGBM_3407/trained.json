@@ -1,0 +1,29 @@
+{
+  "model": "LightGBM",
+  "seed": 3407,
+  "epochs": 1,
+  "epoch_order_sha256": [
+    "0e39bf8891aae757a9f626dffc4e650cea9288d6cd14c19a87fba3bc03f83a0a"
+  ],
+  "summary": {
+    "params": {
+      "objective": "regression",
+      "n_estimators": 300,
+      "learning_rate": 0.05,
+      "num_leaves": 64,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "random_state": 3407,
+      "verbosity": -1,
+      "force_col_wise": true,
+      "histogram_pool_size": 64,
+      "n_jobs": 12
+    },
+    "train_rows": 1535332,
+    "trees": 300,
+    "features": 1548,
+    "loss": "mse"
+  },
+  "weights_sha256": "e43691e2a85f88da475ace003babd920f0f1848ec84ffe37bc8b036f055f11a0",
+  "weights": "model.txt"
+}

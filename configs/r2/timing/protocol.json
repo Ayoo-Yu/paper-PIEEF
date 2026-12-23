@@ -1,0 +1,36 @@
+{
+  "scope": "Farm A 4 h, matched point checkpoints only",
+  "horizon_steps": 16,
+  "history": 96,
+  "turbines": 29,
+  "seeds": [
+    13,
+    42,
+    3407
+  ],
+  "hardware_groups": {
+    "cpu": [
+      "PI-EEF",
+      "ACFormer",
+      "LightGBM"
+    ],
+    "cuda": [
+      "PI-EEF",
+      "ACFormer"
+    ]
+  },
+  "rounds": 2,
+  "warmup_calls_per_round": 10,
+  "measured_calls_per_round": 100,
+  "batch_windows": [
+    1,
+    16
+  ],
+  "num_threads": 1,
+  "window_draw": "RNG 2026 without replacement, 2 x 110 x 16 test origins. B=1 uses the first origin of each fixed group. All seeds and models use the identical order.",
+  "boundary": "Prepared unmodified test inputs on target device to point prediction on same device including non-negative floor. No loading, feature packing or input/output transfer. Complete CUDA synchronization before and after each timed call.",
+  "precision": "float32 model inputs. PyTorch FP32 weights. LightGBM native boosted-tree output precision.",
+  "aggregation": "Pool 3 seeds x 2 rounds x 100 timings for each latency median (ms). For throughput divide 9600 farm windows by total B=16 measured seconds. No pooling across devices. No outlier deletion.",
+  "model_size": "All registered neural parameter scalars. LightGBM is listed without a neural parameter count.",
+  "validation": "Compare each result to saved normal point predictions with absolute and relative tolerance 2e-5 in per-unit capacity. Verify each 29 or 464 turbine outputs."
+}

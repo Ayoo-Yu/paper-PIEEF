@@ -1,0 +1,23 @@
+{
+  "seed": 13,
+  "checks": {
+    "original": {
+      "max_diff_pu": 5.960464477539062e-07,
+      "mae_vs_ref_pu": 2.058969580612516e-08
+    },
+    "reinferred": {
+      "max_diff_pu": 4.76837158203125e-07,
+      "mae_vs_ref_pu": 1.7028847310184624e-08
+    },
+    "parameters_sha256": "5fd9b1478fe94fb430aa3a5b8d5c9d15da2fd9eda2caa34d3cf7529c88f1cc90"
+  },
+  "point_checkpoint": "5d72a821f0b51a8ec0f2b3cb57c58d15f97c2517e49099d69809b7d8336069ae",
+  "inputs_sha256": "7ed322541a7d26deccb0d87db24264ecc9f172aa1c42ea33b9f8968bd3f3705d",
+  "protocol_sha256": "0630ada42d1b73d5a4b59d0d3d157a82c302f2fbd98408a6f258a8552ac008e0",
+  "python": "3.10.19",
+  "torch": "2.5.1+cu121",
+  "numpy": "2.2.6",
+  "cuda": "12.1",
+  "device": "NVIDIA GeForce RTX 4070 SUPER",
+  "source": "Frozen head with original 4 h point checkpoint. Repackaged for the relative-coordinate public input."
+}

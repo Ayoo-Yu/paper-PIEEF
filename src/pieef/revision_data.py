@@ -108,10 +108,30 @@ def forecast_production_times(timestamp: pd.DatetimeIndex, rule: str, frame=None
     raise ValueError("Explicit NWP timing rule is required for revision experiments.")
 
 
+def _check_frozen_weather(mean, std, archived):
+    """Allow only floating-point roundoff on a validated frozen-model replay."""
+    saved_mean, saved_std = (np.asarray(x) for x in archived)
+    for name, current, saved in [("nwp_mean", mean, saved_mean), ("nwp_std", std, saved_std)]:
+        if current.shape != saved.shape or current.dtype != saved.dtype:
+            raise ValueError(f"Frozen preprocessing shape or dtype differs: {name}")
+        if not np.isfinite(saved).all() or not np.isfinite(current).all():
+            raise ValueError(f"Invalid frozen preprocessing: {name}")
+    if np.any(saved_std <= 0):
+        raise ValueError("Weather scales must be positive")
+    # Differences are measured relative to each training channel's scale.
+    # Trigonometric functions can round differently across system math libraries.
+    threshold = 8 * np.finfo(mean.dtype).eps * saved_std
+    for name, current, saved in [("nwp_mean", mean, saved_mean), ("nwp_std", std, saved_std)]:
+        if np.any(np.abs(current - saved) > threshold):
+            raise ValueError(f"Frozen preprocessing differs: {name}")
+    return saved_mean.copy(), saved_std.copy()
+
+
 def build_revision_bundle(
     scada_path: Path, turbines_path: Path, seq_len: int, horizon: int,
     batch_size: int, train_ratio: float, val_ratio: float,
     capacity_mw: float | np.ndarray, max_turbines: int | None, protocol: dict,
+    *, frozen_weather_stats: tuple[np.ndarray, np.ndarray] | None = None,
 ):
     from .data import DataBundle, NWP_COLS, _extract_power_cols
 
@@ -242,6 +262,8 @@ def build_revision_bundle(
     if not len(fitting_weather):
         raise ValueError("No available training forecasts for fitting NWP normalization.")
     mean, std = fitting_weather.mean(axis=0), fitting_weather.std(axis=0) + 1e-5
+    if frozen_weather_stats is not None:
+        mean, std = _check_frozen_weather(mean, std, frozen_weather_stats)
     weather_norm = (weather - mean) / std
     future_weather_norm = (future_weather - mean) / std
     # Unavailable rows remain excluded from windows; no forecast imputation.

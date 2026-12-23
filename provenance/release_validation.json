@@ -1,27 +1,85 @@
 {
-  "schema_version": 1,
-  "scope": "Local CPU validation, no training or timing remeasurement",
-  "cpu_tests": 13,
-  "requirements_imports": 10,
+  "schema_version": 2,
+  "release": "r2-revision-20261223",
+  "scope": "Local CPU and CUDA checks of public code, stored results and frozen weights. No refitting, timing replacement or CFD reconstruction.",
+  "cpu_suite": {
+    "passed": 15,
+    "includes_optional_comparison_to": "R1 public source",
+    "optional_reference": "PIEEF_REFERENCE_SRC"
+  },
   "public_demo": {
     "inference_only": true,
     "validation_windows": 80
   },
-  "frozen_model_windows_per_site": 208,
-  "maximum_prediction_error_pu": {
-    "wind_farm_A": 1.7881393432617188e-07,
-    "kelmarsh": 4.172325134277344e-07,
-    "wind_farm_B": 3.5762786865234375e-07
-  },
-  "prediction_tolerance_pu": 0.0001,
   "paper_items_exported": 67,
-  "result_csv_numeric_cells_unchanged": 3152153,
-  "workbook_numeric_cells_unchanged": 16804,
+  "repeatable_local_export_files": 101,
+  "original_pi_eef": {
+    "runs_checked": 38,
+    "windows_per_run": 208,
+    "targets_equal": true,
+    "timestamps_equal": true,
+    "maximum_prediction_error_pu": {
+      "wind_farm_A": 3.8743019104003906e-07,
+      "kelmarsh": 4.768371583764282e-07,
+      "wind_farm_B": 4.768371582163814e-07
+    },
+    "tolerance_pu": 0.0001
+  },
+  "matched": {
+    "checkpoints": 9,
+    "score_rows_from_full_prediction_arrays": 360,
+    "model_input_comparisons": 123,
+    "cpu_origins_per_scenario": 8,
+    "scenarios": 40
+  },
+  "quantiles": {
+    "heads": 3,
+    "levels": 21,
+    "cpu_origins_per_scenario": 8,
+    "full_replay": [
+      {
+        "seed": 13,
+        "cases": 40,
+        "event_subsets": 4,
+        "rows_equal": 44
+      },
+      {
+        "seed": 42,
+        "cases": 40,
+        "event_subsets": 4,
+        "rows_equal": 44
+      },
+      {
+        "seed": 3407,
+        "cases": 40,
+        "event_subsets": 4,
+        "rows_equal": 44
+      }
+    ]
+  },
+  "timing": {
+    "measured": 6000,
+    "warmup": 600,
+    "source": "results/r2/timing/timings.csv"
+  },
+  "paired_test_counts": {
+    "original_mse": 56,
+    "original_mae": 56,
+    "huber_mse": 5,
+    "huber_mae": 5
+  },
+  "power_curves": {
+    "count": 580,
+    "rated_reached": 577
+  },
+  "s1": {
+    "sheet_count": 9,
+    "sha256": "1c617c16ffdce724517f727f14fb4ae62af5f9e944e9ded86c2ca2c1e0e5151e"
+  },
   "limits": [
     "Wind Farm A terrain withheld",
-    "Table 7 raw per-run timing logs not retained",
-    "Complete global GFS GRIB archive not included",
-    "Full CFD solve not executed",
-    "Portable quantitative redraw layouts may differ; schematic SVG exports retain original EMF snapshots"
+    "Original benchmark baseline weights omitted",
+    "Full global GFS archive omitted",
+    "ECMWF receipt timestamps unavailable"
   ]
 }

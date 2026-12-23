@@ -1,0 +1,47 @@
+{
+  "curves": {
+    "fits": 5,
+    "turbines": 29,
+    "curve_count": 145,
+    "grid_step_ms": 0.1,
+    "slope_maximum_power_pct": [
+      48.95037,
+      67.140236
+    ],
+    "slope_maximum_wind_ms": [
+      5.3,
+      7.3
+    ],
+    "mean_curves_peak_pct": [
+      49.92467739999999,
+      65.169039
+    ],
+    "fig14a_points_verified": 5510,
+    "in_band": 145
+  },
+  "endpoint_overlap": {
+    "largest": {
+      "n": 22033,
+      "start": 8741,
+      "end": 8784,
+      "both": 1276,
+      "either": 16249,
+      "either_pct": 73.74846820678074,
+      "end_pct": 39.86747151999274
+    },
+    "other": {
+      "n": 198254,
+      "start": 11447,
+      "end": 11410,
+      "both": 7868,
+      "either": 14989,
+      "either_pct": 7.560503192873788,
+      "end_pct": 5.7552432737801
+    },
+    "valid": 220287,
+    "unavailable": 114,
+    "threshold_MW": 0.4259999990463257
+  },
+  "all_valid": 220401,
+  "low_pct": 60.26560678036851
+}
