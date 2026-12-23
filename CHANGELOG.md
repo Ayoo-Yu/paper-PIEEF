@@ -1,5 +1,11 @@
 # Release changes
 
+## R2 table definitions and Supplementary Data S1, 2026-12-23
+
+- Clarify the training data used to flag power anomalies, turbine selection for simulated outages, and headings in Tables S9, S14 and S20. Align the table descriptions with the revised manuscript.
+- Report neural parameter counts and LightGBM model size in Table 7. The LightGBM entry gives the tree count and the maximum number of leaves per tree. The verification script checks these settings for all three seeds.
+- Identify the frozen models used for quantile forecasting in Supplementary Data S1 and label the target counts per seed. All numerical results and model files are unchanged.
+
 ## R2 quantile head settings, 2026-12-23
 
 - Add the 4 h quantile head architecture and training settings to Table S2. These values match the existing configuration in `configs/r2/quantiles/protocol.json`. The models, scores and Supplementary Data S1 are unchanged.

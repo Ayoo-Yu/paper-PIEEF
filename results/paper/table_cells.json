@@ -135,14 +135,14 @@
       ],
       [
         "Statistical power anomaly",
-        "For wind speeds of [equation: figures/table_equations/table_2_p1_r5_c2_e1.wmf] m/s, power differs from the turbine’s mean in its 1 m/s bin by more than three standard deviations. Estimate the mean and population standard deviation from valid training observations excluding low-power candidates. Skip bins with fewer than ten such observations or zero variance."
+        "For wind speeds of [equation: figures/table_equations/table_2_p1_r5_c2_e1.wmf] m/s, measured power deviates by more than three standard deviations from the turbine-specific mean within its 1 m/s wind-speed bin. After excluding low-power candidates, we calculate the mean and population standard deviation for bins with at least 10 valid training samples and non-zero variance."
       ]
     ],
     "panels": 1,
     "source": "R2 manuscript"
   },
   "table_3": {
-    "caption": "Table 3. Physical and spatial ablations for 4-h forecasts at Wind Farm A. Errors are means ± standard deviations over five seeds (% of rated power). Relative changes use unrounded means and the full model as the reference.",
+    "caption": "Table 3. Ablation of physical and spatial components at Wind Farm A at 4 h (means ± standard deviations over five seeds in percent). Relative changes are calculated from unrounded means with the full model as the reference.",
     "rows": [
       [
         "Variant",
@@ -282,7 +282,7 @@
     "source": "R2 manuscript"
   },
   "table_4": {
-    "caption": "Table 4. Mean 4-h errors at Wind Farm A (% of rated power) without fault injection and averaged over 39 fault scenarios. Parentheses give relative changes from joint fine-tuning in each column, calculated from unrounded five-seed means.",
+    "caption": "Table 4. Errors of the training modes at Wind Farm A at 4 h without faults and averaged over the 39 fault scenarios, in percent, as means over five seeds. Values in parentheses indicate relative changes from joint fine-tuning, calculated using unrounded means.",
     "rows": [
       [
         "Training mode",
@@ -420,7 +420,7 @@
     "source": "R2 manuscript"
   },
   "table_6": {
-    "caption": "Table 6. Forecast errors at the extension wind farms, in percent. Values are means over three seeds, and stars indicate significant differences from PI-EEF: *** , **  and * , from time-level DM tests with BH correction at Kelmarsh and seed-level paired t tests at Wind Farm B.",
+    "caption": "Table 6. Forecast errors at the extension wind farms, in percent. Values are means over three seeds, and stars indicate significant differences from PI-EEF: *** q < 0.001, ** q < 0.01 and * q < 0.05, from time-level DM tests with BH correction at Kelmarsh and seed-level paired t tests at Wind Farm B.",
     "rows": [
       [
         "Model",
@@ -555,20 +555,20 @@
     "source": "R2 manuscript"
   },
   "table_7": {
-    "caption": "Table 7. Inference cost for 4-h point forecasts at Wind Farm A after matched training (Section 3.3).",
+    "caption": "Table 7. Inference cost of PI-EEF and the strongest baselines for 4-h point forecasts under matched conditions.",
     "rows": [
       [
         "Model",
         "Device",
-        "Parameters",
+        "Model size",
         "Single-window latency (ms)",
         "16-window batch latency (ms)",
-        "16-window batch throughput (windows/s)"
+        "Throughput (windows/s)"
       ],
       [
         "PI-EEF",
         "CPU",
-        "678,131",
+        "678,131 parameters",
         "38.320",
         "615.601",
         "25.6"
@@ -576,7 +576,7 @@
       [
         "ACFormer",
         "CPU",
-        "48,215",
+        "48,215 parameters",
         "2.186",
         "6.892",
         "2,308.6"
@@ -584,7 +584,7 @@
       [
         "LightGBM",
         "CPU",
-        "—",
+        "300 trees × 64 leaves",
         "0.332",
         "5.232",
         "3,045.8"
@@ -592,7 +592,7 @@
       [
         "PI-EEF",
         "GPU",
-        "678,131",
+        "678,131 parameters",
         "4.440",
         "13.671",
         "1,165.0"
@@ -600,7 +600,7 @@
       [
         "ACFormer",
         "GPU",
-        "48,215",
+        "48,215 parameters",
         "2.610",
         "2.567",
         "5,813.9"
@@ -930,7 +930,7 @@
       ],
       [
         "Corruption (Stage 3)",
-        "Batch probability [equation: figures/table_equations/table_s2_p1_r23_c2_e1.wmf] / anchor and nearest neighbours / block length",
+        "Batch probability [equation: figures/table_equations/table_s2_p1_r23_c2_e1.wmf] / randomly selected turbine and its nearest neighbours / block length",
         "0.5 / 1–10 turbines / 4–96 steps (1–24 h)"
       ],
       [
@@ -1197,7 +1197,7 @@
     "source": "R2 supplementary material"
   },
   "table_s4": {
-    "caption": "Table S4. Mean loss differences (PI-EEF minus baseline, ×10³) for (a) squared error and (b) absolute error.",
+    "caption": "Table S4. Mean loss differences, PI-EEF minus baseline, multiplied by 10³, with BH significance. (a) Squared error; (b) absolute error.",
     "rows": [
       [
         "Panel a"
@@ -1422,7 +1422,7 @@
     "source": "R2 supplementary material"
   },
   "table_s5": {
-    "caption": "Table S5. Errors of PI-EEF and Huber-retrained baselines, with changes relative to each baseline. We applied BH correction separately to the five squared-error and five absolute-error DM tests.",
+    "caption": "Table S5. Strongest baselines retrained with the Huber loss, with changes of PI-EEF relative to the retrained baseline. The five squared-error and five absolute-error DM tests form separate BH families.",
     "rows": [
       [
         "Horizon",
@@ -2057,10 +2057,10 @@
     "source": "R2 supplementary material"
   },
   "table_s9": {
-    "caption": "Table S9. Five-seed mean errors. Changes are relative to joint fine-tuning at each horizon, using unrounded means.",
+    "caption": "Table S9. Errors of joint fine-tuning and sequential training at 15 min and 1 h. Changes are relative to joint fine-tuning, using unrounded five-seed means.",
     "rows": [
       [
-        "Horizon / condition",
+        "Horizon",
         "Joint fine-tuning NRMSE / NMAE (%)",
         "Sequential NRMSE / NMAE (%)"
       ],
@@ -2428,15 +2428,15 @@
     "source": "R2 supplementary material"
   },
   "table_s14": {
-    "caption": "Table S14. Mean 4-h errors across 39 fault scenarios at Wind Farm A and counts of scenarios in which PI-EEF had lower errors than each baseline.",
+    "caption": "Table S14. Mean 4-h errors across 39 fault scenarios at Wind Farm A and counts of scenarios in which PI-EEF achieved lower errors than each baseline.",
     "rows": [
       [
         "Condition",
         "Baseline",
         "PI-EEF NRMSE / NMAE (%)",
         "Baseline NRMSE / NMAE (%)",
-        "Scenarios with lower NRMSE",
-        "Scenarios with lower NMAE"
+        "Lower NRMSE",
+        "Lower NMAE"
       ],
       [
         "Original loss",
@@ -3268,7 +3268,7 @@
       ],
       [
         "Horizon",
-        "[equation: figures/table_equations/table_s20_p1_r1_c2_e1.wmf] normal-operation cells per seed",
+        "Normal-operation targets per seed",
         "NRMSE Before (mean ± SD)",
         "NRMSE After (a) (mean ± SD)",
         "NRMSE After (b) (mean ± SD)",
@@ -3308,7 +3308,7 @@
       ],
       [
         "Horizon",
-        "[equation: figures/table_equations/table_s20_p2_r1_c2_e1.wmf] normal-operation cells per seed",
+        "Normal-operation targets per seed",
         "NMAE Before (mean ± SD)",
         "NMAE After (a) (mean ± SD)",
         "NMAE After (b) (mean ± SD)",
@@ -3975,7 +3975,7 @@
     "source": "R2 supplementary material"
   },
   "table_s27": {
-    "caption": "Table S27. Pre-specified paired comparisons of the CFD variants: relative improvement ; seeds with lower/higher error; and Benjamini–Hochberg-adjusted -values within each family.",
+    "caption": "Table S27. Pre-specified paired comparisons of the CFD variants: relative improvement = 100 × (control − candidate) / control; seeds with lower/higher error; and Benjamini–Hochberg-adjusted q-values within each family.",
     "rows": [
       [
         "Family",

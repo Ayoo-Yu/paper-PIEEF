@@ -432,7 +432,16 @@ def timing():
         speed = (16 * len(sixteen)) / (sum(sixteen) / 1e9)
         near([a, b, speed], [rec[k] for k in ("latency_1_ms", "latency_16_ms", "windows_per_s_16")])
         assert row[:2] == [model, "GPU" if dev == "cuda" else "CPU"]
-        assert row[2].replace(",", "").replace("—", "") == rec["parameters"]
+        if model == GB:
+            assert not rec["parameters"]
+            for seed in THREE:
+                trained = read(C / "matched/runs" / f"{GB}_{seed}/trained.json")["summary"]
+                assert trained["trees"] == trained["params"]["n_estimators"] == 300
+                assert trained["params"]["num_leaves"] == 64
+                assert row[2] == f"{trained['trees']} trees × {trained['params']['num_leaves']} leaves"
+        else:
+            assert rec["parameters"] == {PI: "678131", AC: "48215"}[model]
+            assert row[2] == f"{int(rec['parameters']):,} parameters"
         assert row[3:] == [f"{a:.3f}", f"{b:.3f}", f"{speed:,.1f}"]
     print("Table 7: 6,000 timed calls in 60 groups, 600 warm-ups excluded, all five rows verified.")
 
