@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the manuscript and this software/data release."
 title: "A physics-guided framework for robust wind power forecasting under non-ideal observations"
 type: software
-version: "r2-revision-20261223.5"
+version: "r2-revision-20261223.6"
 date-released: 2026-12-24
 authors:
   - family-names: Yu

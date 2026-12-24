@@ -1,5 +1,9 @@
 # Release changes
 
+## R2 LightGBM settings, 2026-12-24
+
+- Correct Table S1 and Supplementary Data S1 to show that LightGBM row subsampling was disabled. Column subsampling was 0.8. Training code and numerical results are unchanged.
+
 ## R2 main tables, 2026-12-24
 
 - Add Table 6 on four-hour probabilistic forecasts. The probability check reproduces all 50 values from the released scores and checks them against Supplementary Data S1.

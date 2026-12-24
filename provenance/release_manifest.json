@@ -18,13 +18,13 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 2782,
-      "sha256": "d732854c09fb1de07a07fe74a5d5fe6942ad1b2531c6ec7aa1c036a2f9d2b1a7"
+      "bytes": 2996,
+      "sha256": "1049849b63f5a5da7ef783459530724217faf2b01fa507a76e74c4913c12d0dd"
     },
     {
       "path": "CITATION.cff",
       "bytes": 606,
-      "sha256": "9144e55fa6df6a94c430f43cd64a7f76bf6fd4b3a4177aa5be7aee1e0aeefcff"
+      "sha256": "a02d30f93ec51bff11b99dfcd7ee61a91b875642c750e1fd50b6f876da966d30"
     },
     {
       "path": "LICENSE",
@@ -6114,7 +6114,7 @@
     {
       "path": "provenance/release_validation.json",
       "bytes": 2079,
-      "sha256": "44b10f711b3df21dbee8dbe5cc676912b877571c4f2fa40e52654d596a46792f"
+      "sha256": "d8fd615def1e9facbb4238869ab7110d56db6a5aa8b72047bb8cf3b057f3b061"
     },
     {
       "path": "release-assets.json",
@@ -6133,8 +6133,8 @@
     },
     {
       "path": "results/Supplementary_Data_S1.xlsx",
-      "bytes": 212150,
-      "sha256": "fad5e815c6d6f5b66d5849b387d728117b12b9a07a84f8688358e3acd9cb119b"
+      "bytes": 212164,
+      "sha256": "1de57427c70fe83b7b918779697b3c172d799f3737edaa63e783fa9e16df934f"
     },
     {
       "path": "results/extension/baseline_scores_per_seed.csv",
@@ -6723,8 +6723,8 @@
     },
     {
       "path": "results/paper/table_cells.json",
-      "bytes": 92165,
-      "sha256": "826e7d9c6abd16cc966b2ef5931fee67c15503122aaf14853700f962dd915cd2"
+      "bytes": 92170,
+      "sha256": "2cd1834d57e3f9e6db2641b412606ac7dede33649662ad95c8ec7f37959f1c6d"
     },
     {
       "path": "results/r2/ablation/by_seed.csv",
@@ -7054,7 +7054,7 @@
     {
       "path": "results/reproduction_report.json",
       "bytes": 58700,
-      "sha256": "7a56f72cecf221156ba315001e57c52c044693b5d486c8771eecdae14b87e3b6"
+      "sha256": "ae30bee7fcd33aa8e7de4396f9f2cfa83bd981ad70c0a1bee9d64d9b678678dd"
     },
     {
       "path": "results/scaling/N010/h001/seed_42/metrics.json",
@@ -7078,8 +7078,8 @@
     },
     {
       "path": "results/supplementary_data/Baseline_configurations.csv",
-      "bytes": 4481,
-      "sha256": "abc83212b5a97ff14df895f425063455d0d1b7fc01be1c7be604092e0a84ad28"
+      "bytes": 4486,
+      "sha256": "ce4b5279e50132862c1e36f439dd832fb9dc85ca1b963992419e3bf70fc98e5f"
     },
     {
       "path": "results/supplementary_data/DM_full.csv",
@@ -7168,8 +7168,8 @@
     },
     {
       "path": "results/tables/table_s1.csv",
-      "bytes": 1461,
-      "sha256": "1dc4e5f92c0dbd2c3eef00fdeed801f59517647dcf9987c483bbe6308b32cf1e"
+      "bytes": 1466,
+      "sha256": "48e9edc2b5487f240cb0d0fce194cc47815f525ed691b41f1202631c9b4967ae"
     },
     {
       "path": "results/tables/table_s10.csv",

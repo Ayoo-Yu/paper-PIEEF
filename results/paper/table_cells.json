@@ -842,7 +842,7 @@
       ],
       [
         "LightGBM",
-        "trees 300; leaves 64; row subsampling 0.8; column subsampling 0.8",
+        "trees 300; leaves 64; row subsampling disabled; column subsampling 0.8",
         "0.05",
         "—",
         "300 trees",
