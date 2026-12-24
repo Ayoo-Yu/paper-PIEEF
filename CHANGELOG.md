@@ -3,7 +3,7 @@
 ## R2 main tables, 2026-12-24
 
 - Add Table 6 on four-hour probabilistic forecasts. The probability check reproduces all 50 values from the released scores and checks them against Supplementary Data S1.
-- Table 7 reports the results at Kelmarsh and Wind Farm B, Table 8 reports matched inference costs and Table 9 reports computational cost by turbine count. The underlying results, model files, figures and supplementary tables are unchanged.
+- Table 7 reports the results at Kelmarsh and Wind Farm B, Table 8 reports matched inference costs and Table 9 reports computational cost by turbine count. Empty fields preserve the merged headers of Tables 6 and 7 in the CSV files. The underlying results, model files, figures and supplementary tables are unchanged.
 
 ## R2 table definitions and Supplementary Data S1, 2026-12-23
 

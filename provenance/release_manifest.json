@@ -18,13 +18,13 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 2705,
-      "sha256": "700e817772b43d1e76ba4706ffeaa38a80fee3001456da827015062b6cc05933"
+      "bytes": 2782,
+      "sha256": "d732854c09fb1de07a07fe74a5d5fe6942ad1b2531c6ec7aa1c036a2f9d2b1a7"
     },
     {
       "path": "CITATION.cff",
       "bytes": 606,
-      "sha256": "c1b9276a7929b6f211f23fc15a1ae0d764c98dcb21f97202d0f6524c120a623e"
+      "sha256": "9144e55fa6df6a94c430f43cd64a7f76bf6fd4b3a4177aa5be7aee1e0aeefcff"
     },
     {
       "path": "LICENSE",
@@ -6723,8 +6723,8 @@
     },
     {
       "path": "results/paper/table_cells.json",
-      "bytes": 91973,
-      "sha256": "fad8f25fbe7e21ef68157d5a8d3a2e4ed177404ea1b21e303676b278ec9955ca"
+      "bytes": 92165,
+      "sha256": "826e7d9c6abd16cc966b2ef5931fee67c15503122aaf14853700f962dd915cd2"
     },
     {
       "path": "results/r2/ablation/by_seed.csv",
@@ -7054,7 +7054,7 @@
     {
       "path": "results/reproduction_report.json",
       "bytes": 58700,
-      "sha256": "9d3825bb0ca312b65319f949dc2b95ae729c9732bb1517f0a0f8504c0812d5fd"
+      "sha256": "7a56f72cecf221156ba315001e57c52c044693b5d486c8771eecdae14b87e3b6"
     },
     {
       "path": "results/scaling/N010/h001/seed_42/metrics.json",
@@ -7153,8 +7153,8 @@
     },
     {
       "path": "results/tables/table_7.csv",
-      "bytes": 671,
-      "sha256": "cd753e6ece42153ed0d3d95fb2d0ddffa230e7ba22f1ed53f9bb04417a80745c"
+      "bytes": 687,
+      "sha256": "cebeecb23e50e9938a97ff875b407d53c38f903b067f4f8e6157c69770f50d56"
     },
     {
       "path": "results/tables/table_8.csv",
