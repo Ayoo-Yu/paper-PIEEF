@@ -1,16 +1,14 @@
-Model,Kelmarsh,Wind Farm B
-,15 min,1 h,4 h,15 min,1 h,4 h
-NRMSE
-PI-EEF,9.31,12.45,15.41,9.46,13.64,19.23
-Persistence,9.79***,13.84***,20.55***,9.82*,14.72**,23.65*
-XGBoost,9.52,12.68,15.52,16.89**,19.86**,20.77*
-DLinear,9.43*,12.47,15.83,10.18,14.81**,20.47*
-Jensen-Net,9.55***,13.25***,19.94***,9.74,14.05,20.48*
-Wake-GNN,9.46**,13.10***,20.05***,9.60,13.91,21.09*
-NMAE
-PI-EEF,5.63,7.84,9.95,6.55,9.87,14.25
-Persistence,5.65,8.26***,12.93***,6.35*,9.80,17.07*
-XGBoost,5.97***,8.30***,10.42**,13.36*,16.02*,16.14*
-DLinear,5.85***,8.22***,10.94***,7.35,11.13,15.58*
-Jensen-Net,6.15***,9.03***,14.40***,6.79,10.36,16.25*
-Wake-GNN,5.86***,8.71***,14.89***,6.83,10.24,17.20*
+Test condition,CRPS (%),90% prediction interval,,80% prediction interval,
+,,Coverage (%),Mean width (%),Coverage (%),Mean width (%)
+Full test set,,,,,
+No injected fault,8.13,88.71,43.61,79.07,33.05
+Frozen sensors (4 scenarios),8.17,88.70,43.90,79.06,33.27
+Wind-speed drift (3 scenarios),8.13,88.74,43.73,79.12,33.13
+Outages (32 scenarios),8.48,87.88,45.70,78.19,34.55
+"Power readings missing, 10 turbines, 24 h",9.85,79.39,48.16,68.63,36.10
+"Power and wind speed missing, 10 turbines, 24 h",10.03,81.23,48.45,70.75,37.32
+Subsets of the original observations,,,,,
+Event-free operation,8.52,88.16,45.01,78.17,34.27
+Low-power candidates,4.48,92.67,28.66,85.69,19.96
+Statistical power anomalies,9.39,91.30,54.42,82.65,42.66
+Frozen wind-speed candidates,3.36,87.94,32.88,74.47,22.31

@@ -1,5 +1,5 @@
 {
-  "item_count": 67,
+  "item_count": 68,
   "default_command": "python scripts/reproduce.py --item all --from-results",
   "items": [
     {
@@ -112,6 +112,20 @@
       ],
       "paper_outputs": [
         "results/tables/table_8.csv"
+      ]
+    },
+    {
+      "item": "Table 9",
+      "id": "table_9",
+      "operation": "export_authoritative_table_cells",
+      "inputs": [
+        "results/paper/table_cells.json"
+      ],
+      "outputs": [
+        "results/tables/table_9.csv"
+      ],
+      "paper_outputs": [
+        "results/tables/table_9.csv"
       ]
     },
     {

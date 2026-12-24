@@ -420,7 +420,124 @@
     "source": "R2 manuscript"
   },
   "table_6": {
-    "caption": "Table 6. Forecast errors at the extension wind farms, in percent. Values are means over three seeds, and stars indicate significant differences from PI-EEF: *** q < 0.001, ** q < 0.01 and * q < 0.05, from time-level DM tests with BH correction at Kelmarsh and seed-level paired t tests at Wind Farm B.",
+    "caption": "Table 6. Probabilistic forecasting performance of PI-EEF at 4 h under simulated SCADA faults and observed candidate events at Wind Farm A.",
+    "rows": [
+      [
+        "Test condition",
+        "CRPS (%)",
+        "90% prediction interval",
+        "",
+        "80% prediction interval",
+        ""
+      ],
+      [
+        "",
+        "",
+        "Coverage (%)",
+        "Mean width (%)",
+        "Coverage (%)",
+        "Mean width (%)"
+      ],
+      [
+        "Full test set",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "No injected fault",
+        "8.13",
+        "88.71",
+        "43.61",
+        "79.07",
+        "33.05"
+      ],
+      [
+        "Frozen sensors (4 scenarios)",
+        "8.17",
+        "88.70",
+        "43.90",
+        "79.06",
+        "33.27"
+      ],
+      [
+        "Wind-speed drift (3 scenarios)",
+        "8.13",
+        "88.74",
+        "43.73",
+        "79.12",
+        "33.13"
+      ],
+      [
+        "Outages (32 scenarios)",
+        "8.48",
+        "87.88",
+        "45.70",
+        "78.19",
+        "34.55"
+      ],
+      [
+        "Power readings missing, 10 turbines, 24 h",
+        "9.85",
+        "79.39",
+        "48.16",
+        "68.63",
+        "36.10"
+      ],
+      [
+        "Power and wind speed missing, 10 turbines, 24 h",
+        "10.03",
+        "81.23",
+        "48.45",
+        "70.75",
+        "37.32"
+      ],
+      [
+        "Subsets of the original observations",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      [
+        "Event-free operation",
+        "8.52",
+        "88.16",
+        "45.01",
+        "78.17",
+        "34.27"
+      ],
+      [
+        "Low-power candidates",
+        "4.48",
+        "92.67",
+        "28.66",
+        "85.69",
+        "19.96"
+      ],
+      [
+        "Statistical power anomalies",
+        "9.39",
+        "91.30",
+        "54.42",
+        "82.65",
+        "42.66"
+      ],
+      [
+        "Frozen wind-speed candidates",
+        "3.36",
+        "87.94",
+        "32.88",
+        "74.47",
+        "22.31"
+      ]
+    ]
+  },
+  "table_7": {
+    "caption": "Table 7. Forecast errors at the extension wind farms, in percent. Values are means over three seeds, and stars indicate significant differences from PI-EEF: *** q < 0.001, ** q < 0.01 and * q < 0.05, from time-level DM tests with BH correction at Kelmarsh and seed-level paired t tests at Wind Farm B.",
     "rows": [
       [
         "Model",
@@ -554,8 +671,8 @@
     "panels": 1,
     "source": "R2 manuscript"
   },
-  "table_7": {
-    "caption": "Table 7. Inference cost of PI-EEF and the strongest baselines for 4-h point forecasts under matched conditions.",
+  "table_8": {
+    "caption": "Table 8. Inference cost of PI-EEF and the strongest baselines for 4-h point forecasts under matched conditions.",
     "rows": [
       [
         "Model",
@@ -609,8 +726,8 @@
     "panels": 1,
     "source": "R2 manuscript"
   },
-  "table_8": {
-    "caption": "Table 8. Computational cost versus turbine count.",
+  "table_9": {
+    "caption": "Table 9. Computational cost versus turbine count.",
     "rows": [
       [
         "Turbines",

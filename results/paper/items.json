@@ -112,6 +112,20 @@
     ]
   },
   {
+    "item": "Table 9",
+    "id": "table_9",
+    "operation": "export_authoritative_table_cells",
+    "inputs": [
+      "results/paper/table_cells.json"
+    ],
+    "outputs": [
+      "results/tables/table_9.csv"
+    ],
+    "paper_outputs": [
+      "results/tables/table_9.csv"
+    ]
+  },
+  {
     "item": "Table S1",
     "id": "table_s1",
     "operation": "export_authoritative_table_cells",

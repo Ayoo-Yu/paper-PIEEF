@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Measure Table 6 inference on cloud 01 using completed main h16/seed42 weights."""
+"""Historical five-model inference benchmark using the original h16/seed42 weights.
+
+For the matched inference costs in Table 8, use experiments/timing/bench.py.
+"""
 from __future__ import annotations
 
 from copy import deepcopy
@@ -54,9 +57,9 @@ def formal_record(directory, final_config=None):
     if (name not in MODELS or exp.get("group") != "main" or
             payload.get("seed") != 42 or payload.get("horizon") != 16 or
             exp.get("seeds") != [42] or exp.get("horizon") != 16):
-        raise ValueError("Table 6 requires one completed main h16/seed42 run of a specified neural model")
+        raise ValueError("This benchmark requires one completed main h16/seed42 run of a specified neural model")
     if exp.get("variant") != name or (not exp.get("finalized") and not validate_independent_baseline(cfg)):
-        raise ValueError("Table 6 requires the actual frozen main planner model label")
+        raise ValueError("This benchmark requires the actual frozen main planner model label")
     if any(cfg["train"].get(key) is not None for key in ("max_batches_per_epoch", "max_test_batches")):
         raise ValueError("Partial-data checks are not formal efficiency sources")
     if payload.get("status") != "completed" or payload.get("evaluation_split") != "test":
@@ -161,7 +164,7 @@ def input_batch(bundle, batch_size, device):
 
 def ensure_cloud01(worker_id):
     if worker_id != WORKER:
-        raise ValueError("Formal Table 6 measurements must run on recorded-worker")
+        raise ValueError("Historical benchmark measurements must run on recorded-worker")
     dispatch = ROOT / "artifacts/energy_revision/dispatch"
     found = []
     for filename in ("worker_state.json", "worker_queue.json"):
@@ -275,7 +278,7 @@ def count_flops(model, inputs):
 def run(args):
     requested = tuple(value.strip() for value in args.models.split(",") if value.strip())
     if not requested or len(set(requested)) != len(requested) or set(requested) - set(MODELS):
-        raise ValueError("Efficiency models must be a nonempty subset of the five Table 6 models")
+        raise ValueError("Efficiency models must be a nonempty subset of the five original models")
     if args.warmup < 1 or args.repeat < 2 or args.batch_size < 1:
         raise ValueError("Positive warmup/batch size and at least two repeated timings are required")
     paths = [project_path(value) for value in args.run_dir]
@@ -365,7 +368,7 @@ def main():
     parser.add_argument("--run-dir", action="append", default=[])
     parser.add_argument("--runs-root", default="artifacts/energy_revision/main")
     parser.add_argument("--final-config", default="artifacts/energy_revision/final_model.yaml")
-    parser.add_argument("--output-root", default="artifacts/energy_revision/efficiency/table6_h16_seed42_cuda01")
+    parser.add_argument("--output-root", default="artifacts/energy_revision/efficiency/original_h16_seed42_cuda01")
     parser.add_argument("--worker-id", default=WORKER)
     parser.add_argument("--models", default=",".join(MODELS))
     parser.add_argument("--batch-size", type=int, default=16)

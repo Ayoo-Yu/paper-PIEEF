@@ -1,4 +1,4 @@
-"""Export all 67 reported paper items from the frozen public results.
+"""Export all 68 reported paper items from the frozen public results.
 
 This entry point never trains, benchmarks, downloads or contacts a service.
 Tables export authoritative stored table cells, workbook sheets export stored

@@ -21,17 +21,19 @@ python scripts/run_public_demo.py
 python scripts/reproduce.py --all --from-results
 ```
 
-The demo runs synthetic inference. `check_r2.py` recomputes comparisons from the supplied records. `reproduce.py` exports 36 tables, 22 figure views and nine workbook sheets to `artifacts/reproduction/`. The [item list](configs/paper_items.json) gives paths relative to that directory. It uses stored table cells and numerical plot sources. Layouts can differ from the retained [paper figures](figures/paper/).
+The demo runs synthetic inference. `check_r2.py` recomputes comparisons from the supplied records. `reproduce.py` exports 37 tables, 22 figure views and nine workbook sheets to `artifacts/reproduction/`. The [item list](configs/paper_items.json) gives paths relative to that directory. It uses stored table cells and numerical plot sources. Layouts can differ from the retained [paper figures](figures/paper/).
 
 | Result | Inputs and outputs | Independent check |
 | --- | --- | --- |
 | Tables S13 and S14 | [Original benchmark](results/r2/benchmark/), [matched input plans and configurations](configs/r2/matched/), [600 paired rows](results/r2/matched/paired_600.csv) | `python scripts/check_r2.py --section s14` |
-| S1 `Faults_39`, columns G–K | [Quantile protocol](configs/r2/quantiles/protocol.json), [132 scores](results/r2/quantiles/per_seed_132.csv), [sheet row map](results/r2/quantiles/S1_rows.csv) | `python scripts/check_r2.py --section s1` |
-| Table 7 | [Timing protocol](configs/r2/timing/protocol.json), [individual calls](results/r2/timing/timings.csv), [window indices](results/r2/timing/windows.csv) | `python scripts/check_r2.py --section timing` |
+| [Table 6](results/tables/table_6.csv) and S1 `Faults_39`, columns G–K | [Quantile protocol](configs/r2/quantiles/protocol.json), [132 scores](results/r2/quantiles/per_seed_132.csv), [sheet row map](results/r2/quantiles/S1_rows.csv) | `python scripts/check_r2.py --section s1` |
+| [Table 8](results/tables/table_8.csv) | [Timing protocol](configs/r2/timing/protocol.json), [individual calls](results/r2/timing/timings.csv), [window indices](results/r2/timing/windows.csv) | `python scripts/check_r2.py --section timing` |
 | Fig. 8, Tables S3–S5 and S1 `DM_full` | [Benchmark cells](results/paper/source/fig08_benchmark.csv), [122 paired tests](results/r2/statistics/dm_all_122.csv) | `python scripts/check_r2.py --section statistics` |
 | Tables 3, 4 and S6 | [Variant scores and operating regimes](results/r2/ablation/), [curve data](results/paper/source/) | `python scripts/check_r2.py --section ablations` |
 
-The original benchmark ranks 15 models across five seeds. Table S14 uses seeds 13, 42 and 3407 for all five paired comparisons. Its original and Huber rows use the original PI-EEF checkpoints. The matched rows use refitted PI-EEF, ACFormer and LightGBM with the same two missingness indicators and training corruptions. Only the matched checkpoints enter Table 7. The ordered quantile heads use the original frozen four-hour PI-EEF models.
+The original benchmark ranks 15 models across five seeds. Table S14 uses seeds 13, 42 and 3407 for all five paired comparisons. Its original and Huber rows use the original PI-EEF checkpoints. The matched rows use refitted PI-EEF, ACFormer and LightGBM with the same two missingness indicators and training corruptions. Only the matched checkpoints enter Table 8. The ordered quantile heads in Table 6 use the original frozen four-hour PI-EEF models.
+
+[Table 7](results/tables/table_7.csv) reports forecast errors at Kelmarsh and Wind Farm B. [Table 9](results/tables/table_9.csv) reports how computational cost varies with turbine count.
 
 ## Check predictions and statistical inference
 

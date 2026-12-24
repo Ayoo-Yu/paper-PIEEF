@@ -72,9 +72,13 @@ def pair(values):
 
 def workbook():
     tables = read(ROOT / "results/paper/table_cells.json")
-    assert len(tables) == 36 and len(ITEMS) == 67
-    assert read(ROOT / "configs/paper_items.json")["items"] == ITEMS
+    expected = [f"table_{i}" for i in range(1, 10)] + [f"table_s{i}" for i in range(1, 29)]
+    assert list(tables) == expected and len(ITEMS) == 68
+    assert [item["id"] for item in ITEMS[:len(expected)]] == expected
+    catalogue = read(ROOT / "configs/paper_items.json")
+    assert catalogue["item_count"] == len(ITEMS) and catalogue["items"] == ITEMS
     for name, doc in tables.items():
+        assert doc["caption"].startswith("Table " + name[6:].upper() + "."), name
         assert table(name[6:]) == doc["rows"], name
     sheets = list((ROOT / "results/supplementary_data").glob("*.csv"))
     assert len(sheets) == 9
@@ -83,7 +87,7 @@ def workbook():
     for info in ITEMS:
         for name in info["inputs"] + info["paper_outputs"]:
             assert (ROOT / name).is_file(), name
-    print("36 tables, nine S1 sheets and paper item paths agree.")
+    print("37 tables, nine S1 sheets and paper item paths agree.")
 
 
 def configs():
@@ -374,6 +378,36 @@ def probability(assets=False):
     assert sum(int(r["n"]) for r in means.values() if r["kind"] == "observed") == 220401
     print("All 132 seed-level results and 220 probability cells in S1 agree.")
 
+    # Use the unrounded three-seed means. The two 24 h examples are part of the 32 outages.
+    paper = table("6")
+    assert len(paper) == 14
+    assert paper[0] == ["Test condition", "CRPS (%)", "90% prediction interval", "",
+                        "80% prediction interval", ""]
+    assert paper[1] == ["", ""] + ["Coverage (%)", "Mean width (%)"] * 2
+    assert paper[2][0] == "Full test set" and paper[9][0] == "Subsets of the original observations"
+    by_kind = defaultdict(list)
+    for (kind, scenario), values in means.items():
+        by_kind[kind].append(values)
+
+    def check_row(i, label, records, size=1):
+        assert len(records) == size, label
+        values = [mean(float(r[k]) for r in records) for k in PROB]
+        assert paper[i] == [label] + [f"{x:.2f}" for x in values], label
+
+    check_row(3, "No injected fault", by_kind["normal"])
+    check_row(4, "Frozen sensors (4 scenarios)", by_kind["frozen"], 4)
+    check_row(5, "Wind-speed drift (3 scenarios)", by_kind["drift"], 3)
+    check_row(6, "Outages (32 scenarios)", by_kind["missing"], 32)
+    check_row(7, "Power readings missing, 10 turbines, 24 h",
+              [means["missing", "missing_power_10t_24h"]])
+    check_row(8, "Power and wind speed missing, 10 turbines, 24 h",
+              [means["missing", "missing_both_10t_24h"]])
+    observed = [r for r in mapping if r["kind"] == "observed"]
+    assert len(observed) == 4
+    for i, rec in enumerate(observed, start=10):
+        check_row(i, rec["label"], [means["observed", rec["scenario"]]])
+    print("Table 6: all 50 CRPS, coverage and mean width values verified.")
+
 
 def timing():
     d = R / "timing"
@@ -421,8 +455,8 @@ def timing():
             if i >= 10:
                 pooled[device, model, batch].append(int(r["elapsed_ns"]))
     assert not groups
-    paper = table("7")[1:]
-    summary = rows(d / "table_7.csv")
+    paper = table("8")[1:]
+    summary = rows(d / "table_8.csv")
     assert len(paper) == len(summary) == 5
     for row, rec in zip(paper, summary):
         dev, model = rec["device"], rec["model"]
@@ -443,7 +477,7 @@ def timing():
             assert rec["parameters"] == {PI: "678131", AC: "48215"}[model]
             assert row[2] == f"{int(rec['parameters']):,} parameters"
         assert row[3:] == [f"{a:.3f}", f"{b:.3f}", f"{speed:,.1f}"]
-    print("Table 7: 6,000 timed calls in 60 groups, 600 warm-ups excluded, all five rows verified.")
+    print("Table 8: 6,000 timed calls in 60 groups, 600 warm-ups excluded, all five rows verified.")
 
 
 def ablations():

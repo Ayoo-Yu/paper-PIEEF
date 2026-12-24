@@ -11,8 +11,8 @@
     "inference_only": true,
     "validation_windows": 80
   },
-  "paper_items_exported": 67,
-  "repeatable_local_export_files": 101,
+  "paper_items_exported": 68,
+  "repeatable_local_export_files": 102,
   "original_pi_eef": {
     "runs_checked": 38,
     "windows_per_run": 208,

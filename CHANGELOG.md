@@ -1,9 +1,14 @@
 # Release changes
 
+## R2 main tables, 2026-12-24
+
+- Add Table 6 on four-hour probabilistic forecasts. The probability check reproduces all 50 values from the released scores and checks them against Supplementary Data S1.
+- Table 7 reports the results at Kelmarsh and Wind Farm B, Table 8 reports matched inference costs and Table 9 reports computational cost by turbine count. The underlying results, model files, figures and supplementary tables are unchanged.
+
 ## R2 table definitions and Supplementary Data S1, 2026-12-23
 
 - Clarify the training data used to flag power anomalies, turbine selection for simulated outages, and headings in Tables S9, S14 and S20. Align the table descriptions with the revised manuscript.
-- Report neural parameter counts and LightGBM model size in Table 7. The LightGBM entry gives the tree count and the maximum number of leaves per tree. The verification script checks these settings for all three seeds.
+- Report neural parameter counts and LightGBM model size in the inference cost table (now Table 8). The LightGBM entry gives the tree count and the maximum number of leaves per tree. The verification script checks these settings for all three seeds.
 - Identify the frozen models used for quantile forecasting in Supplementary Data S1 and label the target counts per seed. All numerical results and model files are unchanged.
 
 ## R2 quantile head settings, 2026-12-23

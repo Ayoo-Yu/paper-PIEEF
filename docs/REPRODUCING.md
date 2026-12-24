@@ -74,6 +74,8 @@ The head takes the post-graph representation, calibrated speed, target weather, 
 
 `results/r2/quantiles/S1_rows.csv` maps every row to a pair of keys, `kind` and `scenario`. The unmodified all-target control and the event-free subset both use the scenario name `normal` and have different kinds. The four measured-event subsets partition the unmodified targets. The 39 injected faults use all valid targets. Point results in columns C–F of S1 use the original five seeds. Probability columns G–K average the three heads.
 
+Run `python scripts/check_r2.py --section s1` to verify all 50 entries in [Table 6](../results/tables/table_6.csv). The check first averages each scenario over three seeds and then gives each scenario within a fault type equal weight. The two 10-turbine, 24 h examples are included in the 32 outages. The four observed subsets are scored separately.
+
 ## 5. Recalculate or measure timing
 
 ```sh
@@ -81,7 +83,7 @@ python scripts/check_r2.py --section timing
 python experiments/timing/bench.py check
 ```
 
-The first command reconstructs Table 7 from `results/r2/timing/timings.csv`. One window covers all 29 turbines. In each device, model and batch-size group the latency is the median of 600 timed calls, with ten warm-up calls excluded per seed and round. Throughput equals 9,600 full-farm windows divided by total measured batch-16 time in seconds. Inputs are already on the target device. The measured interval includes the point prediction and its non-negative floor. The script synchronises CUDA before and after each timed call. CPU inference is single-threaded.
+The first command reconstructs [Table 8](../results/tables/table_8.csv) from `results/r2/timing/timings.csv`. One window covers all 29 turbines. In each device, model and batch-size group the latency is the median of 600 timed calls, with ten warm-up calls excluded per seed and round. Throughput equals 9,600 full-farm windows divided by total measured batch-16 time in seconds. Inputs are already on the target device. The measured interval includes the point prediction and its non-negative floor. The script synchronises CUDA before and after each timed call. CPU inference is single-threaded.
 
 The second command checks the inference path using the matched archive. `python experiments/timing/bench.py run` makes a new measurement on a machine with CUDA. It writes `artifacts/timing/`, which must be new. The numbers depend on the hardware and current load. The published table always uses the archived calls.
 
@@ -114,6 +116,7 @@ The output column below is relative to `artifacts/reproduction/`.
 | Table 6 | `results/tables/table_6.csv` | `python scripts/reproduce.py --item table_6 --from-results` |
 | Table 7 | `results/tables/table_7.csv` | `python scripts/reproduce.py --item table_7 --from-results` |
 | Table 8 | `results/tables/table_8.csv` | `python scripts/reproduce.py --item table_8 --from-results` |
+| Table 9 | `results/tables/table_9.csv` | `python scripts/reproduce.py --item table_9 --from-results` |
 | Table S1 | `results/tables/table_s1.csv` | `python scripts/reproduce.py --item table_s1 --from-results` |
 | Table S2 | `results/tables/table_s2.csv` | `python scripts/reproduce.py --item table_s2 --from-results` |
 | Table S3 | `results/tables/table_s3.csv` | `python scripts/reproduce.py --item table_s3 --from-results` |

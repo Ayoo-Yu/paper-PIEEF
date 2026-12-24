@@ -1,8 +1,6 @@
-Turbines,Parameters,"Inference per window, single (ms)","Inference per window, batch of 16 (ms)",Peak inference memory (MiB),Training step (ms),Peak training memory (MiB)
-10,"677,789",3.95,0.43,137,22.6,268
-20,"677,969",3.88,0.64,209,26.6,483
-29,"678,131",4.13,0.85,272,33.1,644
-50,"678,509",4.08,1.29,418,50.3,"1,056"
-72,"678,905",4.57,1.76,570,69.6,"1,488"
-100,"679,409",5.51,2.37,770,94.2,"2,043"
-200,"681,209",7.97,4.77,"1,466",181.3,"3,972"
+Model,Device,Model size,Single-window latency (ms),16-window batch latency (ms),Throughput (windows/s)
+PI-EEF,CPU,"678,131 parameters",38.320,615.601,25.6
+ACFormer,CPU,"48,215 parameters",2.186,6.892,"2,308.6"
+LightGBM,CPU,300 trees × 64 leaves,0.332,5.232,"3,045.8"
+PI-EEF,GPU,"678,131 parameters",4.440,13.671,"1,165.0"
+ACFormer,GPU,"48,215 parameters",2.610,2.567,"5,813.9"
