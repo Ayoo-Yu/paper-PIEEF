@@ -22,6 +22,8 @@ The original point benchmark averages errors over five seeds. The Huber and matc
 
 In S1, `Physics_regimes` contains five rows per variant, regime, bin and metric combination. Fourteen of the 252 combinations have no valid targets. Empty error cells are not zeros. In `Faults_39`, the measured-event groups contain 191,205, 22,578, 6,524 and 94 valid targets. The smallest group should be interpreted descriptively.
 
+The [time-series model guide](TIME_SERIES.md) explains the direct target, the history and target-weather paths, the selection of periods at a single forecast origin and the per-seed configuration files.
+
 ## Frozen model replay
 
 `scripts/run_frozen_inference.py` recomputes the training statistics and checks the stored values before applying them. Weather mean and scale differences are limited to eight floating-point epsilons times the respective training scale to accommodate roundoff in derived wind fields. Turbine order, SCADA wind statistics, targets and timestamps are checked separately. Training continues to compute its own statistics. See the [reproduction guide](REPRODUCING.md) for the entry points and output paths.

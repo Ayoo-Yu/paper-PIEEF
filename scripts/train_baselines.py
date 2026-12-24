@@ -71,8 +71,8 @@ def parse_args() -> argparse.Namespace:
 
 
 def load_config(path: Path) -> dict:
-    with path.open("r", encoding="utf-8") as f:
-        return yaml.safe_load(f)
+    with path.open("r", encoding="utf-8-sig") as f:
+        return json.load(f) if path.suffix.lower() == ".json" else yaml.safe_load(f)
 
 
 def _resolve_data_path(value: str | None, default_rel: str) -> Path:
@@ -198,6 +198,11 @@ def build_model(name: str, seq_len: int, bundle=None, turbine_meta: dict | None 
 def main() -> None:
     args = parse_args()
     cfg = load_config(Path(args.config))
+    if cfg.get('baseline_protocol', {}).get('factory') == 'scripts/time_series.py' and not args.dry_run:
+        from time_series import refit
+        if any(x is not None for x in (args.seed, args.horizon, args.max_seeds, args.max_batches_per_epoch, args.max_test_batches, args.config_id)):
+            raise ValueError("Choose the released configuration for the desired seed and horizon")
+        return refit(cfg, Path(args.artifact_path).resolve() if args.artifact_path else None)
 
     exp_cfg = cfg["experiment"]
     data_cfg = cfg["data"]

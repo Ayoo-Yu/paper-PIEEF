@@ -23,8 +23,7 @@ FACE = next(f for f in ("Times New Roman", "Liberation Serif", "DejaVu Serif") i
 RED = "#B2182B"
 BLUE = "#2166AC"
 GREY = "#BABABA"
-plt.rcParams.update(
-    {
+PAPER_STYLE = {
         "font.family": [FACE, "DejaVu Serif"],
         "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
         "font.size": 9,
@@ -47,7 +46,7 @@ plt.rcParams.update(
         "legend.fontsize": 8,
         "savefig.facecolor": "white",
     }
-)
+plt.rcParams.update(PAPER_STYLE)
 HORIZONS = ["15 min", "1 h", "4 h", "12 h"]
 STEPS = [1, 4, 16, 48]
 MODELS = [
@@ -174,7 +173,7 @@ def main():
             "upper_limit_clipped": int((relative[1:] > 30).sum()),
         }
     assert len(tests) == 112
-    assert audit["mse"]["significant"] == 37 and audit["mae"]["significant"] == 56
+    assert audit["mse"]["significant"] == 38 and audit["mae"]["significant"] == 56
     assert list(data["cell_text"]) == [f"{v.mean:.2f}" + v.significance_stars for v in data.itertuples()]
     assert (
         data.query('model == "Jensen-Net" and horizon_steps == 48 and metric == "NRMSE"').cell_text.iloc[

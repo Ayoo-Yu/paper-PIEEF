@@ -2,13 +2,13 @@
   "experiment": {
     "exp_type": "energy_revision",
     "model": "DLinear",
-    "variant": "fixed_submitted_baseline",
+    "variant": "direct_forecast",
     "seeds": [
       13
     ],
     "horizon": 16,
     "eval_scope": "measured-target",
-    "finalized": false,
+    "finalized": true,
     "group": "multifarm",
     "site": "wind_farm_B",
     "models": [
@@ -17,7 +17,7 @@
     "independent_baseline_protocol": true
   },
   "data": {
-    "data_version": "energy_revision_wind_farm_B_15min_native22_author_prepared_EC",
+    "data_version": "wind_farm_B_ECMWF_15min",
     "scada_path": "data/wind_farm_B/scada_ecmwf_15min.csv",
     "turbines_path": "data/wind_farm_B/turbines.csv",
     "seq_len": 96,
@@ -74,41 +74,90 @@
   "model": {
     "baseline_factory": "DLinear",
     "architecture": {
-      "seq_len": "data.seq_len"
+      "seq_len": 96,
+      "pred_len": 1,
+      "enc_in": 1,
+      "individual": false,
+      "moving_avg": 25
     },
     "weather_dimension": "declared_site_fields_plus_3",
-    "weather_semantics": "actual_data_bundle"
+    "weather_semantics": "actual_data_bundle",
+    "upstream": "https://github.com/cure-lab/LTSF-Linear/tree/0c113668a3b88c4c4ee586b8c5ec3e539c4de5a6",
+    "history": [
+      "power",
+      "wind",
+      "historical_nwp"
+    ],
+    "history_projection": "linear_to_one_channel",
+    "output": "direct_power_plus_target_nwp_linear",
+    "forecast_steps": 16
   },
   "train": {
     "batch_size": 16,
     "epochs": 50,
     "lr": 0.001,
     "patience": 5,
-    "min_delta": 0.0
+    "min_delta": 0.0,
+    "optimizer": "Adam",
+    "weight_decay": 0,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "drop_last": false,
+    "precision": "float32",
+    "cuda_graphs": true
   },
   "baseline_protocol": {
-    "version": 1,
-    "scope": "fixed_multifarm_baseline",
+    "version": 2,
+    "scope": "direct_forecast",
     "model": "DLinear",
-    "factory": "scripts/train_baselines.py",
+    "factory": "scripts/time_series.py",
     "model_settings": {
       "baseline_factory": "DLinear",
       "architecture": {
-        "seq_len": "data.seq_len"
+        "seq_len": 96,
+        "pred_len": 1,
+        "enc_in": 1,
+        "individual": false,
+        "moving_avg": 25
       },
       "weather_dimension": "declared_site_fields_plus_3",
-      "weather_semantics": "actual_data_bundle"
+      "weather_semantics": "actual_data_bundle",
+      "upstream": "https://github.com/cure-lab/LTSF-Linear/tree/0c113668a3b88c4c4ee586b8c5ec3e539c4de5a6",
+      "history": [
+        "power",
+        "wind",
+        "historical_nwp"
+      ],
+      "history_projection": "linear_to_one_channel",
+      "output": "direct_power_plus_target_nwp_linear",
+      "forecast_steps": 16
     },
     "training_settings": {
       "batch_size": 16,
       "epochs": 50,
       "lr": 0.001,
       "patience": 5,
-      "min_delta": 0.0
+      "min_delta": 0.0,
+      "optimizer": "Adam",
+      "weight_decay": 0,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "drop_last": false,
+      "precision": "float32",
+      "cuda_graphs": true
     },
     "loss": "mse",
     "checkpoint_selection": "validation_loss",
-    "pi_selection_dependency": false
+    "pi_selection_dependency": false,
+    "valid_targets_only": true,
+    "missing_indicators": false,
+    "corruption_training": false
   },
   "baselines": {
     "models": [
@@ -116,8 +165,7 @@
     ]
   },
   "tracking": {
-    "artifact_root": "artifacts/public",
-    "ledger_dir": "artifacts/public/summary",
-    "source_manifest": "provenance/source_manifest.json"
+    "artifact_root": "artifacts/time_series",
+    "source_manifest": "provenance/production_source_manifest.json"
   }
 }

@@ -2,7 +2,7 @@
 
 Code, configurations and evaluation data for *A physics-guided framework for robust wind power forecasting under non-ideal observations* (Energy, EGY-D-26-13020, second revision).
 
-[Download R2 models and evaluation arrays](https://github.com/Ayoo-Yu/paper-PIEEF/releases/tag/r2-revision-20261223) · [Supplementary Data S1](results/Supplementary_Data_S1.xlsx) · [Reproduction guide](docs/REPRODUCING.md) · [Archive checksums](release-assets.json) · [Earlier R1 release](https://github.com/Ayoo-Yu/paper-PIEEF/releases/tag/r1-submission-20261103)
+[Download R2 models and evaluation arrays](https://github.com/Ayoo-Yu/paper-PIEEF/releases/tag/r2-revision-20261223.7) · [Supplementary Data S1](results/Supplementary_Data_S1.xlsx) · [Reproduction guide](docs/REPRODUCING.md) · [Archive checksums](release-assets.json) · [Earlier R1 release](https://github.com/Ayoo-Yu/paper-PIEEF/releases/tag/r1-submission-20261103)
 
 Wind Farm A uses four forecast horizons of 15 min, 1 h, 4 h and 12 h. The 24 h history and 24 h outages describe inputs to the model. The four-hour benchmark and the matched comparison use different training protocols.
 
@@ -16,6 +16,7 @@ python scripts/check_env.py
 python scripts/verify_release.py
 python scripts/verify_anonymisation.py
 python scripts/check_r2.py
+python scripts/check_time_series.py
 python -m unittest discover -s tests -v
 python scripts/run_public_demo.py
 python scripts/reproduce.py --all --from-results
@@ -48,7 +49,14 @@ python experiments/matched/check_weights.py
 python experiments/quantiles/check_weights.py
 ```
 
-The [guide](docs/REPRODUCING.md) gives full prediction, refitting and timing commands. The main archives contain 20 PI-EEF runs for Wind Farm A, nine for Kelmarsh and nine for Wind Farm B. The original baseline release includes configurations and seed-level scores. Weights are provided for PI-EEF and for all nine new matched runs and three quantile heads. The full quantile arrays can be regenerated from these heads. The release contains their scores and a sample for CPU checks.
+The [guide](docs/REPRODUCING.md) gives full prediction, refitting and timing commands. The main archives contain 20 PI-EEF runs for Wind Farm A, nine for Kelmarsh and nine for Wind Farm B. The [time-series benchmarks](docs/TIME_SERIES.md) include validation-selected weights and forecasts for 80 Wind Farm A runs and 18 DLinear fits on the extension farms. Weights are also available for the nine matched runs and three quantile heads. The full quantile arrays can be regenerated from these heads. The release contains their scores and a sample for CPU checks.
+
+To check the four direct time-series models, use the following commands. See the [time-series guide](docs/TIME_SERIES.md) for full inference, refitting and the input and output conventions.
+
+~~~sh
+python scripts/download_release_assets.py --extract --only r2_baselines.zip
+python scripts/time_series.py --device cpu --sample 8 --faults
+~~~
 
 ## Data and scope
 
@@ -60,6 +68,6 @@ Kelmarsh SCADA and the GFS point extracts and vintage cube are supplied. The cub
 
 ## Attribution
 
-PI-EEF software is provided under the [MIT licence](LICENSE). Wind Farm A/B operational data and the authors' published results are [CC BY 4.0](LICENSE-DATA). See [third-party notices](THIRD_PARTY_NOTICES.md) for the terms covering ECMWF inputs and CFD components. Kelmarsh data [33] are from Plumley and Takeuchi, [*Kelmarsh wind farm data*, version 4](https://doi.org/10.5281/zenodo.16807551). GFS [34] is provided by [NOAA NCEI](https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast).
+PI-EEF software is provided under the [MIT licence](LICENSE). Wind Farm A/B operational data and the authors' published results are [CC BY 4.0](LICENSE-DATA). See [third-party notices](THIRD_PARTY_NOTICES.md) for the terms covering the four upstream model implementations, ECMWF inputs and CFD components. Kelmarsh data [33] are from Plumley and Takeuchi, [*Kelmarsh wind farm data*, version 4](https://doi.org/10.5281/zenodo.16807551). GFS [34] is provided by [NOAA NCEI](https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast).
 
 Use [CITATION.cff](CITATION.cff) when citing this release.

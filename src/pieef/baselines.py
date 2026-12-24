@@ -19,6 +19,7 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.neural_network import MLPRegressor
 
 from .core import calc_metrics
+from .time_series import DLinearModel, ITransformerModel, TimesNetModel, TimeMixerModel
 from .training_timing import TrainingTimer
 
 UNIFIED_HIST_DIM = 14  # power(1) + scada_ws(1) + hist_nwp(12)
@@ -141,32 +142,6 @@ class PersistenceModel:
         return x_p[:, :, -1, 0]
 
 
-class DLinearModel(nn.Module):
-    def __init__(self, seq_len: int, nwp_dim: int = TARGET_NWP_DIM) -> None:
-        super().__init__()
-        self.nwp_dim = _weather_dim(nwp_dim)
-        self.hist_dim = 2 + self.nwp_dim
-        self.hist_proj = nn.Linear(self.hist_dim, 1)
-        self.target_proj = nn.Linear(self.nwp_dim, 1)
-        self.linear = nn.Linear(seq_len, 1)
-
-    def forward(
-        self,
-        x_p: torch.Tensor,
-        x_w: torch.Tensor | None = None,
-        x_n_hist: torch.Tensor | None = None,
-        x_nwp_target: torch.Tensor | None = None,
-    ) -> torch.Tensor:
-        _check_nwp_inputs(x_p, x_n_hist, x_nwp_target, self.nwp_dim)
-        bsz, n_turb, seq_len, _ = x_p.shape
-        x_hist = _unified_hist(x_p, x_w=x_w, x_n_hist=x_n_hist, nwp_dim=self.nwp_dim)
-        x = self.hist_proj(x_hist).squeeze(-1).reshape(bsz * n_turb, seq_len)
-        y = self.linear(x).reshape(bsz, n_turb)
-        if x_nwp_target is not None:
-            y = y + self.target_proj(x_nwp_target).squeeze(-1)
-        return y
-
-
 class GRUModel(nn.Module):
     def __init__(self, hidden_dim: int = 64, nwp_dim: int = TARGET_NWP_DIM) -> None:
         super().__init__()
@@ -224,44 +199,6 @@ class TCNModel(nn.Module):
         if x_nwp_target is not None:
             feat = feat + self.target_proj(x_nwp_target.reshape(bsz * n_turb, self.nwp_dim))
         y = self.head(feat).reshape(bsz, n_turb)
-        return y
-
-
-class ITransformerModel(nn.Module):
-    def __init__(self, seq_len: int, d_model: int = 128, n_heads: int = 4, nwp_dim: int = TARGET_NWP_DIM) -> None:
-        super().__init__()
-        self.nwp_dim = _weather_dim(nwp_dim)
-        self.hist_dim = 2 + self.nwp_dim
-        self.embed = nn.Linear(self.hist_dim, d_model)
-        layer = nn.TransformerEncoderLayer(
-            d_model=d_model,
-            nhead=n_heads,
-            dim_feedforward=d_model * 2,
-            dropout=0.1,
-            batch_first=True,
-        )
-        self.encoder = nn.TransformerEncoder(layer, num_layers=2)
-        self.target_proj = nn.Linear(self.nwp_dim, d_model)
-        self.head = nn.Linear(d_model, 1)
-        self.seq_len = seq_len
-
-    def forward(
-        self,
-        x_p: torch.Tensor,
-        x_w: torch.Tensor | None = None,
-        x_n_hist: torch.Tensor | None = None,
-        x_nwp_target: torch.Tensor | None = None,
-    ) -> torch.Tensor:
-        _check_nwp_inputs(x_p, x_n_hist, x_nwp_target, self.nwp_dim)
-        bsz, n_turb, _, _ = x_p.shape
-        x_hist = _unified_hist(x_p, x_w=x_w, x_n_hist=x_n_hist, nwp_dim=self.nwp_dim)
-        x = x_hist.reshape(bsz * n_turb, self.seq_len, self.hist_dim)
-        z = self.embed(x)
-        z = self.encoder(z)
-        h = z[:, -1, :]
-        if x_nwp_target is not None:
-            h = h + self.target_proj(x_nwp_target.reshape(bsz * n_turb, self.nwp_dim))
-        y = self.head(h).reshape(bsz, n_turb)
         return y
 
 
@@ -450,72 +387,6 @@ class ACFormerModel(nn.Module):
         if x_nwp_target is not None:
             y_norm = y_norm + self.target_proj(x_nwp_target).squeeze(-1)
         y = self._revin_denorm(y_norm.unsqueeze(-1)).squeeze(-1)
-        return y
-
-
-class TimesNetModel(nn.Module):
-    def __init__(self, seq_len: int, d_model: int = 64, nwp_dim: int = TARGET_NWP_DIM) -> None:
-        super().__init__()
-        self.nwp_dim = _weather_dim(nwp_dim)
-        self.hist_dim = 2 + self.nwp_dim
-        self.seq_len = seq_len
-        self.freq_conv = nn.Conv1d(self.hist_dim, d_model, kernel_size=3, padding=1)
-        self.season_conv = nn.Conv1d(d_model, d_model, kernel_size=7, padding=3)
-        self.trend_conv = nn.Conv1d(d_model, d_model, kernel_size=15, padding=7)
-        self.target_proj = nn.Linear(self.nwp_dim, d_model)
-        self.head = nn.Linear(d_model, 1)
-
-    def forward(
-        self,
-        x_p: torch.Tensor,
-        x_w: torch.Tensor | None = None,
-        x_n_hist: torch.Tensor | None = None,
-        x_nwp_target: torch.Tensor | None = None,
-    ) -> torch.Tensor:
-        _check_nwp_inputs(x_p, x_n_hist, x_nwp_target, self.nwp_dim)
-        bsz, n_turb, _, _ = x_p.shape
-        x_hist = _unified_hist(x_p, x_w=x_w, x_n_hist=x_n_hist, nwp_dim=self.nwp_dim)
-        x = x_hist.reshape(bsz * n_turb, self.seq_len, self.hist_dim).transpose(1, 2)
-        z = F.gelu(self.freq_conv(x))
-        z = F.gelu(self.season_conv(z) + self.trend_conv(z))
-        h = z[:, :, -1]
-        if x_nwp_target is not None:
-            h = h + self.target_proj(x_nwp_target.reshape(bsz * n_turb, self.nwp_dim))
-        y = self.head(h).reshape(bsz, n_turb)
-        return y
-
-
-class TimeMixerModel(nn.Module):
-    def __init__(self, seq_len: int, hidden: int = 64, nwp_dim: int = TARGET_NWP_DIM) -> None:
-        super().__init__()
-        self.nwp_dim = _weather_dim(nwp_dim)
-        self.hist_dim = 2 + self.nwp_dim
-        self.seq_len = seq_len
-        self.hist_proj = nn.Linear(self.hist_dim, 1)
-        self.short = nn.Linear(seq_len, hidden)
-        self.mid = nn.Linear(seq_len // 2, hidden)
-        self.long = nn.Linear(seq_len // 4, hidden)
-        self.target_proj = nn.Linear(self.nwp_dim, hidden)
-        self.head = nn.Sequential(nn.Linear(hidden * 3, hidden), nn.ReLU(), nn.Linear(hidden, 1))
-
-    def forward(
-        self,
-        x_p: torch.Tensor,
-        x_w: torch.Tensor | None = None,
-        x_n_hist: torch.Tensor | None = None,
-        x_nwp_target: torch.Tensor | None = None,
-    ) -> torch.Tensor:
-        _check_nwp_inputs(x_p, x_n_hist, x_nwp_target, self.nwp_dim)
-        bsz, n_turb, _, _ = x_p.shape
-        x_hist = _unified_hist(x_p, x_w=x_w, x_n_hist=x_n_hist, nwp_dim=self.nwp_dim)
-        x = self.hist_proj(x_hist).squeeze(-1).reshape(bsz * n_turb, self.seq_len)
-        short = self.short(x)
-        mid = self.mid(F.avg_pool1d(x.unsqueeze(1), kernel_size=2, stride=2).squeeze(1))
-        long = self.long(F.avg_pool1d(x.unsqueeze(1), kernel_size=4, stride=4).squeeze(1))
-        if x_nwp_target is not None:
-            short = short + self.target_proj(x_nwp_target.reshape(bsz * n_turb, self.nwp_dim))
-        z = torch.cat([short, mid, long], dim=-1)
-        y = self.head(z).reshape(bsz, n_turb)
         return y
 
 

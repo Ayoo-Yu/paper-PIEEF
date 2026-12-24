@@ -1,0 +1,176 @@
+{
+  "experiment": {
+    "exp_type": "main",
+    "model": "TimesNet",
+    "variant": "direct_forecast",
+    "seeds": [
+      42
+    ],
+    "horizon": 16,
+    "eval_scope": "measured-target",
+    "finalized": true,
+    "group": "main",
+    "models": [
+      "TimesNet"
+    ],
+    "independent_baseline_protocol": true,
+    "site": "wind_farm_A"
+  },
+  "data": {
+    "data_version": "wind_farm_A_ECMWF_15min",
+    "scada_path": "data/wind_farm_A/scada_ecmwf_15min.csv",
+    "turbines_path": "data/wind_farm_A/turbines.csv",
+    "seq_len": 96,
+    "split": [
+      0.7,
+      0.1,
+      0.2
+    ],
+    "capacity_mw": 2.0,
+    "revision_protocol": {
+      "nwp_alignment_verified": false,
+      "nwp_preparation_author_confirmed": true,
+      "timezone": "Asia/Shanghai",
+      "step_minutes": 15,
+      "power_unit": "kW",
+      "wind_height_m": 10,
+      "nwp_timing_rule": "author_prepared_ecmwf",
+      "nwp_feature_columns": [
+        "nwp_direct_solar_radiation",
+        "nwp_total_sky_direct_shortwave",
+        "nwp_surface_pressure_pa",
+        "nwp_temperature_2m_k",
+        "nwp_u10_ms",
+        "nwp_v10_ms",
+        "nwp_wind_speed200_ms",
+        "nwp_wind_speed100_ms",
+        "nwp_wind_speed10_ms"
+      ],
+      "input_filling": "forward-only",
+      "target_policy": "raw-measured-valid-power"
+    }
+  },
+  "model": {
+    "baseline_factory": "TimesNet",
+    "architecture": {
+      "seq_len": 96,
+      "pred_len": 1,
+      "enc_in": 14,
+      "c_out": 14,
+      "task_name": "long_term_forecast",
+      "label_len": 0,
+      "embed": "timeF",
+      "freq": "t",
+      "dropout": 0.1,
+      "e_layers": 2,
+      "d_model": 64,
+      "d_ff": 32,
+      "top_k": 2,
+      "num_kernels": 3
+    },
+    "weather_dimension": "declared_site_fields_plus_3",
+    "weather_semantics": "actual_data_bundle",
+    "upstream": "https://github.com/thuml/Time-Series-Library/tree/4e938a1767106324dd753b2a44832bf870a0252e",
+    "history": [
+      "power",
+      "wind",
+      "historical_nwp"
+    ],
+    "history_projection": "multivariate",
+    "output": "direct_power_plus_target_nwp_linear",
+    "forecast_steps": 16,
+    "period_selection": {
+      "training": "training_minibatch",
+      "evaluation": "turbines_at_one_origin"
+    }
+  },
+  "train": {
+    "batch_size": 16,
+    "epochs": 50,
+    "lr": 0.001,
+    "patience": 5,
+    "min_delta": 0.0,
+    "optimizer": "Adam",
+    "weight_decay": 0,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "drop_last": false,
+    "precision": "float32",
+    "cuda_graphs": false
+  },
+  "baselines": {
+    "models": [
+      "TimesNet"
+    ]
+  },
+  "baseline_protocol": {
+    "version": 2,
+    "scope": "direct_forecast",
+    "model": "TimesNet",
+    "factory": "scripts/time_series.py",
+    "model_settings": {
+      "baseline_factory": "TimesNet",
+      "architecture": {
+        "seq_len": 96,
+        "pred_len": 1,
+        "enc_in": 14,
+        "c_out": 14,
+        "task_name": "long_term_forecast",
+        "label_len": 0,
+        "embed": "timeF",
+        "freq": "t",
+        "dropout": 0.1,
+        "e_layers": 2,
+        "d_model": 64,
+        "d_ff": 32,
+        "top_k": 2,
+        "num_kernels": 3
+      },
+      "weather_dimension": "declared_site_fields_plus_3",
+      "weather_semantics": "actual_data_bundle",
+      "upstream": "https://github.com/thuml/Time-Series-Library/tree/4e938a1767106324dd753b2a44832bf870a0252e",
+      "history": [
+        "power",
+        "wind",
+        "historical_nwp"
+      ],
+      "history_projection": "multivariate",
+      "output": "direct_power_plus_target_nwp_linear",
+      "forecast_steps": 16,
+      "period_selection": {
+        "training": "training_minibatch",
+        "evaluation": "turbines_at_one_origin"
+      }
+    },
+    "training_settings": {
+      "batch_size": 16,
+      "epochs": 50,
+      "lr": 0.001,
+      "patience": 5,
+      "min_delta": 0.0,
+      "optimizer": "Adam",
+      "weight_decay": 0,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "drop_last": false,
+      "precision": "float32",
+      "cuda_graphs": false
+    },
+    "loss": "mse",
+    "checkpoint_selection": "validation_loss",
+    "pi_selection_dependency": false,
+    "valid_targets_only": true,
+    "missing_indicators": false,
+    "corruption_training": false
+  },
+  "tracking": {
+    "artifact_root": "artifacts/time_series",
+    "source_manifest": "provenance/production_source_manifest.json"
+  }
+}

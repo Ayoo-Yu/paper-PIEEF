@@ -5,6 +5,8 @@ import hashlib
 import json
 import shutil
 import tempfile
+import time
+import http.client
 import urllib.request
 import zipfile
 from pathlib import Path, PurePosixPath
@@ -79,9 +81,17 @@ def main():
             url = args.base_url.rstrip("/") + "/" + name if args.base_url else row["url"]
             with tempfile.TemporaryDirectory(dir=args.output) as scratch:
                 archive = Path(scratch) / name
-                with urllib.request.urlopen(url, timeout=120) as src, archive.open("wb") as dst:
-                    shutil.copyfileobj(src, dst)
-                verify(archive, row)
+                # Retry interrupted transfers before installing a verified archive.
+                for attempt in range(3):
+                    try:
+                        with urllib.request.urlopen(url, timeout=180) as src, archive.open("wb") as dst:
+                            shutil.copyfileobj(src, dst, length=1024 * 1024)
+                        verify(archive, row)
+                        break
+                    except (OSError, http.client.HTTPException, ValueError):
+                        if attempt == 2:
+                            raise
+                        time.sleep(2 ** attempt)
                 archive.rename(path)
         verify(path, row)
         print(f"{name}: {row['bytes']} bytes, SHA-256 verified", flush=True)

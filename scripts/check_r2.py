@@ -646,6 +646,8 @@ def main():
     if args.section == "all":
         workbook()
         configs()
+        from check_time_series import records
+        records()
     checks = {
         "s14": lambda: paired(args.assets),
         "s1": lambda: probability(args.assets),

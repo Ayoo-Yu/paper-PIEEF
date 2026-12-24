@@ -6,42 +6,49 @@
       "bytes": 16882420,
       "sha256": "ae2d2ce4c6bded7e0bfa87dceb009c8210dfdfaea1eba60e8e8c6a558dee7427",
       "members": 2,
-      "url": "https://github.com/Ayoo-Yu/paper-PIEEF/releases/download/r2-revision-20261223/kelmarsh_auxiliary_scada.zip"
+      "url": "https://github.com/Ayoo-Yu/paper-PIEEF/releases/download/r2-revision-20261223.7/kelmarsh_auxiliary_scada.zip"
     },
     {
       "filename": "pieef_kelmarsh.zip",
       "bytes": 24663837,
       "sha256": "491235b5db0544fae017304008281492e5e0eb30063e93e8ed88108a997fe891",
       "members": 46,
-      "url": "https://github.com/Ayoo-Yu/paper-PIEEF/releases/download/r2-revision-20261223/pieef_kelmarsh.zip"
+      "url": "https://github.com/Ayoo-Yu/paper-PIEEF/releases/download/r2-revision-20261223.7/pieef_kelmarsh.zip"
     },
     {
       "filename": "pieef_wind_farm_A.zip",
       "bytes": 75548232,
       "sha256": "212df5186a9977386b539dc189ab8ce175778b7f9fc193c40fb5ff4e3804ac79",
       "members": 101,
-      "url": "https://github.com/Ayoo-Yu/paper-PIEEF/releases/download/r2-revision-20261223/pieef_wind_farm_A.zip"
+      "url": "https://github.com/Ayoo-Yu/paper-PIEEF/releases/download/r2-revision-20261223.7/pieef_wind_farm_A.zip"
     },
     {
       "filename": "pieef_wind_farm_B.zip",
       "bytes": 25642015,
       "sha256": "1d696f288a47d05a615f03f9fb628ee2f841905c027ab76cbb2351462a328b5a",
       "members": 46,
-      "url": "https://github.com/Ayoo-Yu/paper-PIEEF/releases/download/r2-revision-20261223/pieef_wind_farm_B.zip"
+      "url": "https://github.com/Ayoo-Yu/paper-PIEEF/releases/download/r2-revision-20261223.7/pieef_wind_farm_B.zip"
     },
     {
       "filename": "r2_4h.zip",
       "bytes": 446089602,
       "sha256": "0dea0a918fad7423c828ebbedc30dd58a17d893fed5ae455ff0c1cf18e89fb42",
       "members": 114,
-      "url": "https://github.com/Ayoo-Yu/paper-PIEEF/releases/download/r2-revision-20261223/r2_4h.zip"
+      "url": "https://github.com/Ayoo-Yu/paper-PIEEF/releases/download/r2-revision-20261223.7/r2_4h.zip"
     },
     {
       "filename": "r2_losses.zip",
-      "bytes": 64416647,
-      "sha256": "0d0c66be12531d89f4ce2d1378eaa7799421d9d1f6d362e8beea264bd6d35cf6",
+      "bytes": 64434674,
+      "sha256": "8e52bc1047bade28c889e4ad1b622ae086cafd6e2b80924dbf98d5f625c851db",
       "members": 5,
-      "url": "https://github.com/Ayoo-Yu/paper-PIEEF/releases/download/r2-revision-20261223/r2_losses.zip"
+      "url": "https://github.com/Ayoo-Yu/paper-PIEEF/releases/download/r2-revision-20261223.7/r2_losses.zip"
+    },
+    {
+      "filename": "r2_baselines.zip",
+      "bytes": 678297113,
+      "sha256": "bcf43234e917b737e7a201bdbf210668d1c378dc0b33ab8460ba9c851d6bba51",
+      "members": 514,
+      "url": "https://github.com/Ayoo-Yu/paper-PIEEF/releases/download/r2-revision-20261223.7/r2_baselines.zip"
     }
   ]
 }

@@ -102,11 +102,11 @@ def source_redraw(item):
     for j,(key,g) in enumerate(zz.groupby('group',sort=False)):ax.bar((g.bin_left+g.bin_right)/2,g.value,width=g.bin_right-g.bin_left,alpha=.5,label=str(key),color=PALETTE[j%len(PALETTE)])
     ax.legend(fontsize=6);ax.set(xlabel=str(z.metric.iloc[0]),ylabel='Count')
    else:ax.plot(np.arange(len(z)),z.value,'.',color=BLUE);ax.set_ylabel(str(z.metric.iloc[0]))
-  elif item in ['fig_s3','fig_s4']:
-   groups=['model','horizon'] if item=='fig_s3' else ['metric','horizon']
+  elif item=='fig_s4':
+   groups=['metric','horizon']
    for j,(key,g) in enumerate(z.groupby(groups,sort=False)):
     x=np.arange(len(g));ax.errorbar(x+j*.04,g.value,yerr=g.sd,fmt='.-',ms=3,lw=.7,label='/'.join(map(str,key)),color=PALETTE[j%len(PALETTE)])
-   labs=list(dict.fromkeys(z.stratum));ax.set_xticks(range(len(labs)),labs,fontsize=6);ax.legend(fontsize=5,ncol=3);ax.set_ylabel('Error (%)' if item=='fig_s3' else 'Diagnostic value')
+   labs=list(dict.fromkeys(z.stratum));ax.set_xticks(range(len(labs)),labs,fontsize=6);ax.legend(fontsize=5,ncol=3);ax.set_ylabel('Diagnostic value')
   else:
    y='value' if 'value' in z else 'mean';z=z[z[y].notna()]
    # Every stored plotted statistic is represented; long frozen value vectors
@@ -118,9 +118,16 @@ def source_redraw(item):
 def render(item,paper=False):
  if item=='fig_6':return fig6(paper)
  if item=='fig_7':return timeline()
+ if item in ('fig_12','fig_13','fig_s3'):
+  with plt.rc_context():
+   from make_fig08 import PAPER_STYLE
+   plt.rcParams.update(PAPER_STYLE)
+   from draw_comparisons import draw
+   return draw(item,FILES[item])
  if item=='fig_8':
   with plt.rc_context():
-   from make_fig08 import main as fig8
+   from make_fig08 import main as fig8, PAPER_STYLE
+   plt.rcParams.update(PAPER_STYLE)
    return fig8()
  if item in ['fig_15','fig_s1']:return attention(item)
  return source_redraw(item)

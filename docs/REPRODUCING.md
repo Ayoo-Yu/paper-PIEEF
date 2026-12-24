@@ -12,7 +12,7 @@ python scripts/reproduce.py --all --from-results
 
 The first command compares the tracked files with the public manifest. The second checks the data behind the revised comparisons, intervals, timing and ablations. The third exports stored results without fitting or downloading anything. It writes to `artifacts/reproduction/` and records digests in `artifacts/reproduction/report.json`. The [archived report](../results/reproduction_report.json) describes the reference export. Fonts, plotting software and platform can affect regenerated images.
 
-Use `python scripts/download_release_assets.py --extract` for all six archives, or select files as shown below. The downloader verifies both the ZIP digest and member digests. For offline use, copy the ZIP files to `assets/` and add `--offline`. A mismatched file triggers an error. Use an empty directory if you already have archives from the first release.
+Use `python scripts/download_release_assets.py --extract` for all archives, or select files as shown below. The downloader verifies both the ZIP digest and member digests. For offline use, copy the ZIP files to `assets/` and add `--offline`. A mismatched file triggers an error. Use an empty directory if you already have archives from the first release.
 
 | Archive | Contents |
 | --- | --- |
@@ -21,6 +21,9 @@ Use `python scripts/download_release_assets.py --extract` for all six archives, 
 | `kelmarsh_auxiliary_scada.zip` | Auxiliary signals for the Kelmarsh analysis. |
 | `r2_4h.zip` | Nine matched models with full point predictions and targets, three quantile heads, original point backbones and test event labels. |
 | `r2_losses.zip` | Per-origin squared and absolute losses, counts, origins and target times for four forecast horizons. |
+| `r2_baselines.zip` | The 98 validation-selected time-series models, configurations, epoch losses and predictions. Includes all four-hour benchmark fault predictions for these models. |
+
+See [direct time-series forecasts](TIME_SERIES.md) for the training commands, per-origin TimesNet evaluation and verification of the corresponding predictions.
 
 ## 2. Recalculate the benchmark tests
 

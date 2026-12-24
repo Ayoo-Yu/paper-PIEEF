@@ -149,106 +149,106 @@ TCN,3407,normal,191205,7533,13.016372565695598,20.445573729914766,target_valid &
 TCN,3407,low_power_candidate,22578,2474,13.370173080540502,19.635157423674833,target_valid & events == low_power_candidate
 TCN,3407,frozen_wind_candidate,94,88,12.72737362249903,15.539791867317282,target_valid & events == frozen_wind_candidate
 TCN,3407,power_outlier,6524,2151,13.013689793024966,19.304552050658703,target_valid & events == power_outlier
-DLinear,13,all_valid,220401,7604,13.216300920283505,20.052028406047754,target_valid
-DLinear,13,normal,191205,7533,13.366920444926153,20.387194171717606,target_valid & events == normal
-DLinear,13,low_power_candidate,22578,2474,12.065684630961172,17.517489378317304,target_valid & events == low_power_candidate
-DLinear,13,frozen_wind_candidate,94,88,12.640831284683218,15.249605071776745,target_valid & events == frozen_wind_candidate
-DLinear,13,power_outlier,6524,2151,12.792251643270678,18.35292322216262,target_valid & events == power_outlier
-DLinear,21,all_valid,220401,7604,13.639298074538232,20.336330510203716,target_valid
-DLinear,21,normal,191205,7533,13.505960766816358,20.41471986079592,target_valid & events == normal
-DLinear,21,low_power_candidate,22578,2474,14.94084575708801,20.184401286412374,target_valid & events == low_power_candidate
-DLinear,21,frozen_wind_candidate,94,88,15.825571189201041,19.304128326023207,target_valid & events == frozen_wind_candidate
-DLinear,21,power_outlier,6524,2151,13.0112948056194,18.488877842689085,target_valid & events == power_outlier
-DLinear,42,all_valid,220401,7604,14.696019597283033,20.679667038506111,target_valid
-DLinear,42,normal,191205,7533,14.502120800579652,20.685026105076265,target_valid & events == normal
-DLinear,42,low_power_candidate,22578,2474,16.634985809038486,21.1684988782206,target_valid & events == low_power_candidate
-DLinear,42,frozen_wind_candidate,94,88,16.076915812284803,18.756987514264445,target_valid & events == frozen_wind_candidate
-DLinear,42,power_outlier,6524,2151,13.64860023039849,18.74695886013895,target_valid & events == power_outlier
-DLinear,87,all_valid,220401,7604,13.574496713343013,20.338642821263107,target_valid
-DLinear,87,normal,191205,7533,13.613193483391822,20.460230843203437,target_valid & events == normal
-DLinear,87,low_power_candidate,22578,2474,13.307289313533726,19.646051608133643,target_valid & events == low_power_candidate
-DLinear,87,frozen_wind_candidate,94,88,15.215155813270842,18.239400660864277,target_valid & events == frozen_wind_candidate
-DLinear,87,power_outlier,6524,2151,13.341475683348838,19.112291515157949,target_valid & events == power_outlier
-DLinear,3407,all_valid,220401,7604,14.049062704492668,20.799243881826946,target_valid
-DLinear,3407,normal,191205,7533,13.527430394404774,20.446124488968003,target_valid & events == normal
-DLinear,3407,low_power_candidate,22578,2474,18.648743993849752,23.947083392945185,target_valid & events == low_power_candidate
-DLinear,3407,frozen_wind_candidate,94,88,19.604827322999629,23.650642409431843,target_valid & events == frozen_wind_candidate
-DLinear,3407,power_outlier,6524,2151,13.338587509077518,19.239963644747409,target_valid & events == power_outlier
-iTransformer,13,all_valid,220401,7604,15.827464605941255,21.9054163447985,target_valid
-iTransformer,13,normal,191205,7533,15.27344232294508,21.208569849966779,target_valid & events == normal
-iTransformer,13,low_power_candidate,22578,2474,21.027335774108963,27.859746536334463,target_valid & events == low_power_candidate
-iTransformer,13,frozen_wind_candidate,94,88,9.7199104627856894,13.425219739101587,target_valid & events == frozen_wind_candidate
-iTransformer,13,power_outlier,6524,2151,14.157208547518488,18.41740026543301,target_valid & events == power_outlier
-iTransformer,21,all_valid,220401,7604,14.432504826565424,21.47112350043918,target_valid
-iTransformer,21,normal,191205,7533,14.025454997072655,21.030669692044317,target_valid & events == normal
-iTransformer,21,low_power_candidate,22578,2474,18.079333723244517,25.433759440641019,target_valid & events == low_power_candidate
-iTransformer,21,frozen_wind_candidate,94,88,18.971892182796974,21.326117084833651,target_valid & events == frozen_wind_candidate
-iTransformer,21,power_outlier,6524,2151,13.676091185771108,19.144304658415845,target_valid & events == power_outlier
-iTransformer,42,all_valid,220401,7604,14.361204442932996,22.489104165006708,target_valid
-iTransformer,42,normal,191205,7533,14.252006739578487,22.52605963612109,target_valid & events == normal
-iTransformer,42,low_power_candidate,22578,2474,15.41429756378159,22.824881631891984,target_valid & events == low_power_candidate
-iTransformer,42,frozen_wind_candidate,94,88,12.472948128855391,14.08623153858456,target_valid & events == frozen_wind_candidate
-iTransformer,42,power_outlier,6524,2151,13.944267974646996,20.218202516578277,target_valid & events == power_outlier
-iTransformer,87,all_valid,220401,7604,15.173914986746825,22.316569811389581,target_valid
-iTransformer,87,normal,191205,7533,14.092006857729697,20.912495671952605,target_valid & events == normal
-iTransformer,87,low_power_candidate,22578,2474,24.4698369910545,32.161015795474803,target_valid & events == low_power_candidate
-iTransformer,87,frozen_wind_candidate,94,88,22.790772909796399,27.338135912261091,target_valid & events == frozen_wind_candidate
-iTransformer,87,power_outlier,6524,2151,14.601709614382411,20.428503538768929,target_valid & events == power_outlier
-iTransformer,3407,all_valid,220401,7604,15.874204335306802,22.12510131471776,target_valid
-iTransformer,3407,normal,191205,7533,15.497316182823715,21.814119385827961,target_valid & events == normal
-iTransformer,3407,low_power_candidate,22578,2474,19.30925464641318,25.111829051363539,target_valid & events == low_power_candidate
-iTransformer,3407,frozen_wind_candidate,94,88,15.413900235967532,18.400066674921852,target_valid & events == frozen_wind_candidate
-iTransformer,3407,power_outlier,6524,2151,15.038766238541971,20.097521316348619,target_valid & events == power_outlier
-TimesNet,13,all_valid,220401,7604,12.685253582498285,19.982786296575497,target_valid
-TimesNet,13,normal,191205,7533,13.146883962928735,20.567728338299705,target_valid & events == normal
-TimesNet,13,low_power_candidate,22578,2474,8.8977317426980722,14.931980017855388,target_valid & events == low_power_candidate
-TimesNet,13,frozen_wind_candidate,94,88,1.9343133441771954,3.6293262415534597,target_valid & events == frozen_wind_candidate
-TimesNet,13,power_outlier,6524,2151,12.41842641989969,17.888459965430286,target_valid & events == power_outlier
-TimesNet,21,all_valid,220401,7604,16.113523585538427,21.812443957677388,target_valid
-TimesNet,21,normal,191205,7533,15.546393703585901,21.40516126520243,target_valid & events == normal
-TimesNet,21,low_power_candidate,22578,2474,21.269347020639604,25.480129829945682,target_valid & events == low_power_candidate
-TimesNet,21,frozen_wind_candidate,94,88,13.374784495743446,14.856214589260878,target_valid & events == frozen_wind_candidate
-TimesNet,21,power_outlier,6524,2151,14.931323866877976,19.875767855077751,target_valid & events == power_outlier
-TimesNet,42,all_valid,220401,7604,13.613522569319098,20.851610647274882,target_valid
-TimesNet,42,normal,191205,7533,13.347328311430132,20.806541497110263,target_valid & events == normal
-TimesNet,42,low_power_candidate,22578,2474,15.90509440680678,21.568205665851529,target_valid & events == low_power_candidate
-TimesNet,42,frozen_wind_candidate,94,88,8.2283084915500098,10.661499873623939,target_valid & events == frozen_wind_candidate
-TimesNet,42,power_outlier,6524,2151,13.562139101534493,19.729229268995756,target_valid & events == power_outlier
-TimesNet,87,all_valid,220401,7604,13.906994433199888,21.001621651437478,target_valid
-TimesNet,87,normal,191205,7533,13.704714661515949,20.895419473599397,target_valid & events == normal
-TimesNet,87,low_power_candidate,22578,2474,15.330936619959848,21.71491056114581,target_valid & events == low_power_candidate
-TimesNet,87,frozen_wind_candidate,94,88,10.971698089703382,13.21298973729348,target_valid & events == frozen_wind_candidate
-TimesNet,87,power_outlier,6524,2151,14.949768024317327,21.676447396529124,target_valid & events == power_outlier
-TimesNet,3407,all_valid,220401,7604,14.722118277488057,21.038451992598418,target_valid
-TimesNet,3407,normal,191205,7533,14.061662954133169,20.580363564904694,target_valid & events == normal
-TimesNet,3407,low_power_candidate,22578,2474,20.362389415382161,24.890213756344099,target_valid & events == low_power_candidate
-TimesNet,3407,frozen_wind_candidate,94,88,18.243349611107757,20.758553016004925,target_valid & events == frozen_wind_candidate
-TimesNet,3407,power_outlier,6524,2151,14.508341852800413,19.731029986353892,target_valid & events == power_outlier
-TimeMixer,13,all_valid,220401,7604,13.839432102847194,20.773353322371182,target_valid
-TimeMixer,13,normal,191205,7533,14.299063807646583,21.126948795069559,target_valid & events == normal
-TimeMixer,13,low_power_candidate,22578,2474,9.8966365056834675,17.874126525480481,target_valid & events == low_power_candidate
-TimeMixer,13,frozen_wind_candidate,94,88,6.3091868515488034,10.10895376099424,target_valid & events == frozen_wind_candidate
-TimeMixer,13,power_outlier,6524,2151,14.122142392580001,19.744081523179361,target_valid & events == power_outlier
-TimeMixer,21,all_valid,220401,7604,11.612228621308422,19.298212370074115,target_valid
-TimeMixer,21,normal,191205,7533,12.068039000105927,19.86344358199737,target_valid & events == normal
-TimeMixer,21,low_power_candidate,22578,2474,7.7078737945791103,14.043351965510647,target_valid & events == low_power_candidate
-TimeMixer,21,frozen_wind_candidate,94,88,5.2212694046171775,8.2494277812256378,target_valid & events == frozen_wind_candidate
-TimeMixer,21,power_outlier,6524,2151,11.857484594068442,18.286803272909818,target_valid & events == power_outlier
-TimeMixer,42,all_valid,220401,7604,15.217911396345579,22.140724791719641,target_valid
-TimeMixer,42,normal,191205,7533,14.016175458545217,20.822362111196526,target_valid & events == normal
-TimeMixer,42,low_power_candidate,22578,2474,25.334556576382681,31.208125782344169,target_valid & events == low_power_candidate
-TimeMixer,42,frozen_wind_candidate,94,88,23.792408706008537,30.388982450290879,target_valid & events == frozen_wind_candidate
-TimeMixer,42,power_outlier,6524,2151,15.303488092411232,21.677304511671348,target_valid & events == power_outlier
-TimeMixer,87,all_valid,220401,7604,13.171426621157877,20.103213179125362,target_valid
-TimeMixer,87,normal,191205,7533,13.28835934719749,20.181896530271853,target_valid & events == normal
-TimeMixer,87,low_power_candidate,22578,2474,11.939171805733997,19.25224014694253,target_valid & events == low_power_candidate
-TimeMixer,87,frozen_wind_candidate,94,88,13.069857230987104,17.580740137860047,target_valid & events == frozen_wind_candidate
-TimeMixer,87,power_outlier,6524,2151,14.010371265994195,20.7005261823011,target_valid & events == power_outlier
-TimeMixer,3407,all_valid,220401,7604,13.61460922602047,21.044387068163456,target_valid
-TimeMixer,3407,normal,191205,7533,13.326229179837851,20.652544047255457,target_valid & events == normal
-TimeMixer,3407,low_power_candidate,22578,2474,15.801718733404,23.966579054491323,target_valid & events == low_power_candidate
-TimeMixer,3407,frozen_wind_candidate,94,88,19.894976650446434,25.107055174574299,target_valid & events == frozen_wind_candidate
-TimeMixer,3407,power_outlier,6524,2151,14.406882943792688,21.536497866801948,target_valid & events == power_outlier
+DLinear,13,all_valid,220401,7604,13.540959509767617,20.387319366297,target_valid
+DLinear,13,normal,191205,7533,13.544883033274402,20.492248569667467,target_valid & events == normal
+DLinear,13,low_power_candidate,22578,2474,13.635136026658751,19.913553470497394,target_valid & events == low_power_candidate
+DLinear,13,frozen_wind_candidate,94,88,16.25029903822925,19.47270412693879,target_valid & events == frozen_wind_candidate
+DLinear,13,power_outlier,6524,2151,13.061009689694329,18.881994994012814,target_valid & events == power_outlier
+DLinear,21,all_valid,220401,7604,13.914964567353733,20.65536469296994,target_valid
+DLinear,21,normal,191205,7533,13.606871743254676,20.604494950709388,target_valid & events == normal
+DLinear,21,low_power_candidate,22578,2474,16.75842899487256,21.588265667658362,target_valid & events == low_power_candidate
+DLinear,21,frozen_wind_candidate,94,88,16.518547502903644,20.218210505782245,target_valid & events == frozen_wind_candidate
+DLinear,21,power_outlier,6524,2151,13.066468520664316,18.762457514306067,target_valid & events == power_outlier
+DLinear,42,all_valid,220401,7604,13.720713341584704,20.492769195459744,target_valid
+DLinear,42,normal,191205,7533,13.555349767485051,20.561988139744773,target_valid & events == normal
+DLinear,42,low_power_candidate,22578,2474,15.283650612119498,20.40397253547338,target_valid & events == low_power_candidate
+DLinear,42,frozen_wind_candidate,94,88,15.060481474737319,18.013151628309025,target_valid & events == frozen_wind_candidate
+DLinear,42,power_outlier,6524,2151,13.138923992576904,18.724601248335656,target_valid & events == power_outlier
+DLinear,87,all_valid,220401,7604,14.151528669863492,20.760355783901876,target_valid
+DLinear,87,normal,191205,7533,13.78816199547239,20.538151963510952,target_valid & events == normal
+DLinear,87,low_power_candidate,22578,2474,17.35423660072623,22.86489813025785,target_valid & events == low_power_candidate
+DLinear,87,frozen_wind_candidate,94,88,18.65448539369452,22.403685501904842,target_valid & events == frozen_wind_candidate
+DLinear,87,power_outlier,6524,2151,13.65237284244035,19.52392336488329,target_valid & events == power_outlier
+DLinear,3407,all_valid,220401,7604,12.7884588258309,19.843188648490997,target_valid
+DLinear,3407,normal,191205,7533,13.0458257435637,20.279060937048133,target_valid & events == normal
+DLinear,3407,low_power_candidate,22578,2474,10.7457073174457,16.345969025107834,target_valid & events == low_power_candidate
+DLinear,3407,frozen_wind_candidate,94,88,10.489199316547689,12.741805451902561,target_valid & events == frozen_wind_candidate
+DLinear,3407,power_outlier,6524,2151,12.348166435440652,17.959469578316114,target_valid & events == power_outlier
+iTransformer,13,all_valid,220401,7604,14.334056935440204,21.381725668749628,target_valid
+iTransformer,13,normal,191205,7533,13.990667800930733,21.432985645290493,target_valid & events == normal
+iTransformer,13,low_power_candidate,22578,2474,17.620896459764808,21.672981938711104,target_valid & events == low_power_candidate
+iTransformer,13,frozen_wind_candidate,94,88,7.838034326708479,12.492475275037876,target_valid & events == frozen_wind_candidate
+iTransformer,13,power_outlier,6524,2151,13.116718310195443,18.8095035216731,target_valid & events == power_outlier
+iTransformer,21,all_valid,220401,7604,13.86917185600918,21.6433119722808,target_valid
+iTransformer,21,normal,191205,7533,13.675440058716843,21.836957521746044,target_valid & events == normal
+iTransformer,21,low_power_candidate,22578,2474,15.881362237702174,20.773330862895737,target_valid & events == low_power_candidate
+iTransformer,21,frozen_wind_candidate,94,88,10.127850723059035,17.238878567663658,target_valid & events == frozen_wind_candidate
+iTransformer,21,power_outlier,6524,2151,12.637249423439306,18.7574641157581,target_valid & events == power_outlier
+iTransformer,42,all_valid,220401,7604,13.70010786717328,21.234619934539054,target_valid
+iTransformer,42,normal,191205,7533,13.512683261803337,21.342991657351064,target_valid & events == normal
+iTransformer,42,low_power_candidate,22578,2474,15.549851590777608,20.93331056179185,target_valid & events == low_power_candidate
+iTransformer,42,frozen_wind_candidate,94,88,9.930209912659423,15.30709124777521,target_valid & events == frozen_wind_candidate
+iTransformer,42,power_outlier,6524,2151,12.845935317502146,19.046469646066388,target_valid & events == power_outlier
+iTransformer,87,all_valid,220401,7604,13.402422959172847,21.480473081545046,target_valid
+iTransformer,87,normal,191205,7533,13.407125823806862,21.825771878080864,target_valid & events == normal
+iTransformer,87,low_power_candidate,22578,2474,13.618830611035593,19.157334394376903,target_valid & events == low_power_candidate
+iTransformer,87,frozen_wind_candidate,94,88,7.366937535698526,13.026533534593277,target_valid & events == frozen_wind_candidate
+iTransformer,87,power_outlier,6524,2151,12.602617998060461,18.81690166074716,target_valid & events == power_outlier
+iTransformer,3407,all_valid,220401,7604,13.629326015735577,21.32275018839312,target_valid
+iTransformer,3407,normal,191205,7533,13.47215334259944,21.54406064430624,target_valid & events == normal
+iTransformer,3407,low_power_candidate,22578,2474,15.295850664298799,20.16539268845886,target_valid & events == low_power_candidate
+iTransformer,3407,frozen_wind_candidate,94,88,12.511643737695735,19.09586471165816,target_valid & events == frozen_wind_candidate
+iTransformer,3407,power_outlier,6524,2151,12.484394928345985,18.549657856237996,target_valid & events == power_outlier
+TimesNet,13,all_valid,220401,7604,15.010033235157211,22.564131636392347,target_valid
+TimesNet,13,normal,191205,7533,14.77276738780462,22.688235410550327,target_valid & events == normal
+TimesNet,13,low_power_candidate,22578,2474,17.118710818721652,21.72763283515828,target_valid & events == low_power_candidate
+TimesNet,13,frozen_wind_candidate,94,88,16.19679036338447,20.660296208260096,target_valid & events == frozen_wind_candidate
+TimesNet,13,power_outlier,6524,2151,14.64907963173606,21.770480968836008,target_valid & events == power_outlier
+TimesNet,21,all_valid,220401,7604,15.22135539086776,22.83777626485193,target_valid
+TimesNet,21,normal,191205,7533,14.606086054624038,22.654826140815697,target_valid & events == normal
+TimesNet,21,low_power_candidate,22578,2474,20.575224208079355,24.777710098435648,target_valid & events == low_power_candidate
+TimesNet,21,frozen_wind_candidate,94,88,24.529692144294152,29.066643011366555,target_valid & events == frozen_wind_candidate
+TimesNet,21,power_outlier,6524,2151,14.591057970060831,21.003775767269346,target_valid & events == power_outlier
+TimesNet,42,all_valid,220401,7604,15.383686997744924,23.306635135668046,target_valid
+TimesNet,42,normal,191205,7533,15.0150511357866,23.18345774443462,target_valid & events == normal
+TimesNet,42,low_power_candidate,22578,2474,18.615108810994702,24.69967792895738,target_valid & events == low_power_candidate
+TimesNet,42,frozen_wind_candidate,94,88,17.468367709265525,21.387442195731367,target_valid & events == frozen_wind_candidate
+TimesNet,42,power_outlier,6524,2151,14.97443167881554,21.927837776104223,target_valid & events == power_outlier
+TimesNet,87,all_valid,220401,7604,14.552203986041546,22.46232147052016,target_valid
+TimesNet,87,normal,191205,7533,14.484380597238705,22.848238003865188,target_valid & events == normal
+TimesNet,87,low_power_candidate,22578,2474,15.23324256906801,19.210007428007767,target_valid & events == low_power_candidate
+TimesNet,87,frozen_wind_candidate,94,88,16.716338212643947,20.22155762218083,target_valid & events == frozen_wind_candidate
+TimesNet,87,power_outlier,6524,2151,14.151874941157269,21.50568768539988,target_valid & events == power_outlier
+TimesNet,3407,all_valid,220401,7604,15.867175543297437,23.36265075399813,target_valid
+TimesNet,3407,normal,191205,7533,15.45308492816522,23.25514653763185,target_valid & events == normal
+TimesNet,3407,low_power_candidate,22578,2474,19.624855683966377,24.683498442229208,target_valid & events == low_power_candidate
+TimesNet,3407,frozen_wind_candidate,94,88,24.22200971824226,30.13413843830619,target_valid & events == frozen_wind_candidate
+TimesNet,3407,power_outlier,6524,2151,14.878508994843623,21.62980366336275,target_valid & events == power_outlier
+TimeMixer,13,all_valid,220401,7604,13.48623017587546,20.925641004748023,target_valid
+TimeMixer,13,normal,191205,7533,13.545701813971183,21.233828379864665,target_valid & events == normal
+TimeMixer,13,low_power_candidate,22578,2474,12.942553896742751,18.505915741036294,target_valid & events == low_power_candidate
+TimeMixer,13,frozen_wind_candidate,94,88,9.416951855429092,14.188089406229784,target_valid & events == frozen_wind_candidate
+TimeMixer,13,power_outlier,6524,2151,13.68340378566814,19.766031820837675,target_valid & events == power_outlier
+TimeMixer,21,all_valid,220401,7604,15.215469505256882,21.948374237816353,target_valid
+TimeMixer,21,normal,191205,7533,14.788634862632913,21.729757695021412,target_valid & events == normal
+TimeMixer,21,low_power_candidate,22578,2474,19.135890276179538,24.257223130779177,target_valid & events == low_power_candidate
+TimeMixer,21,frozen_wind_candidate,94,88,14.269891902469992,19.683576592175893,target_valid & events == frozen_wind_candidate
+TimeMixer,21,power_outlier,6524,2151,14.171101321885567,19.842990643998657,target_valid & events == power_outlier
+TimeMixer,42,all_valid,220401,7604,14.61475163420969,21.830893344579795,target_valid
+TimeMixer,42,normal,191205,7533,13.96714417877026,21.54345374243028,target_valid & events == normal
+TimeMixer,42,low_power_candidate,22578,2474,20.127278222094308,24.601737747935186,target_valid & events == low_power_candidate
+TimeMixer,42,frozen_wind_candidate,94,88,15.204259089474132,19.07467473396641,target_valid & events == frozen_wind_candidate
+TimeMixer,42,power_outlier,6524,2151,14.50876520184337,19.95886170839466,target_valid & events == power_outlier
+TimeMixer,87,all_valid,220401,7604,14.350786687032976,21.56152464634358,target_valid
+TimeMixer,87,normal,191205,7533,14.103367141883991,21.616422582420615,target_valid & events == normal
+TimeMixer,87,low_power_candidate,22578,2474,16.622974693767794,21.616308865961273,target_valid & events == low_power_candidate
+TimeMixer,87,frozen_wind_candidate,94,88,11.495655618590659,15.22322345618726,target_valid & events == frozen_wind_candidate
+TimeMixer,87,power_outlier,6524,2151,13.77978356541846,19.763638988937362,target_valid & events == power_outlier
+TimeMixer,3407,all_valid,220401,7604,14.268976836477098,21.282174140734604,target_valid
+TimeMixer,3407,normal,191205,7533,13.90073606151763,21.284598020107072,target_valid & events == normal
+TimeMixer,3407,low_power_candidate,22578,2474,17.555367185309386,21.817273369404862,target_valid & events == low_power_candidate
+TimeMixer,3407,frozen_wind_candidate,94,88,17.380608069435496,22.298919706527514,target_valid & events == frozen_wind_candidate
+TimeMixer,3407,power_outlier,6524,2151,13.643112756816134,19.221208974115115,target_valid & events == power_outlier
 PatchTST,13,all_valid,220401,7604,14.46809108550581,20.903872079394485,target_valid
 PatchTST,13,normal,191205,7533,14.666677049025603,21.150532178143738,target_valid & events == normal
 PatchTST,13,low_power_candidate,22578,2474,12.952381908860461,19.197825673427825,target_valid & events == low_power_candidate

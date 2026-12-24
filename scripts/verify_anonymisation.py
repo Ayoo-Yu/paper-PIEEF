@@ -58,7 +58,7 @@ def main():
     args = parser.parse_args()
     locations = {"A": layout("A", 29), "B": layout("B", 72)}
     check_arrays(ROOT / "configs/r2/matched/inputs.npz", *locations["A"])
-    for directory in ["configs/r2", "results/r2"]:
+    for directory in ["configs/r2", "results/r2", "configs/main_baselines", "configs/extension_baselines"]:
         for file in (ROOT / directory).rglob("*.json"):
             check_keys(json.loads(file.read_text(encoding="utf-8-sig")))
     with zipfile.ZipFile(ROOT / "results/Supplementary_Data_S1.xlsx") as book:
@@ -79,6 +79,18 @@ def main():
                 for f in files:
                     check_arrays(f, *locations[site])
         check_arrays(ROOT / "assets/r2_4h/original/truth.npz", *locations["A"])
+        direct = ROOT / "assets/r2_baselines"
+        if direct.exists():
+            for path in direct.rglob("*.json"):
+                check_keys(json.loads(path.read_text(encoding="utf-8")))
+            assert len(list(direct.rglob("weights_best.pt"))) == 98
+            assert len(list(direct.rglob("fault_forecasts.npz"))) == 20
+            for file in direct.rglob("*.npz"):
+                with np.load(file, allow_pickle=False) as data:
+                    allowed = {"pred", "ids", "capacity", "targets", "scenario", "ranks", "std"}
+                    assert set(data.files) <= allowed
+                    for name in data.files:
+                        assert data[name].dtype.kind in ("U" if name == "scenario" else "fiu")
     print("Public identifiers, relative layouts and R2 metadata verified.")
 
 

@@ -1,9 +1,9 @@
 {
   "schema_version": 2,
-  "release": "r2-revision-20261223",
-  "scope": "Local CPU and CUDA checks of public code, stored results and frozen weights. No refitting, timing replacement or CFD reconstruction.",
+  "release": "r2-revision-20261223.7",
+  "scope": "Verification from per-seed forecasts, validation histories and saved weights. The unchanged PI-EEF, matched, quantile and timing archives retain the original R2 validation records.",
   "cpu_suite": {
-    "passed": 15,
+    "passed": 19,
     "includes_optional_comparison_to": "R1 public source",
     "optional_reference": "PIEEF_REFERENCE_SRC"
   },
@@ -74,12 +74,31 @@
   },
   "s1": {
     "sheet_count": 9,
-    "sha256": "1de57427c70fe83b7b918779697b3c172d799f3737edaa63e783fa9e16df934f"
+    "sha256": "4f1b2efa58f9653ecd990726f8f85a8670041b50b616272c6b51319975760ca4"
   },
   "limits": [
     "Wind Farm A terrain withheld",
-    "Original benchmark baseline weights omitted",
+    "Benchmark weights provided for DLinear, iTransformer, TimesNet and TimeMixer. Other benchmark baselines have configurations and scores.",
     "Full global GFS archive omitted",
     "ECMWF receipt timestamps unavailable"
-  ]
+  ],
+  "time_series": {
+    "checkpoints": 98,
+    "wind_farm_A": 80,
+    "extensions": 18,
+    "validation_histories": 98,
+    "full_prediction_arrays": 98,
+    "main_loss_pairs": 80,
+    "fault_conditions": 39,
+    "controls": 20,
+    "simulated_evaluations": 780,
+    "recorded_event_groups_including_all": 100,
+    "cpu_checked_origins_per_checkpoint": 8,
+    "cuda_full_replay": {
+      "runs": 98,
+      "scenarios_including_control": 40,
+      "max_abs_difference_pu": 3.5762786865234375e-07,
+      "max_metric_difference_pp": 4.077105941746595e-08
+    }
+  }
 }

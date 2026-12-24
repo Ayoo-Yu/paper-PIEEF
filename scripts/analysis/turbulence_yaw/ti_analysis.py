@@ -30,9 +30,14 @@ def stratified(runs,cap,d,yaw=False):
     summaries=seed_summaries(rows,['model','horizon','stratum'],['nrmse_pct','nmae_pct'])
     lookup={(r['model'],r['horizon'],r['seed'],r['stratum']):r for r in rows};comparisons=[]
     for h in HORIZONS:
-        for b in [('DLinear' if h in (1,4) else 'XGBoost'),'Persistence']:
-            for layer in layers:
-                for metric in ('nrmse','nmae'):
+        # Select on the full Kelmarsh test set by forecast horizon and metric.
+        # The comparator stays fixed across turbulence strata.
+        for metric in ('nrmse','nmae'):
+            strongest = {(1, 'nrmse'): 'DLinear', (1, 'nmae'): 'Wake-GNN',
+                         (4, 'nrmse'): 'DLinear', (4, 'nmae'): 'DLinear',
+                         (16, 'nrmse'): 'XGBoost', (16, 'nmae'): 'XGBoost'}[h, metric]
+            for b in (strongest, 'Persistence'):
+                for layer in layers:
                     pairs=[]
                     for s in SEEDS:
                         v=lookup['VF',h,s,layer];base=lookup[b,h,s,layer]

@@ -1,5 +1,10 @@
 # Release changes
 
+## R2 time-series benchmarks, 2026-12-24
+
+- Adapt DLinear, iTransformer, TimesNet and TimeMixer from the linked upstream implementations. Keep the original chronological splits and training budgets. Select TimesNet periods separately at each origin during evaluation.
+- Publish 80 Wind Farm A fits and 18 extension-site DLinear fits with weights, forecasts and validation histories. Update the four-horizon loss archive, paired statistics, comparison tables, figures and Supplementary Data S1. The original and matched PI-EEF forecasts are unchanged.
+
 ## R2 LightGBM settings, 2026-12-24
 
 - Correct Table S1 and Supplementary Data S1 to show that LightGBM row subsampling was disabled. Column subsampling was 0.8. Training code and numerical results are unchanged.

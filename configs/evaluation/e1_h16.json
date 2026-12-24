@@ -286,10 +286,12 @@
       "seed": 13,
       "horizon": 16,
       "cases": 40,
-      "run_directory": "main_DLinear_h16_s13_20261018_190649",
+      "run_directory": "wind_farm_A/DLinear_h16_seed13",
       "checkpoint": "weights_best.pt",
       "scenario_scope": "structured_39",
-      "fault_seed": 2026
+      "fault_seed": 2026,
+      "config": "configs/main_baselines/DLinear_h16_seed13.json",
+      "archive": "r2_baselines.zip"
     },
     {
       "task_id": "DLinear_h16_seed21",
@@ -297,10 +299,12 @@
       "seed": 21,
       "horizon": 16,
       "cases": 40,
-      "run_directory": "main_DLinear_h16_s21_20261018_184949",
+      "run_directory": "wind_farm_A/DLinear_h16_seed21",
       "checkpoint": "weights_best.pt",
       "scenario_scope": "structured_39",
-      "fault_seed": 2026
+      "fault_seed": 2026,
+      "config": "configs/main_baselines/DLinear_h16_seed21.json",
+      "archive": "r2_baselines.zip"
     },
     {
       "task_id": "DLinear_h16_seed42",
@@ -308,10 +312,12 @@
       "seed": 42,
       "horizon": 16,
       "cases": 40,
-      "run_directory": "main_DLinear_h16_s42_20261018_190750",
+      "run_directory": "wind_farm_A/DLinear_h16_seed42",
       "checkpoint": "weights_best.pt",
       "scenario_scope": "structured_39",
-      "fault_seed": 2026
+      "fault_seed": 2026,
+      "config": "configs/main_baselines/DLinear_h16_seed42.json",
+      "archive": "r2_baselines.zip"
     },
     {
       "task_id": "DLinear_h16_seed87",
@@ -319,10 +325,12 @@
       "seed": 87,
       "horizon": 16,
       "cases": 40,
-      "run_directory": "main_DLinear_h16_s87_20261018_185102",
+      "run_directory": "wind_farm_A/DLinear_h16_seed87",
       "checkpoint": "weights_best.pt",
       "scenario_scope": "structured_39",
-      "fault_seed": 2026
+      "fault_seed": 2026,
+      "config": "configs/main_baselines/DLinear_h16_seed87.json",
+      "archive": "r2_baselines.zip"
     },
     {
       "task_id": "DLinear_h16_seed3407",
@@ -330,10 +338,12 @@
       "seed": 3407,
       "horizon": 16,
       "cases": 40,
-      "run_directory": "main_DLinear_h16_s3407_20261018_190214",
+      "run_directory": "wind_farm_A/DLinear_h16_seed3407",
       "checkpoint": "weights_best.pt",
       "scenario_scope": "structured_39",
-      "fault_seed": 2026
+      "fault_seed": 2026,
+      "config": "configs/main_baselines/DLinear_h16_seed3407.json",
+      "archive": "r2_baselines.zip"
     },
     {
       "task_id": "iTransformer_h16_seed13",
@@ -341,10 +351,12 @@
       "seed": 13,
       "horizon": 16,
       "cases": 40,
-      "run_directory": "main_iTransformer_h16_s13_20261018_181158",
+      "run_directory": "wind_farm_A/iTransformer_h16_seed13",
       "checkpoint": "weights_best.pt",
       "scenario_scope": "structured_39",
-      "fault_seed": 2026
+      "fault_seed": 2026,
+      "config": "configs/main_baselines/iTransformer_h16_seed13.json",
+      "archive": "r2_baselines.zip"
     },
     {
       "task_id": "iTransformer_h16_seed21",
@@ -352,10 +364,12 @@
       "seed": 21,
       "horizon": 16,
       "cases": 40,
-      "run_directory": "main_iTransformer_h16_s21_20261018_191125",
+      "run_directory": "wind_farm_A/iTransformer_h16_seed21",
       "checkpoint": "weights_best.pt",
       "scenario_scope": "structured_39",
-      "fault_seed": 2026
+      "fault_seed": 2026,
+      "config": "configs/main_baselines/iTransformer_h16_seed21.json",
+      "archive": "r2_baselines.zip"
     },
     {
       "task_id": "iTransformer_h16_seed42",
@@ -363,10 +377,12 @@
       "seed": 42,
       "horizon": 16,
       "cases": 40,
-      "run_directory": "main_iTransformer_h16_s42_20261018_153837",
+      "run_directory": "wind_farm_A/iTransformer_h16_seed42",
       "checkpoint": "weights_best.pt",
       "scenario_scope": "structured_39",
-      "fault_seed": 2026
+      "fault_seed": 2026,
+      "config": "configs/main_baselines/iTransformer_h16_seed42.json",
+      "archive": "r2_baselines.zip"
     },
     {
       "task_id": "iTransformer_h16_seed87",
@@ -374,10 +390,12 @@
       "seed": 87,
       "horizon": 16,
       "cases": 40,
-      "run_directory": "main_iTransformer_h16_s87_20261018_154303",
+      "run_directory": "wind_farm_A/iTransformer_h16_seed87",
       "checkpoint": "weights_best.pt",
       "scenario_scope": "structured_39",
-      "fault_seed": 2026
+      "fault_seed": 2026,
+      "config": "configs/main_baselines/iTransformer_h16_seed87.json",
+      "archive": "r2_baselines.zip"
     },
     {
       "task_id": "iTransformer_h16_seed3407",
@@ -385,10 +403,12 @@
       "seed": 3407,
       "horizon": 16,
       "cases": 40,
-      "run_directory": "main_iTransformer_h16_s3407_20261018_195429",
+      "run_directory": "wind_farm_A/iTransformer_h16_seed3407",
       "checkpoint": "weights_best.pt",
       "scenario_scope": "structured_39",
-      "fault_seed": 2026
+      "fault_seed": 2026,
+      "config": "configs/main_baselines/iTransformer_h16_seed3407.json",
+      "archive": "r2_baselines.zip"
     },
     {
       "task_id": "TimesNet_h16_seed13",
@@ -396,10 +416,12 @@
       "seed": 13,
       "horizon": 16,
       "cases": 40,
-      "run_directory": "main_TimesNet_h16_s13_20261018_200013",
+      "run_directory": "wind_farm_A/TimesNet_h16_seed13",
       "checkpoint": "weights_best.pt",
       "scenario_scope": "structured_39",
-      "fault_seed": 2026
+      "fault_seed": 2026,
+      "config": "configs/main_baselines/TimesNet_h16_seed13.json",
+      "archive": "r2_baselines.zip"
     },
     {
       "task_id": "TimesNet_h16_seed21",
@@ -407,10 +429,12 @@
       "seed": 21,
       "horizon": 16,
       "cases": 40,
-      "run_directory": "main_TimesNet_h16_s21_20261018_161408",
+      "run_directory": "wind_farm_A/TimesNet_h16_seed21",
       "checkpoint": "weights_best.pt",
       "scenario_scope": "structured_39",
-      "fault_seed": 2026
+      "fault_seed": 2026,
+      "config": "configs/main_baselines/TimesNet_h16_seed21.json",
+      "archive": "r2_baselines.zip"
     },
     {
       "task_id": "TimesNet_h16_seed42",
@@ -418,10 +442,12 @@
       "seed": 42,
       "horizon": 16,
       "cases": 40,
-      "run_directory": "main_TimesNet_h16_s42_20261018_184652",
+      "run_directory": "wind_farm_A/TimesNet_h16_seed42",
       "checkpoint": "weights_best.pt",
       "scenario_scope": "structured_39",
-      "fault_seed": 2026
+      "fault_seed": 2026,
+      "config": "configs/main_baselines/TimesNet_h16_seed42.json",
+      "archive": "r2_baselines.zip"
     },
     {
       "task_id": "TimesNet_h16_seed87",
@@ -429,10 +455,12 @@
       "seed": 87,
       "horizon": 16,
       "cases": 40,
-      "run_directory": "main_TimesNet_h16_s87_20261018_192135",
+      "run_directory": "wind_farm_A/TimesNet_h16_seed87",
       "checkpoint": "weights_best.pt",
       "scenario_scope": "structured_39",
-      "fault_seed": 2026
+      "fault_seed": 2026,
+      "config": "configs/main_baselines/TimesNet_h16_seed87.json",
+      "archive": "r2_baselines.zip"
     },
     {
       "task_id": "TimesNet_h16_seed3407",
@@ -440,10 +468,12 @@
       "seed": 3407,
       "horizon": 16,
       "cases": 40,
-      "run_directory": "main_TimesNet_h16_s3407_20261018_190604",
+      "run_directory": "wind_farm_A/TimesNet_h16_seed3407",
       "checkpoint": "weights_best.pt",
       "scenario_scope": "structured_39",
-      "fault_seed": 2026
+      "fault_seed": 2026,
+      "config": "configs/main_baselines/TimesNet_h16_seed3407.json",
+      "archive": "r2_baselines.zip"
     },
     {
       "task_id": "TimeMixer_h16_seed13",
@@ -451,10 +481,12 @@
       "seed": 13,
       "horizon": 16,
       "cases": 40,
-      "run_directory": "main_TimeMixer_h16_s13_20261018_160528",
+      "run_directory": "wind_farm_A/TimeMixer_h16_seed13",
       "checkpoint": "weights_best.pt",
       "scenario_scope": "structured_39",
-      "fault_seed": 2026
+      "fault_seed": 2026,
+      "config": "configs/main_baselines/TimeMixer_h16_seed13.json",
+      "archive": "r2_baselines.zip"
     },
     {
       "task_id": "TimeMixer_h16_seed21",
@@ -462,10 +494,12 @@
       "seed": 21,
       "horizon": 16,
       "cases": 40,
-      "run_directory": "main_TimeMixer_h16_s21_20261018_190516",
+      "run_directory": "wind_farm_A/TimeMixer_h16_seed21",
       "checkpoint": "weights_best.pt",
       "scenario_scope": "structured_39",
-      "fault_seed": 2026
+      "fault_seed": 2026,
+      "config": "configs/main_baselines/TimeMixer_h16_seed21.json",
+      "archive": "r2_baselines.zip"
     },
     {
       "task_id": "TimeMixer_h16_seed42",
@@ -473,10 +507,12 @@
       "seed": 42,
       "horizon": 16,
       "cases": 40,
-      "run_directory": "main_TimeMixer_h16_s42_20261018_160727",
+      "run_directory": "wind_farm_A/TimeMixer_h16_seed42",
       "checkpoint": "weights_best.pt",
       "scenario_scope": "structured_39",
-      "fault_seed": 2026
+      "fault_seed": 2026,
+      "config": "configs/main_baselines/TimeMixer_h16_seed42.json",
+      "archive": "r2_baselines.zip"
     },
     {
       "task_id": "TimeMixer_h16_seed87",
@@ -484,10 +520,12 @@
       "seed": 87,
       "horizon": 16,
       "cases": 40,
-      "run_directory": "main_TimeMixer_h16_s87_20261018_191912",
+      "run_directory": "wind_farm_A/TimeMixer_h16_seed87",
       "checkpoint": "weights_best.pt",
       "scenario_scope": "structured_39",
-      "fault_seed": 2026
+      "fault_seed": 2026,
+      "config": "configs/main_baselines/TimeMixer_h16_seed87.json",
+      "archive": "r2_baselines.zip"
     },
     {
       "task_id": "TimeMixer_h16_seed3407",
@@ -495,10 +533,12 @@
       "seed": 3407,
       "horizon": 16,
       "cases": 40,
-      "run_directory": "main_TimeMixer_h16_s3407_20261018_184331",
+      "run_directory": "wind_farm_A/TimeMixer_h16_seed3407",
       "checkpoint": "weights_best.pt",
       "scenario_scope": "structured_39",
-      "fault_seed": 2026
+      "fault_seed": 2026,
+      "config": "configs/main_baselines/TimeMixer_h16_seed3407.json",
+      "archive": "r2_baselines.zip"
     },
     {
       "task_id": "PatchTST_h16_seed13",

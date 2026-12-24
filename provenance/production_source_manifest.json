@@ -258,8 +258,8 @@
     },
     {
       "path": "scripts/analysis/turbulence_yaw/ti_analysis.py",
-      "bytes": 13304,
-      "sha256": "7fb092a9cd5295f782c0a8d71398c32dfa2bbd4eefd65a9e76140001931253f1"
+      "bytes": 13652,
+      "sha256": "285740a0c8da33502529a501cc91da8a597ea8958c2a841c488ba9a0d1561ab7"
     },
     {
       "path": "scripts/analysis/turbulence_yaw/v2_audit.py",
@@ -333,8 +333,13 @@
     },
     {
       "path": "scripts/check_r2.py",
-      "bytes": 29736,
-      "sha256": "e3e4c639086305f4c0dd68135101c768ee2f86bc062a73db25ad876b373b05ed"
+      "bytes": 32251,
+      "sha256": "a86cb86ee4cd0a44ec861b2ee6bd25f06e491652e268e7428f66a61eba8d3287"
+    },
+    {
+      "path": "scripts/check_time_series.py",
+      "bytes": 9154,
+      "sha256": "e70c4a327d51b1aca335e3e22c94117e6dc182b7dde817a9c6d3385b62ca35a1"
     },
     {
       "path": "scripts/dm_bh.py",
@@ -348,8 +353,8 @@
     },
     {
       "path": "scripts/download_release_assets.py",
-      "bytes": 3807,
-      "sha256": "a8e4cf8e57f0549e9f49624250032b39e8981a59117bc0866d63b6ef0e1fd28d"
+      "bytes": 4263,
+      "sha256": "7eab1dff1f0d28b9aea37033235de803f5237d1dc60dfa540009845da9e9d6ea"
     },
     {
       "path": "scripts/evaluate_revision.py",
@@ -358,8 +363,8 @@
     },
     {
       "path": "scripts/evaluate_revision_efficiency.py",
-      "bytes": 22063,
-      "sha256": "1681f828cbffc89c0aa1bdd521408bd8980dc8405895629ac1d2b4d8bc4480ba"
+      "bytes": 22167,
+      "sha256": "f94598852cc5f0293d8a397b3b17cf2b8ffeb882e104b14694ac5a8c6953a143"
     },
     {
       "path": "scripts/evaluation/e1_aggregate.py",
@@ -442,6 +447,11 @@
       "sha256": "8b0375e6af89920eb02f20b69240d309ad481dad46081f59b4f165c072a3cdb9"
     },
     {
+      "path": "scripts/figures/draw_comparisons.py",
+      "bytes": 11308,
+      "sha256": "80986fad4b0b6908b63f9f68d9831b5d79ddf400896b30bcfe13ef00d9cf893d"
+    },
+    {
       "path": "scripts/figures/make_Fig12_events_black_frame.py",
       "bytes": 307,
       "sha256": "dda33dd67bd5e36c6a38a75ef4f4d3481042f3230c86bba63587078299b4e12b"
@@ -453,8 +463,8 @@
     },
     {
       "path": "scripts/figures/make_fig08.py",
-      "bytes": 12048,
-      "sha256": "6f572e2c80f77325ebf4dd2a77e7a3e37a1fefcfae55f457269fa1335a1d16f6"
+      "bytes": 12068,
+      "sha256": "0c25fa0ebdf60f0f505dd57a6d3c0034fab3ad04e28ad90537251df18414ccd2"
     },
     {
       "path": "scripts/figures/make_fig09_physics_boxplots.py",
@@ -528,8 +538,8 @@
     },
     {
       "path": "scripts/figures/public_figures.py",
-      "bytes": 10446,
-      "sha256": "e200c9568c924ebb07d023040c52ea8d4ac47556acc20c3044cf4a26c17b561c"
+      "bytes": 10615,
+      "sha256": "1cce5df550dd968c11cfe72e021934a043c0bfde605c4f665960abf48654e1be"
     },
     {
       "path": "scripts/figures/redraw_common.py",
@@ -584,7 +594,7 @@
     {
       "path": "scripts/reproduce.py",
       "bytes": 6830,
-      "sha256": "9314fa110ace84fd2a3106db11bbfa1f2f49d73e6d027d2a4b8681de85492487"
+      "sha256": "bea951f973403c39896e33ecb9097b972a76080fe0bf281c3cfc4be4bd54b992"
     },
     {
       "path": "scripts/run_frozen_inference.py",
@@ -602,14 +612,19 @@
       "sha256": "138c0e9dff0f466d3c027a5bf0b0467bc40b9a12aac10009bd885e993a8c0e23"
     },
     {
+      "path": "scripts/time_series.py",
+      "bytes": 17675,
+      "sha256": "022d64e208110dde584198f235ec9915b1bbdd549bda1ad615f46cf7800fa08e"
+    },
+    {
       "path": "scripts/train.py",
       "bytes": 14709,
       "sha256": "adf200b1fa4399b1f081f3b7319467eb8aba55dbaf74831ed8e7bd0d7cf5bba9"
     },
     {
       "path": "scripts/train_baselines.py",
-      "bytes": 21265,
-      "sha256": "c0d78dcd33e5122bd952a4d3cf5ba8383ea3e679deb8f14cc74050f452bed3e4"
+      "bytes": 21806,
+      "sha256": "02d7911686f4843d9a510d792ced7a6b20fd563ae9fcf38dd5443c8688ad1189"
     },
     {
       "path": "scripts/train_baselines_huber.py",
@@ -628,8 +643,8 @@
     },
     {
       "path": "scripts/verify_anonymisation.py",
-      "bytes": 3380,
-      "sha256": "b6b878f9455bd97094501bc24be475428e97671c1c259d84c54e0dcc3c2965fc"
+      "bytes": 4173,
+      "sha256": "f4deeaeba4b9b6ae8b453fd14118de2060a18df250d413446443293282d199af"
     },
     {
       "path": "scripts/verify_release.py",
@@ -658,8 +673,8 @@
     },
     {
       "path": "src/pieef/baselines.py",
-      "bytes": 52644,
-      "sha256": "bdd735bbac4e6e97abfad256cbeb097df4f2b71c8c38c9e65e6937baafc37dbb"
+      "bytes": 47208,
+      "sha256": "d3c082d742a9d1fc9b0e27b2fbd385d9bc85938ca345297d4388ba9c32fc0ac5"
     },
     {
       "path": "src/pieef/cfd_engine/base/solver/adjustBoundaryPatchTypes.py",
@@ -912,6 +927,101 @@
       "sha256": "ec66c8ba4760f83cf9459833331a0c446158acc823fd5c7a355dd770eb252953"
     },
     {
+      "path": "src/pieef/time_series/__init__.py",
+      "bytes": 4925,
+      "sha256": "859a28a7ca3dc10f5d1ebe6751f5251c70cea4794c79548106a17d9300d01505"
+    },
+    {
+      "path": "src/pieef/time_series/dlinear/DLinear.py",
+      "bytes": 3807,
+      "sha256": "cfbcb40a651685808ff8df68f0e4747bc011cafd85de2127fccae63ab0bb5f86"
+    },
+    {
+      "path": "src/pieef/time_series/dlinear/__init__.py",
+      "bytes": 100,
+      "sha256": "5d05f90c27d081df58bafe5bd808999c5e5eac4fb0d82d8978812fb045be6e6e"
+    },
+    {
+      "path": "src/pieef/time_series/itransformer/Embed.py",
+      "bytes": 5281,
+      "sha256": "a1e5a3c3c0b05c536979c3c9e88c2e84059fe31e3c7ff0071ac5b227715d51a2"
+    },
+    {
+      "path": "src/pieef/time_series/itransformer/SelfAttention_Family.py",
+      "bytes": 2749,
+      "sha256": "8311c0b83a4e7b81f0d13e0670aa394502614906469ae8c6477b24e0250fc39c"
+    },
+    {
+      "path": "src/pieef/time_series/itransformer/Transformer_EncDec.py",
+      "bytes": 5088,
+      "sha256": "8c8b4a96923bbf5275d297938c561e094130fbeb8d83b05af3a69bd029a39811"
+    },
+    {
+      "path": "src/pieef/time_series/itransformer/__init__.py",
+      "bytes": 98,
+      "sha256": "833c5adb2af42cf513b1ca8d2f6af3ff9dff1c9bc31d3aa5f4605436bade7953"
+    },
+    {
+      "path": "src/pieef/time_series/itransformer/iTransformer.py",
+      "bytes": 3598,
+      "sha256": "ed8c2c920f61e0ddc57d0e4c6bb63e6ca11e2d4741791ed3336209371109544b"
+    },
+    {
+      "path": "src/pieef/time_series/itransformer/masking.py",
+      "bytes": 992,
+      "sha256": "8359b0b450ba388e39edc04a3fa0004803f6a33a2da7a7860560be3f121f91cb"
+    },
+    {
+      "path": "src/pieef/time_series/periods.py",
+      "bytes": 2175,
+      "sha256": "1b1cdfedea7f50f53fef6af8c2dfae8f2f123b59df6c2a2d364901c5a1c648b2"
+    },
+    {
+      "path": "src/pieef/time_series/timemixer/Autoformer_EncDec.py",
+      "bytes": 7008,
+      "sha256": "f72b4e104f869b403b679b2f37e05f6b6f753e1a843e398008ef31fba8e6cc62"
+    },
+    {
+      "path": "src/pieef/time_series/timemixer/Embed.py",
+      "bytes": 9744,
+      "sha256": "c6aeb1f008f0879ba48217a33e376a05dfc349d7354c123532772706ed392abb"
+    },
+    {
+      "path": "src/pieef/time_series/timemixer/StandardNorm.py",
+      "bytes": 2355,
+      "sha256": "33b788b512bc77e8c717a186bc1d882de498bf8aea70bf2a1ab09f22b6d0c03c"
+    },
+    {
+      "path": "src/pieef/time_series/timemixer/TimeMixer.py",
+      "bytes": 20863,
+      "sha256": "417a760e75b06e0b8a4c9cd8ce1ce4eecd41167b8baf9c8075a4c7808c7ca79e"
+    },
+    {
+      "path": "src/pieef/time_series/timemixer/__init__.py",
+      "bytes": 97,
+      "sha256": "73feb428e84ab51f3d3a1195f28a7dea29fb820d764b1f35d224f74dff2df07e"
+    },
+    {
+      "path": "src/pieef/time_series/timesnet/Conv_Blocks.py",
+      "bytes": 2548,
+      "sha256": "d9ef265521319fcdf19ac17505d7085282c4afe922a8562b5ad6ebe48e20491a"
+    },
+    {
+      "path": "src/pieef/time_series/timesnet/Embed.py",
+      "bytes": 7178,
+      "sha256": "9fa6afb752222a94732594e3e68cbc663161056990aefdf43de0aedae2eca543"
+    },
+    {
+      "path": "src/pieef/time_series/timesnet/TimesNet.py",
+      "bytes": 8941,
+      "sha256": "3df053ae422f9a45a41bcec2c87ac27d23d6236eb9382f376f479e412bd95859"
+    },
+    {
+      "path": "src/pieef/time_series/timesnet/__init__.py",
+      "bytes": 105,
+      "sha256": "536314a83dddbee9477cb172c1d15a8eae849ef7f192d1f19b28193f9087e938"
+    },
+    {
       "path": "src/pieef/train_main.py",
       "bytes": 25294,
       "sha256": "6cf6c340ef98211b35f21b706694bc9b514cbb2cbaaa2473c4a3e2e7e0c04d50"
@@ -935,6 +1045,11 @@
       "path": "tests/test_revision_data_cpu.py",
       "bytes": 6465,
       "sha256": "8e733fafb9144b86c80d0055322214570f41617452ff231ee340f15f24233319"
+    },
+    {
+      "path": "tests/test_time_series.py",
+      "bytes": 3613,
+      "sha256": "b55bdb29d29f8e9cdd4b45440e9b6ea9015cd0bac006351e4bc9f3e0e9aa6782"
     },
     {
       "path": "tests/test_vf_cpu.py",
